@@ -46,9 +46,9 @@ export function SpecialistHero({ id, eyebrow, headline, body, primaryLabel, seco
     <section className={styles.hero} aria-labelledby={`${id}-title`}>
       <div className="wrap">
         <nav className={styles.crumbs} aria-label="パンくずリスト">
-          <Link href="/">Cyber Knock</Link>
+          <Link href="/" prefetch={false}>Cyber Knock</Link>
           <span aria-hidden="true">/</span>
-          <Link href="/ai-development">AI・新サービス開発</Link>
+          <Link href="/ai-development" prefetch={false}>AI・新サービス開発</Link>
           <span aria-hidden="true">/</span>
           <span aria-current="page">{page.breadcrumb}</span>
         </nav>
@@ -62,6 +62,7 @@ export function SpecialistHero({ id, eyebrow, headline, body, primaryLabel, seco
             <div className={styles.actions}>
               <Link
                 href={specialistContactHref(id)}
+                prefetch={false}
                 className={`button ${styles.primary}`}
                 data-track="cta_click"
                 data-location="hero"
@@ -71,6 +72,7 @@ export function SpecialistHero({ id, eyebrow, headline, body, primaryLabel, seco
               </Link>
               <Link
                 href={secondary.href}
+                prefetch={false}
                 className={`text-link ${styles.secondary}`}
                 {...(secondary.track ? { "data-track": secondary.track, "data-location": "hero" } : {})}
               >

@@ -33,10 +33,10 @@ export function SiteHeader({ consultationHref, consultationService }: { consulta
     <a href="#main-content" className="skip-link">本文へ移動する</a>
     <header className="site-header">
       <div className="wrap header-inner">
-        <Link href="/" className="brand" aria-label="Cyber Knock ホーム" onClick={() => setOpen(false)}><BrandMark /><span>Cyber Knock</span></Link>
+        <Link href="/" prefetch={false} className="brand" aria-label="Cyber Knock ホーム" onClick={() => setOpen(false)}><BrandMark /><span>Cyber Knock</span></Link>
         <nav className="desktop-nav" aria-label="メインナビゲーション">{links.map(link => <Link key={link.href} href={link.href} prefetch={false}>{link.label}</Link>)}</nav>
         <div className="header-actions">
-          <Link href={contactHref} className="button button-primary header-cta" data-track="cta_click" data-location="header" data-service={consultationService} onClick={() => setOpen(false)}>相談する <ArrowUpRight size={17} aria-hidden="true" /></Link>
+          <Link href={contactHref} prefetch={false} className="button button-primary header-cta" data-track="cta_click" data-location="header" data-service={consultationService} onClick={() => setOpen(false)}>相談する <ArrowUpRight size={17} aria-hidden="true" /></Link>
           <button ref={toggle} type="button" className="menu-toggle" aria-expanded={open} aria-controls="mobile-navigation" aria-label={open ? "メニューを閉じる" : "メニューを開く"} onClick={() => setOpen(!open)}>{open ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}</button>
         </div>
       </div>

@@ -119,9 +119,9 @@ const storeImages = [
   { src: "/images/product/choleste-store-lab-history.webp", alt: "コレステAIの検査履歴を紹介するApp Store掲載画像", caption: "App Store掲載画像・履歴例" },
 ] as const
 
-/** App Store images ship with a 400px-wide derivative for the small on-page sizes. */
+/** Preserve full-resolution originals and select smaller derivatives at the rendered size. */
 function storeSrcSet(src: string) {
-  return `${src.replace(/\.webp$/, "-400.webp")} 400w, ${src} 804w`
+  return `${src.replace(/\.webp$/, "-400.webp")} 400w, ${src.replace(/\.webp$/, "-480.webp")} 480w, ${src} 804w`
 }
 
 export default function ImageRecognitionPage() {
@@ -140,11 +140,11 @@ export default function ImageRecognitionPage() {
             <div className={styles.stageHead}><span>FIRST-PARTY PRODUCT</span><strong>コレステAI（自社開発）</strong></div>
             <div className={styles.shots}>
               <figure className={styles.shot}>
-                <img src={storeImages[0].src} srcSet={storeSrcSet(storeImages[0].src)} sizes="(max-width: 600px) 40vw, 200px" width={804} height={1748} loading="eager" decoding="async" alt={storeImages[0].alt} />
+                <img src={storeImages[0].src} srcSet={storeSrcSet(storeImages[0].src)} sizes="(max-width: 600px) 40vw, 200px" width={804} height={1748} loading="eager" fetchPriority="high" decoding="async" alt={storeImages[0].alt} />
                 <figcaption>写真の分析例</figcaption>
               </figure>
               <figure className={styles.shot}>
-                <img src={storeImages[2].src} srcSet={storeSrcSet(storeImages[2].src)} sizes="(max-width: 600px) 40vw, 200px" width={804} height={1748} loading="eager" decoding="async" alt={storeImages[2].alt} />
+                <img src={storeImages[2].src} srcSet={storeSrcSet(storeImages[2].src)} sizes="(max-width: 600px) 40vw, 200px" width={804} height={1748} loading="eager" fetchPriority="low" decoding="async" alt={storeImages[2].alt} />
                 <figcaption>記録の履歴例</figcaption>
               </figure>
             </div>
@@ -190,7 +190,7 @@ export default function ImageRecognitionPage() {
             {storeImages.map((image) => (
               <li key={image.src}>
                 <figure>
-                  <img src={image.src} srcSet={storeSrcSet(image.src)} sizes="(max-width: 600px) 74vw, 180px" width={804} height={1748} loading="lazy" decoding="async" alt={image.alt} />
+                  <img src={image.src} srcSet={storeSrcSet(image.src)} sizes="auto, (max-width: 600px) min(74vw, 240px), (max-width: 1100px) 29vw, 360px" width={804} height={1748} loading="lazy" decoding="async" alt={image.alt} />
                   <figcaption>{image.caption}</figcaption>
                 </figure>
               </li>

@@ -258,3 +258,23 @@ test("specialist hero copy is compact and CI gates every specialist route", () =
   const css = read("app/ai-development/specialist.module.css")
   assert.doesNotMatch(css, /text-wrap:\s*(balance|pretty)/)
 })
+
+
+test("initial navigation does not speculatively fetch other acquisition routes and image galleries remain responsive", () => {
+  const header = read("components/site-header.tsx")
+  const shared = read("components/development/specialist-lp.tsx")
+  assert.match(header, /href="\/" prefetch=\{false\} className="brand"/)
+  assert.match(header, /href=\{contactHref\} prefetch=\{false\}/)
+  assert.match(shared, /href="\/" prefetch=\{false\}>Cyber Knock/)
+  assert.match(shared, /href="\/ai-development" prefetch=\{false\}/)
+  const hub = read("app/ai-development/page.tsx")
+  assert.match(hub, /href=\{area.path\} prefetch=\{false\}/)
+  const image = read("app/ai-development/image-recognition/page.tsx")
+  assert.match(image, /sizes="auto, \(max-width: 600px\) min\(74vw, 240px\)/)
+  assert.match(image, /fetchPriority="high" decoding="async" alt=\{storeImages\[0\].alt\}/)
+  for (const name of ["meal-analysis", "lipid-report", "lab-history"]) {
+    assert.ok(existsSync(new URL("../public/images/product/choleste-store-" + name + "-480.webp", import.meta.url)))
+    assert.ok(hub.includes("choleste-store-" + name + "-480.webp 480w"))
+    assert.ok(hub.includes("choleste-store-" + name + ".webp 804w"))
+  }
+})

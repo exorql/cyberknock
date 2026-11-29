@@ -102,7 +102,7 @@ export default function VideoAnalysisPage() {
             <div className={styles.stageHead}><span>ACTUAL SCREENS</span><strong>AIスポーツトレーナー（自社開発）</strong></div>
             <div className={styles.shots}>
               <figure className={styles.shot}>
-                <img src="/images/cases/01-analysis.jpg" width={333} height={720} loading="eager" decoding="async" alt="投球映像上に姿勢情報を重ねたAIスポーツトレーナーの解析画面" />
+                <img src="/images/cases/01-analysis.jpg" width={333} height={720} loading="eager" fetchPriority="high" decoding="async" alt="投球映像上に姿勢情報を重ねたAIスポーツトレーナーの解析画面" />
                 <figcaption>01 映像に姿勢情報を重ねる</figcaption>
               </figure>
               <figure className={styles.shot}>
@@ -113,6 +113,7 @@ export default function VideoAnalysisPage() {
                   width={640}
                   height={1385}
                   loading="eager"
+                  fetchPriority="low"
                   decoding="async"
                   alt="動画の解析結果と改善ポイントを表示したAIスポーツトレーナーの画面"
                 />

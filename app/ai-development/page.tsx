@@ -271,7 +271,7 @@ export default function AiDevelopmentPage() {
               {developmentAreas.map((area) => {
                 const detail = areaDetails[area.id]
                 return (
-                  <Link key={area.id} href={area.path} className={styles.areaCard} data-track="cta_click" data-location="services" data-service={area.defaultService}>
+                  <Link key={area.id} href={area.path} prefetch={false} className={styles.areaCard} data-track="cta_click" data-location="services" data-service={area.defaultService}>
                     <span className={styles.areaKicker}>{detail.kicker}</span>
                     <strong className={styles.areaTitle}>{area.hubLabel}</strong>
                     <span className={styles.areaFit}>{detail.fit}</span>
@@ -405,13 +405,13 @@ export default function AiDevelopmentPage() {
                     </figcaption>
                     <ul className={styles.cholesteStoreGallery} aria-label="コレステAIのApp Store掲載画面" tabIndex={0}>
                       <li>
-                        <img src="/images/product/choleste-store-meal-analysis.webp" alt="食事写真をAIで分析し、次の食事のヒントを提案するコレステAIの紹介画像" width={804} height={1748} loading="lazy" decoding="async" />
+                        <img src="/images/product/choleste-store-meal-analysis.webp" srcSet="/images/product/choleste-store-meal-analysis-400.webp 400w, /images/product/choleste-store-meal-analysis-480.webp 480w, /images/product/choleste-store-meal-analysis.webp 804w" sizes="auto, (max-width: 600px) min(82vw, 242px), 250px" alt="食事写真をAIで分析し、次の食事のヒントを提案するコレステAIの紹介画像" width={804} height={1748} loading="lazy" decoding="async" />
                       </li>
                       <li>
-                        <img src="/images/product/choleste-store-lipid-report.webp" alt="5項目の食事バランスをレーダーチャートで可視化するコレステAIの紹介画像" width={804} height={1748} loading="lazy" decoding="async" />
+                        <img src="/images/product/choleste-store-lipid-report.webp" srcSet="/images/product/choleste-store-lipid-report-400.webp 400w, /images/product/choleste-store-lipid-report-480.webp 480w, /images/product/choleste-store-lipid-report.webp 804w" sizes="auto, (max-width: 600px) min(82vw, 242px), 250px" alt="5項目の食事バランスをレーダーチャートで可視化するコレステAIの紹介画像" width={804} height={1748} loading="lazy" decoding="async" />
                       </li>
                       <li>
-                        <img src="/images/product/choleste-store-lab-history.webp" alt="LDL・HDLなどの検査値を食事と一緒に記録するコレステAIの紹介画像" width={804} height={1748} loading="lazy" decoding="async" />
+                        <img src="/images/product/choleste-store-lab-history.webp" srcSet="/images/product/choleste-store-lab-history-400.webp 400w, /images/product/choleste-store-lab-history-480.webp 480w, /images/product/choleste-store-lab-history.webp 804w" sizes="auto, (max-width: 600px) min(82vw, 242px), 250px" alt="LDL・HDLなどの検査値を食事と一緒に記録するコレステAIの紹介画像" width={804} height={1748} loading="lazy" decoding="async" />
                       </li>
                     </ul>
                   </figure>

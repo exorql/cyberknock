@@ -105,7 +105,7 @@ export default function Home() {
 
     <section id="case-study" className={styles.productSection} aria-labelledby="case-title"><div className="wrap">
       <div className={styles.sectionHead}>
-        <div><p className="section-label">自社プロダクトの実績</p><h2 id="case-title" className={styles.sectionTitle}>AIアプリを、<span>自社でつくり、運用している。</span></h2></div>
+        <div><p className="section-label">企画・開発・運用</p><h2 id="case-title" className={styles.sectionTitle}>自社AIアプリの実績</h2></div>
         <p className={styles.sectionIntro}>企画からAIの組み込み、アプリの公開、課金、公開後の改善まで。自社プロダクトで積み重ねた判断と技術を、お客様の業務やサービスの開発に生かします。</p>
       </div>
 

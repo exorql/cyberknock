@@ -15,7 +15,7 @@ import {
   specialistStyles as styles,
 } from "@/components/development/specialist-lp"
 import { specialistContactHref, specialistMetadata } from "@/lib/ai-development-pages"
-import { developmentStage, mvpPlan, practicalityAssessment, pricingDisclaimer } from "@/lib/ai-development-pricing"
+import { mvpPlan, practicalityAssessment } from "@/lib/ai-development-pricing"
 import { site } from "@/lib/site"
 
 const id = "ai-app-development" as const
@@ -81,14 +81,12 @@ const steps = [
 const faqs = [
   { q: "AIアプリのアイデアだけでも相談できますか？", a: "はい。利用する人と、解決したいことから整理します。最初に作る中心機能、確認したい利用行動、公開先を決め、開発範囲と概算をご案内します。" },
   { q: "既存のアプリにAI機能だけを追加できますか？", a: "ご相談いただけます。既存の画面や認証をどちらが担当するか、AIへ送れるデータ、結果の保存先、失敗時の表示を確認して見積もります。現行コードの詳細調査が必要な場合は、先に調査範囲と費用を合意します。" },
-  { q: "WebとiOS・Androidの両方を作れますか？", a: "対応しています。最初からすべてを公開するか、Webや片方のOSで試すかを用途と予算で決めます。標準500万円のMVPは中心機能1つのWebが対象で、両OSのアプリは別途見積もります。" },
+  { q: "WebとiOS・Androidの両方を作れますか？", a: "対応しています。最初からすべてを公開するか、Webや片方のOSで試すかを用途と予算で決めます。MVPの基本範囲は中心機能1つのWebサービスです。モバイルアプリは構成に応じて個別に見積もります。" },
   { q: "AIの精度が心配です。必ずPoCが必要ですか？", a: "必須ではありません。既存技術で方式と条件が見通せる場合は実装から進めます。データによって結果が大きく変わる部分は、有償検証で使える条件を先に確認します。どちらの場合も、公開前の受入条件を合意します。" },
   { q: "公開した後の費用と対応はどうなりますか？", a: "AIやクラウドの利用料、保守、追加開発、問い合わせ対応を分けて決めます。想定利用量から費用を確認し、公開後も必要な機能改修や運用改善を個別に見積もります。" },
 ] as const
 
 export default function AiAppDevelopmentPage() {
-  const mvp = developmentStage("mvp")
-  const production = developmentStage("production")
   return (
     <SpecialistShell id={id}>
       <SpecialistHero
@@ -244,17 +242,16 @@ export default function AiAppDevelopmentPage() {
       <Section
         id="pricing"
         code="06 / PRICING"
-        title="開発費用と、含まれる範囲"
-        lead="新しいWebサービスは参考費用を公開しています。モバイルアプリや既存アプリへの組み込みは、構成と担当範囲を確認して個別に見積もります。"
+        title="開発費用について"
+        lead="新規開発・既存アプリへのAI組み込みともに、必要な機能や担当範囲に応じて個別にお見積もりします。初回相談・概算見積もりは無料です。"
         tone="toned"
       >
         <div className={styles.priceLayout}>
           <article className={styles.priceMain}>
-            <h3>新しいWebサービスとして公開する場合（{mvp.title}）</h3>
-            <p className={styles.priceFigure}>{mvpPlan.range}<small>（税別）</small></p>
-            <p className={styles.priceSub}>{mvpPlan.standard}：中心機能1つのWebサービスの例</p>
+            <h3>開発規模に応じた個別見積もり</h3>
+            <p className={styles.priceSub}>WebサービスのMVPから商用アプリの本格開発まで対応します。</p>
             <dl className={styles.terms}>
-              <div><dt>標準に含むもの</dt><dd>{mvpPlan.includes.join("、")}。</dd></div>
+              <div><dt>Web MVPの範囲例</dt><dd>{mvpPlan.includes.join("、")}。</dd></div>
               <div><dt>事前に確認</dt><dd>{mvpPlan.confirm}</dd></div>
               <div><dt>別途見積もり</dt><dd>{mvpPlan.separate}</dd></div>
             </dl>
@@ -262,16 +259,15 @@ export default function AiAppDevelopmentPage() {
           <div className={styles.priceSide}>
             <article className={styles.miniPrice}>
               <h3>iOS・Androidアプリ、既存アプリへの組み込み、本格展開</h3>
-              <p className={styles.miniFigure}>{production.price}</p>
               <p>画面数、OS、認証・課金、既存システムとの接続、運用の分担で費用が変わります。AI・クラウド・ストアなどの継続費用は、開発費とは分けてお示しします。</p>
             </article>
             <article className={styles.miniPrice}>
               <h3>画像・動画の結果に不確実性が大きい場合</h3>
-              <p>先に{practicalityAssessment.name}（{practicalityAssessment.price}・税別）や本格PoC（{developmentStage("poc").price}）で、使える条件を確かめることがあります。すべての案件に必要なわけではありません。</p>
+              <p>先に{practicalityAssessment.name}や本格PoCで、使える条件を確かめることがあります。すべての案件に必要なわけではありません。</p>
             </article>
           </div>
         </div>
-        <p className={styles.notice}><strong>標準500万円は、中心機能1つのWebサービスの例です。</strong>両OSのアプリ一式の価格ではありません。{pricingDisclaimer}</p>
+        <p className={styles.notice}>開発範囲、成果物、納期、費用を合意してから着手します。実データを使う検証や既存コードの詳細調査が必要な場合は、内容と費用を事前にご案内します。</p>
         <div className={styles.linkStack}>
           <Link className="text-link" href="/insights/ai-app-development-cost" data-track="insight_click" data-location="content" data-guide="ai-app-development-cost">AIアプリ開発の費用と見積もりの内訳を読む <ArrowRight size={17} aria-hidden="true" /></Link>
           <Link className="text-link" href="/insights/ai-app-running-cost" data-track="insight_click" data-location="content" data-guide="ai-app-running-cost">公開後の運用費と料金設計を読む <ArrowRight size={17} aria-hidden="true" /></Link>
@@ -309,7 +305,7 @@ export default function AiAppDevelopmentPage() {
       <Section id="related" code="09 / RELATED" title="あわせて確認できるページ" tone="toned">
         <RelatedLinks
           links={[
-            { href: "/ai-development", label: "AI・新サービス開発の全体像", note: "4つの専門分野と参考費用の一覧" },
+            { href: "/ai-development", label: "AI・新サービス開発の全体像", note: "4つの専門分野と開発の進め方" },
             { href: "/ai-development/video-analysis", label: "動画解析AIの開発", note: "録画・スマートフォン動画の解析と組み込み" },
             { href: "/ai-development/image-recognition", label: "画像認識AIの開発", note: "写真から項目を読み取り、確認・記録へ" },
             { href: "/insights/existing-app-ai-integration", label: "既存アプリへAI機能を追加する進め方", track: "insight_click", guide: "existing-app-ai-integration" },

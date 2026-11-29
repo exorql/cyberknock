@@ -30,10 +30,6 @@ export function BusinessServicePage({ id }: { id: BusinessServiceId }) {
   const schema = {
     "@context": "https://schema.org", "@type": "Service", name: service.title, description: service.description,
     url: site.url + businessPath(id), areaServed: "JP", provider: { "@id": site.url + "/#organization" },
-    offers: service.offers.map(offer => ({
-      "@type": "Offer", name: offer.name + "（標準例・初期費用）", description: offer.scope,
-      priceSpecification: { "@type": "PriceSpecification", price: offer.standardManYen * 10000, priceCurrency: "JPY", valueAddedTaxIncluded: false },
-    })),
   }
   return <div className="site-shell business-page">
     <SiteHeader consultationHref={contact} consultationService={id} />
@@ -43,7 +39,6 @@ export function BusinessServicePage({ id }: { id: BusinessServiceId }) {
         <div><p className="business-kicker">{service.name}</p>
           <h1>{service.headline[0]}<span>{service.headline[1]}</span></h1>
           <p className="business-lead">{service.description}</p>
-          <p className="business-hero-price"><span>{service.primary.name}</span> <span>標準例 <strong>{service.primary.standardManYen}万円</strong>（初期・税別）</span></p>
           <div className="business-actions"><Link className="button button-primary" href={contact} data-track="cta_click" data-location="hero" data-service={id}>この業務を無料で相談する</Link>
             <a className="text-link" href="#pricing" data-track="cta_click" data-location="hero" data-service={id}>支援範囲と料金を見る</a></div>
         </div><WorkflowExample kind={automation ? "order" : "ledger"} />
@@ -70,17 +65,17 @@ export function BusinessServicePage({ id }: { id: BusinessServiceId }) {
 
       <section id="pricing" className="section"><div className="wrap">
         <p className="section-label">料金・納品物</p><h2 className="business-title">最初にかかる費用</h2>
-        <p className="business-intro">初回相談は無料です。以下は税別の参考料金です。範囲・成果物・お見積もりをご確認いただいてから着手します。</p>
+        <p className="business-intro">初回相談・概算見積もりは無料です。以下は税別の参考価格帯です。固定料金や上限額ではなく、必要な機能・業務規模に応じて個別にお見積もりします。</p>
         {service.offers.map(offer => <article className="business-offer" key={offer.name}>
-          <div><h3>{offer.name}</h3><p className="business-price"><span>標準例</span><strong>{offer.standardManYen}</strong>万円</p>
-            <p>目安 {offer.rangeManYen[0]}〜{offer.rangeManYen[1]}万円（税別）</p></div>
+          <div><h3>{offer.name}</h3><p className="business-price"><strong>{offer.rangeManYen[0]}〜{offer.rangeManYen[1]}万円</strong></p>
+            <p>参考価格帯（税別）</p></div>
           <div><p>{offer.scope}</p><dl className="business-spec"><div><dt>納品するもの</dt><dd>{offer.delivery}</dd></div>
             <div><dt>見積が変わる条件</dt><dd>{offer.variable}</dd></div></dl>
             <Link href={contact} className="text-link" data-track="cta_click" data-location="services" data-service={id}>{offer.name}を相談する</Link></div>
         </article>)}
         <aside className="business-design"><h3>先に投資判断をしたい場合</h3>
-          <p><strong>{investmentDesign.name}　標準{investmentDesign.standardManYen}万円（税別）</strong></p><p>{investmentDesign.scope}</p>
-          {automation && <p>例：設計{investmentDesign.standardManYen}万円＋設計済みの作業を除く実装{service.primary.standardManYen}万円＝初期合計{investmentDesign.standardManYen + service.primary.standardManYen}万円。直接実装に進む場合は必要な設計を含めてお見積もりします。</p>}
+          <p><strong>{investmentDesign.name}</strong>（個別見積もり）</p><p>{investmentDesign.scope}</p>
+          {automation && <p>直接実装に進む場合は、必要な設計を含めてお見積もりします。</p>}
           <Link className="text-link" href={contact} data-track="cta_click" data-location="process" data-service={id}>相談して進め方を決める</Link>
         </aside>
         <p className="business-cost-note">お客様が直接契約する業務ソフト・クラウド・AIの利用料は、導入費・継続支援費とは別にかかります。出張や大量のデータ整備も別途お見積もりします。作業中に部門・連携先・移行範囲を追加する場合は、追加費用と日程を合意してから進めます。</p>
@@ -88,9 +83,9 @@ export function BusinessServicePage({ id }: { id: BusinessServiceId }) {
 
       <section className="section business-tint"><div className="wrap business-layout">
         <div><p className="section-label">導入後の費用</p><h2 className="business-title">継続サポート</h2>
-          <p>導入費とは別の任意契約です。初回3か月を目安に、毎月の作業範囲を決めて効果を振り返ります。日々の入力・承認を行う社内担当者、障害時の連絡先、当社が調査・復旧を担う範囲を引き継ぎ時に確認します。</p></div>
+          <p>導入費とは別の任意契約です。費用は毎月の支援範囲に応じて個別にお見積もりします。初回3か月を目安に、毎月の作業範囲を決めて効果を振り返ります。日々の入力・承認を行う社内担当者、障害時の連絡先、当社が調査・復旧を担う範囲を引き継ぎ時に確認します。</p></div>
         <div className="business-rows">{supportPlans.map(plan => <article key={plan.name}>
-          <h3>{plan.name}</h3><p className="business-monthly">月{plan.monthlyManYen}万円{plan.from && "から"} <small>（税別）</small></p>
+          <h3>{plan.name}</h3>
           <p>{plan.scope}</p><p className="business-exclusion">別途見積：{plan.outside}</p>
         </article>)}</div>
       </div></section>

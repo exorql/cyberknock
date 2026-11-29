@@ -69,7 +69,7 @@ export const specialistPages: Record<SpecialistPageId, SpecialistPage> = {
     source: "mvp_development",
     defaultService: "product",
     title: "MVP開発・新規サービスのWeb開発 | Cyber Knock",
-    description: "新サービスの中心機能を一つに絞り、顧客が試せるWebサービスを開発。参考費用300万〜800万円、標準500万円。認証、管理画面、利用計測、運用手順を含む範囲を整理して進めます。",
+    description: "新サービスの中心機能を一つに絞り、顧客が試せるWebサービスを開発。必要な機能と規模に応じて個別にお見積もり。認証、管理画面、利用計測、運用手順を含む範囲を整理して進めます。",
     h1: "MVP・新規サービス開発",
     breadcrumb: "MVP開発",
     serviceName: "MVP開発・新規サービスのWeb開発",

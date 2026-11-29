@@ -79,7 +79,7 @@ export default function QualityEvaluationPage() {
                 <li><strong>比較の範囲</strong>　用途・入力条件・評価基準・比較対象の版を固定し、代表例と失敗しやすい例の双方を用意します。</li>
                 <li><strong>判断材料</strong>　条件と版を明記した比較表、重大な失敗例、品質・原価・待ち時間の差、採用・条件付き採用・見送りの理由を記録します。</li>
               </ul>
-              <p>新しい画像・動画AIの実用性を検証する場合は、<Link href="/ai-development#standard-offers">画像・動画AI実用性判定（60万円・税別）</Link>の対象をご確認ください。</p>
+              <p>新しい画像・動画AIの実用性を検証する場合は、<Link href="/ai-development#standard-offers">画像・動画AI実用性判定</Link>の対象をご確認ください。</p>
             </section>
             <section className="info-note" aria-labelledby="consult">
               <h2 id="consult">AI機能の開発・技術検証について</h2>

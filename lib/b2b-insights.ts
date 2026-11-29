@@ -1,6 +1,7 @@
 import { videoAnalysisRequestGuide } from "./b2b-video-analysis-procurement.ts"
 import { operationsInsights } from "./b2b-operations-insights.ts"
 import { developmentInsights } from "./b2b-development-insights.ts"
+import { developmentStage } from "./ai-development-pricing.ts"
 
 export type InsightSection = {
   heading: string
@@ -129,7 +130,7 @@ export const insights: InsightArticle[] = [
             ["保守費", "モデル更新の頻度、障害受付時間、品質確認の頻度", "月額内で行う作業、都度見積もりとなる変更"],
           ],
         },
-        link: { href: "/ai-development#standard-offers", label: "Cyber Knockに技術検証を依頼する場合の料金と納品物" },
+        link: { href: "/ai-development#standard-offers", label: "Cyber Knockに技術検証を依頼する場合の範囲と納品物" },
       },
       {
         heading: "6. データ・権利・検収を事前に決める",
@@ -172,7 +173,7 @@ export const insights: InsightArticle[] = [
     ],
     faqs: [
       { question: "仕様書がなくてもAI開発を相談できますか？", answer: "可能です。解決したいこと、誰が使うか、現在の課題を説明する段階から始められます。未定の事項はそのまま伝える方が合理的です。" },
-      { question: "AI開発の費用はどのくらいかかりますか？", answer: "外注先には、検証費、画面やAPIの実装費、月間の利用料、保守費を分けて提示してもらいます。Cyber Knockでは、新しいWebサービスのMVPを300万〜800万円（標準500万円・税別）、本開発や既存システムへの組み込みを個別見積もりとしています。画像・動画で使える条件を先に確かめる場合の標準検証は60万円（税別）です。" },
+      { question: "AI開発の費用はどのくらいかかりますか？", answer: "外注先には、検証費、画面やAPIの実装費、月間の利用料、保守費を分けて提示してもらいます。Cyber Knockでは、新しいWebサービスのMVPを300万〜800万円（中心機能1つのWebサービスの参考価格帯・税別）、本開発や既存システムへの組み込みを個別見積もりとしています。画像・動画で使える条件を先に確かめる場合の標準検証は60万円（税別）です。" },
       { question: "AI開発会社の比較では何を重視すべきですか？", answer: "課題の理解、評価・検収方法、UIや運用の範囲、データの扱い、継続費用まで説明できるか確認します。デモやモデル名だけで判断しないことが大切です。" },
       { question: "PoCなしでWebやモバイルアプリを開発できますか？", answer: "要件や方式が明確ならPoCを独立させずに実装から着手する場合もあります。必要なデータの適合性や品質が不明な場合は先に検証します。" },
     ],
@@ -331,6 +332,7 @@ export const insights: InsightArticle[] = [
         paragraphs: [
           "撮影条件や対象の見え方に不確実性が大きい場合に限り、本開発の前に使える条件を確かめます。Cyber Knockの「画像・動画AI実用性判定」は標準60万円（税別）です。対象は1用途・1種類の入力・1種類の出力です。動画を使う場合は合計15分以内、評価は最大30単位、比較は最大2方式です。たとえば「録画から対象動作の開始時刻を返す」なら、どの動作を1件として採点するかを決め、発注側で正解の時刻を用意します。",
           "納品するのは、合意したサンプルでの成否、失敗する条件、処理時間・原価と次の開発判断をまとめた評価資料です。対象を増やす場合や、長尺対応、修正画面、既存アプリへの組み込みが必要な場合は個別見積もりです。",
+          `その他の技術検証の参考費用は、小規模技術検証が${developmentStage("small-validation").price}、評価基準を定めた本格PoCが${developmentStage("poc").price}（いずれも税別）です。用途・素材・評価範囲に応じた個別見積もりであり、必須の工程や固定料金ではありません。`,
         ],
         link: { href: "/ai-development#standard-offers", label: "画像・動画AI実用性判定の標準条件と納品内容を見る" },
         table: {

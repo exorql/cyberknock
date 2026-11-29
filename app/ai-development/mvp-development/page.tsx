@@ -14,7 +14,7 @@ import {
   specialistStyles as styles,
 } from "@/components/development/specialist-lp"
 import { specialistMetadata } from "@/lib/ai-development-pages"
-import { developmentStage, mvpPlan, practicalityAssessment } from "@/lib/ai-development-pricing"
+import { mvpPlan, practicalityAssessment } from "@/lib/ai-development-pricing"
 import { site } from "@/lib/site"
 
 const id = "mvp-development" as const
@@ -52,14 +52,13 @@ const steps = [
 
 const faqs = [
   { q: "MVPとは何ですか？", a: "新しいサービスの中心的な価値を、実際の利用者に試してもらうための最小の製品です。見せるだけの画面でなく、利用者が中心機能を使い、運営側が利用状況を確認できる状態を目指します。" },
-  { q: "標準500万円には何が含まれますか？", a: "中心機能を一つに絞ったWebサービス、認証、管理画面、利用計測、運用手順と改善計画です。課金の要否は事前に確認します。両OSアプリや複雑な外部連携などは別途見積もります。" },
+  { q: "Webサービスの参考価格には何が含まれますか？", a: "中心機能を一つに絞ったWebサービス、認証、管理画面、利用計測、運用手順と改善計画です。課金の要否は事前に確認します。両OSアプリや複雑な外部連携などは別途見積もります。" },
   { q: "社内にエンジニアがいなくても依頼できますか？", a: "はい。貴社には事業判断、試用する顧客との調整、業務上の正解の確認をお願いします。Cyber Knockは設計・実装・技術評価と運用手順の作成を担当し、公開後の問い合わせや保守の分担も事前に決めます。" },
   { q: "AIを使う新サービスでも、最初から開発できますか？", a: "用途と方式が明確ならMVP実装から進められます。画像や動画で期待する結果が出るかなど、不確実性が高い部分だけ先に有償で検証する場合があります。すべての案件にPoCを追加するわけではありません。" },
   { q: "MVPの後も、そのまま追加開発できますか？", a: "追加開発・運用改善をご相談いただけます。初期に公開後の変更を見据えた構成と引き継ぎ資料を整えますが、必要な機能や利用規模が変われば、改修範囲と費用を改めて見積もります。売上や事業化の成功を保証するものではありません。" },
 ] as const
 
 export default function MvpDevelopmentPage() {
-  const poc = developmentStage("poc")
   return (
     <SpecialistShell id={id}>
       <SpecialistHero
@@ -69,7 +68,6 @@ export default function MvpDevelopmentPage() {
         body="中心機能を一つに絞ったWebサービスを企画・開発。AIを使わない新規事業にも対応します。"
         primaryLabel="無料で開発相談する"
         secondary={{ label: "標準プランの範囲を見る", href: "#scope" }}
-        proofLine={<><span>参考費用</span><strong>{mvpPlan.range}</strong><span>（税別）・</span><strong>{mvpPlan.standard}</strong><span>（Web・中心機能1つ／アプリは別見積もり）</span></>}
         note="初回相談無料・全国オンライン対応"
         visual={
           <figure className={styles.concept} aria-label="MVPの構成例">
@@ -228,14 +226,14 @@ export default function MvpDevelopmentPage() {
       <Section
         id="pricing"
         code="07 / PRICING"
-        title={`参考費用は${mvpPlan.range}、${mvpPlan.standard}です`}
+        title="開発費用について"
         lead="中心機能、データや外部連携、確認の日程を伺ったうえで、範囲と費用、期間をお見積もりします。一律の最短期間はお約束していません。"
       >
         <div className={styles.priceLayout}>
           <article className={styles.priceMain}>
             <h3>新規事業MVP開発（Webサービス）</h3>
             <p className={styles.priceFigure}>{mvpPlan.range}<small>（税別）</small></p>
-            <p className={styles.priceSub}>{mvpPlan.standard}：中心機能1つのWebサービスの例</p>
+            <p className={styles.priceSub}>参考価格：中心機能1つのWebサービスの例</p>
             <dl className={styles.terms}>
               <div><dt>標準に含むもの</dt><dd>{mvpPlan.includes.join("、")}。</dd></div>
               <div><dt>事前に確認</dt><dd>{mvpPlan.confirm}</dd></div>
@@ -255,11 +253,11 @@ export default function MvpDevelopmentPage() {
             </article>
             <article className={styles.miniPrice}>
               <h3>AIを使う部分に不確実性がある場合</h3>
-              <p>必要な部分に限り、{practicalityAssessment.name}（{practicalityAssessment.price}）や本格PoC（{poc.price}）で先に確かめることがあります。</p>
+              <p>必要な部分に限り、{practicalityAssessment.name}や本格PoCで先に確かめることがあります。</p>
             </article>
           </div>
         </div>
-        <p className={styles.notice}>上記の価格帯は、個別見積もりのための税別の参考費用です。固定料金ではなく、合意した範囲と受入条件にもとづいてお見積もりします。</p>
+        <p className={styles.notice}>上記は中心機能を一つに絞ったWebサービスの税別参考価格帯です。固定料金や上限額ではなく、機能・規模・受入条件に応じて個別にお見積もりします。</p>
         <div className={styles.linkStack}>
           <Link className="text-link" href="/insights/mvp-development-cost" data-track="insight_click" data-location="content" data-guide="mvp-development-cost">MVP開発の費用と含まれる範囲を読む <ArrowRight size={17} aria-hidden="true" /></Link>
         </div>
@@ -321,7 +319,7 @@ export default function MvpDevelopmentPage() {
       <Section id="related" code="11 / RELATED" title="あわせて確認できるページ" tone="toned">
         <RelatedLinks
           links={[
-            { href: "/ai-development", label: "AI・新サービス開発の全体像", note: "4つの専門分野と参考費用の一覧" },
+            { href: "/ai-development", label: "AI・新サービス開発の全体像", note: "4つの専門分野と開発の進め方" },
             { href: "/ai-development/ai-app-development", label: "AIを使うアプリの開発", note: "写真・動画・文章を扱うAI機能とアプリ" },
             { href: "/insights/mvp-development-cost", label: "MVP開発の費用と含まれる範囲", track: "insight_click", guide: "mvp-development-cost" },
             { href: "/insights/mvp-scope-validation", label: "MVPで作る範囲と検証する指標", track: "insight_click", guide: "mvp-scope-validation" },

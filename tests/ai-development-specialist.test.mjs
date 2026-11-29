@@ -184,7 +184,8 @@ test("published prices come from one definition and match the approved scope", (
     ["本開発・既存システム統合", "個別見積もり"],
     ["継続開発・運用改善", "個別見積もり"],
   ])
-  assert.equal(mvpPlan.standardManYen, 500)
+  assert.equal(mvpPlan.range, "300万〜800万円")
+  assert.ok(!("standardManYen" in mvpPlan))
   assert.deepEqual([...mvpPlan.rangeManYen], [300, 800])
   assert.match(mvpPlan.separate, /両OS/)
   assert.equal(practicalityAssessment.price, "60万円")
@@ -278,5 +279,30 @@ test("initial navigation does not speculatively fetch other acquisition routes a
     assert.ok(existsSync(new URL("../public/images/product/choleste-store-" + name + "-480.webp", import.meta.url)))
     assert.ok(hub.includes("choleste-store-" + name + "-480.webp 480w"))
     assert.ok(hub.includes("choleste-store-" + name + ".webp 804w"))
+  }
+})
+
+test("acquisition pages lead with estimates while scoped reference prices remain in cost guides", () => {
+  const hub = read("app/ai-development/page.tsx")
+  assert.doesNotMatch(hub, /mvpPlan\.(range|standard)|practicalityAssessment\.price|item\.price|detail\.price|\d+万円/)
+  for (const id of ["ai-app-development", "video-analysis", "image-recognition"]) {
+    const page = read("app/ai-development/" + id + "/page.tsx")
+    assert.doesNotMatch(page, /mvpPlan\.(range|standard)|practicalityAssessment\.price|\d+万円|developmentStage\("poc"\)\.price/, id)
+    assert.match(page, /個別にお見積もり|個別に見積もります/, id)
+  }
+  const shared = read("components/development/specialist-lp.tsx")
+  assert.doesNotMatch(shared, /practicalityAssessment\.price|small\.price|poc\.price/)
+  const mvp = read("app/ai-development/mvp-development/page.tsx")
+  assert.equal((mvp.match(/mvpPlan\.range\b/g) || []).length, 1)
+  assert.doesNotMatch(mvp, /mvpPlan\.standard|practicalityAssessment\.price|標準500万円|proofLine=/)
+  assert.doesNotMatch(read("lib/ai-development-pages.ts"), /標準500万円/)
+  const business = read("components/business-service-page.tsx")
+  assert.match(business, /offer\.rangeManYen\[0\]/)
+  assert.doesNotMatch(business, /standardManYen|monthlyManYen|priceSpecification|business-hero-price/)
+  for (const p of ["lib/b2b-insights.ts", "lib/b2b-development-insights.ts"]) {
+    const text = read(p)
+    assert.match(text, /60万円/)
+    assert.match(text, /300万〜800万円/)
+    assert.doesNotMatch(text, /標準500万円|標準例[は、]?500万円/)
   }
 })

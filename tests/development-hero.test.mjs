@@ -147,7 +147,7 @@ test("Case study CTAs unify to /ai-development#contact and OGP images exist for 
   assert.ok(demoPage.includes("/images/og/ai-sports-trainer-demo.png"))
 })
 
-test("B2B LP showcases Choleste AI commercial proof, consultation shortcuts, and presents scoped reference prices", () => {
+test("B2B LP showcases Choleste AI commercial proof, consultation shortcuts, and explains quote-based development", () => {
   assert.ok(page.includes("コレステAI"))
   const storeScreens = ["meal-analysis", "lipid-report", "lab-history"]
   for (const screen of storeScreens) {
@@ -169,11 +169,11 @@ test("B2B LP showcases Choleste AI commercial proof, consultation shortcuts, and
     assert.ok(page.includes(`"${service}"`))
   }
   const pricing = readFileSync(new URL("../lib/ai-development-pricing.ts", import.meta.url), "utf8")
-  for (const approvedPrice of ["30万〜80万円", "80万〜250万円", "300万〜800万円", "標準500万円", "個別見積もり"]) {
+  for (const approvedPrice of ["30万〜80万円", "80万〜250万円", "300万〜800万円", "個別見積もり"]) {
     assert.ok(pricing.includes(approvedPrice), `missing reference price: \${approvedPrice}`)
   }
-  assert.ok(page.includes("hubPriceOrder.map(developmentStage)"), "the hub renders the shared price definition")
-  assert.match(page, /const hubPriceOrder: DevelopmentStageId\[\] = \["production", "mvp", "continuous", "poc", "small-validation"\]/)
+  assert.ok(page.includes("hubStageOrder.map(developmentStage)"), "the hub renders shared development scope")
+  assert.match(page, /const hubStageOrder: DevelopmentStageId\[\] = \["production", "mvp", "continuous", "poc", "small-validation"\]/)
   assert.ok(page.includes('id="pricing"'))
   assert.ok(pricing.includes('税別の参考費用'))
   assert.ok(pricing.includes('固定料金や認識精度の保証ではありません'))

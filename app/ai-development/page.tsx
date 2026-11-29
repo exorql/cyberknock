@@ -8,7 +8,7 @@ import { projectSteps } from "@/components/development/project-steps"
 import { DemoVideoPlayer } from "@/components/development/demo-video-player"
 import { InsightsEntryPoints } from "@/components/insights-entrypoints"
 import { specialistPageIds, specialistPages } from "@/lib/ai-development-pages"
-import { developmentStage, freeConsultationScope, mvpPlan, practicalityAssessment, pricingDisclaimer, type DevelopmentStageId } from "@/lib/ai-development-pricing"
+import { developmentStage, freeConsultationScope, practicalityAssessment, type DevelopmentStageId } from "@/lib/ai-development-pricing"
 import { site } from "@/lib/site"
 import styles from "./development.module.css"
 
@@ -102,15 +102,13 @@ const consultationShortcuts = [
 
 const developmentAreas = specialistPageIds.map((id) => specialistPages[id])
 
-// Production development first; validation is an optional step, not the headline offer.
-const hubPriceOrder: DevelopmentStageId[] = ["production", "mvp", "continuous", "poc", "small-validation"]
-
-const individualQuote = developmentStage("production").price
-const areaDetails: Record<string, { kicker: string; fit: string; price: string }> = {
-  "ai-app-development": { kicker: "AI APP", fit: "AIの結果を、利用者が使うアプリとして公開したい。既存アプリにAI機能を加えたい。", price: `Web MVPは${mvpPlan.range}。モバイル・既存アプリへの組み込みは${individualQuote}` },
-  "video-analysis": { kicker: "VIDEO", fit: "録画やスマートフォン動画から、動きや場面を取り出す機能を作りたい。", price: `本開発・既存サービスへの組み込みは${individualQuote}` },
-  "image-recognition": { kicker: "IMAGE", fit: "写真から項目を読み取り、人が確認して記録や既存システムへ渡したい。", price: `本開発・アプリへの組み込みは${individualQuote}` },
-  "mvp-development": { kicker: "MVP", fit: "新しいサービスの中心機能を、まず顧客に試してもらいたい。AIを使わない案件も対象。", price: `${mvpPlan.range}、${mvpPlan.standard}（Web・税別）` },
+// Development scope first; validation is an optional step, not a price-led offer.
+const hubStageOrder: DevelopmentStageId[] = ["production", "mvp", "continuous", "poc", "small-validation"]
+const areaDetails: Record<string, { kicker: string; fit: string }> = {
+  "ai-app-development": { kicker: "AI APP", fit: "AIの結果を、利用者が使うアプリとして公開したい。既存アプリにAI機能を加えたい。" },
+  "video-analysis": { kicker: "VIDEO", fit: "録画やスマートフォン動画から、動きや場面を取り出す機能を作りたい。" },
+  "image-recognition": { kicker: "IMAGE", fit: "写真から項目を読み取り、人が確認して記録や既存システムへ渡したい。" },
+  "mvp-development": { kicker: "MVP", fit: "新しいサービスの中心機能を、まず顧客に試してもらいたい。AIを使わない案件も対象。" },
 }
 
 const faqs = [
@@ -136,7 +134,7 @@ const faqs = [
   },
   {
     q: "費用や期間、成果物の権利はどのように決まりますか？",
-    a: `新しいWebサービスのMVPは${mvpPlan.range}（${mvpPlan.standard}・税別）、本開発や既存システムへの組み込みは${developmentStage("production").price}です。合意した範囲で見積もりを提示し、条件外の開発や調査は別途お見積もりします。日程は範囲と素材の受領時期を確認して決めます。NDA、契約形態（準委任・請負）、成果物および知的財産権の帰属は、着手前に契約書で明確に定めます。`,
+    a: "目的や機能、既存システムとの連携、運用の分担を伺い、個別にお見積もりします。初回相談・概算見積もりは無料です。合意した範囲外の開発や調査は別途見積もります。日程は範囲と素材の受領時期を確認して決めます。NDA、契約形態（準委任・請負）、成果物および知的財産権の帰属は、着手前に契約書で明確に定めます。",
   },
 ] as const
 
@@ -275,7 +273,6 @@ export default function AiDevelopmentPage() {
                     <span className={styles.areaKicker}>{detail.kicker}</span>
                     <strong className={styles.areaTitle}>{area.hubLabel}</strong>
                     <span className={styles.areaFit}>{detail.fit}</span>
-                    <span className={styles.areaPrice}>{detail.price}</span>
                     <span className={styles.areaMore}>詳しく見る <ArrowRight size={16} aria-hidden="true" /></span>
                   </Link>
                 )
@@ -578,15 +575,14 @@ export default function AiDevelopmentPage() {
             <div className={styles.chapterHead}>
               <p className={styles.sectionCode}>04 / ESTIMATED COST</p>
               <div>
-                <h2 id="pricing-title" className={styles.chapterTitle}>AI開発の参考費用。</h2>
-                <p className={styles.chapterLead}>商用サービスの本開発や既存システムへの組み込みは、範囲を確認して個別にお見積もりします。新しいWebサービスのMVPと、必要な場合の技術検証は参考費用を公開しています。</p>
+                <h2 id="pricing-title" className={styles.chapterTitle}>開発費用について</h2>
+                <p className={styles.chapterLead}>ご依頼内容や必要な機能、開発規模に応じて個別にお見積もりします。初回相談・概算見積もりは無料です。構想段階からご相談いただけます。</p>
               </div>
             </div>
             <div className={styles.priceGrid}>
-              {hubPriceOrder.map(developmentStage).map((item) => (
+              {hubStageOrder.map(developmentStage).map((item) => (
                 <article className={styles.challengeCard} key={item.id}>
                   <h3>{item.title}</h3>
-                  <p className={styles.priceAmount}>{item.price}</p>
                   <p>{item.audience}</p>
                   <p className={styles.challengeScope}>{item.scope}</p>
                   {item.id === "mvp" && (
@@ -608,13 +604,13 @@ export default function AiDevelopmentPage() {
                 </article>
               ))}
             </div>
-            <p className={styles.disclosure}>{pricingDisclaimer}<Link href="#standard-offers" className="subtle-link">画像・動画AI実用性判定</Link>は、対象データと納品物の範囲を確認したうえで固定見積もりを提示します。</p>
+            <p className={styles.disclosure}>費用の目安や見積もりの内訳は、<Link href="/insights/ai-app-development-cost" className="subtle-link" data-track="insight_click" data-location="content" data-guide="ai-app-development-cost">AIアプリ開発の費用</Link>、<Link href="/insights/ai-video-analysis-poc-cost" className="subtle-link" data-track="insight_click" data-location="content" data-guide="ai-video-analysis-poc-cost">動画解析AI開発の費用</Link>、<Link href="/insights/image-recognition-ai-development-cost" className="subtle-link" data-track="insight_click" data-location="content" data-guide="image-recognition-ai-development-cost">画像認識AI開発の費用</Link>、<Link href="/insights/mvp-development-cost" className="subtle-link" data-track="insight_click" data-location="content" data-guide="mvp-development-cost">MVP開発の費用</Link>をご覧ください。</p>
 
             <div id="standard-offers" className={styles.offerGrid}>
               <article className={styles.offerCard}>
                 <p className={styles.sectionCode}>OPTIONAL / 本開発の前に確かめる場合</p>
                 <h3>{practicalityAssessment.name}</h3>
-                <p className={styles.offerPrice}>{practicalityAssessment.price}<small>（税別）</small></p>
+                <p>対象データと納品物の範囲を確認し、費用を事前にお見積もりします。</p>
                 <p>{practicalityAssessment.audience}すべての案件に必要なわけではなく、既存の技術で条件が見通せる場合は実装から進めます。</p>
                 <dl className={styles.offerTerms}>
                   <dt>ご用意いただくもの</dt><dd>{practicalityAssessment.requirements}</dd>
@@ -623,6 +619,7 @@ export default function AiDevelopmentPage() {
                   <dt>適用条件・対象外</dt><dd>{practicalityAssessment.exclusions}</dd>
                 </dl>
                 <div className={styles.offerLinks}>
+                  <Link href="/insights/ai-video-analysis-poc-cost" className={styles.challengeGuideLink} data-track="insight_click" data-location="content" data-guide="ai-video-analysis-poc-cost">事前検証の費用と条件を見る <ArrowRight size={15} aria-hidden="true" /></Link>
                   <Link href="#report-sample" className={styles.challengeGuideLink}>
                     評価レポートの見本を読む（架空の例） <ArrowRight size={15} aria-hidden="true" />
                   </Link>

@@ -1,7 +1,7 @@
 /**
- * Published reference prices for AI / new-service development (all excluding tax).
- * The hub (/ai-development) and the four specialist pages read from this single
- * definition so that scope and price never drift between parent and child pages.
+ * Reference costs and scope for AI / new-service development (all excluding tax).
+ * Keep numerical estimates in cost guides, except the scoped Web MVP range.
+ * Acquisition LPs describe scope and individual estimates, not fixed prices.
  * These are reference prices for an estimate, not market prices or order history.
  */
 
@@ -48,7 +48,7 @@ export const developmentStages: readonly DevelopmentStage[] = [
     id: "mvp",
     title: "新規事業MVP開発",
     price: "300万〜800万円",
-    audience: "標準500万円。自社の顧客に新しいサービスを試してもらいたい事業責任者向けです。",
+    audience: "自社の顧客に新しいサービスを試してもらいたい事業責任者向けです。",
     scope: "中心機能を一つに絞ったWebサービス、認証・管理画面、利用計測、運用手順と改善計画を納品します。課金の要否は事前に確認し、両OSのアプリや複雑な連携は別途見積もります。",
   },
   {
@@ -76,9 +76,7 @@ export function developmentStage(id: DevelopmentStageId): DevelopmentStage {
 /** Standard web MVP plan. Web only; both mobile OS apps are always estimated separately. */
 export const mvpPlan = {
   rangeManYen: [300, 800] as const,
-  standardManYen: 500,
   range: "300万〜800万円",
-  standard: "標準500万円",
   includes: ["中心機能1つのWebサービス", "認証（ログイン）", "管理画面", "利用計測", "運用手順", "改善計画"],
   confirm: "課金の要否、利用者と権限、扱うデータ、公開先は着手前に確認します。",
   separate: "両OS（iOS・Android）のアプリ、複雑な外部連携、大規模なデータ移行、合意範囲を超える機能は別途見積もりです。",

@@ -53,10 +53,10 @@ export default function Home() {
       <div className={styles.heroCopy}>
         <p className={styles.heroEyebrow}>中小・中堅企業の業務改善・AI導入・システム開発</p>
         <h1 id="hero-title" className={styles.heroTitle}><span>AIとシステムで、</span><span className={styles.heroAccent}>仕事を変える。</span></h1>
-        <p className={styles.heroLead}><span className="keep-phrase">受発注・見積・報告やExcel管理の手間を減らす仕組みから、</span><span className="keep-phrase">AIを使った新しいサービスまで。</span></p>
-        <p className={styles.heroBody}><span className="keep-phrase">自社でAIアプリを企画・開発・運用してきたエンジニアが、</span>社内にIT担当者がいなくても、課題の整理から導入後の運用まで直接支援します。</p>
+        <p className={styles.heroLead}>受発注・見積・報告・Excel管理の効率化から、新しいサービスの開発まで。</p>
+        <p className={styles.heroBody}>社内にIT担当者がいなくても、自社AIアプリを開発・運用するエンジニアが直接支援します。</p>
         <div className={styles.heroActions}><Link href="#contact" className="button button-primary" data-track="cta_click" data-location="hero">無料で相談する <ArrowUpRight size={20} aria-hidden="true" /></Link><Link href="#services" className="text-link" data-track="cta_click" data-location="hero">支援内容と料金を見る <ArrowRight size={18} aria-hidden="true" /></Link></div>
-        <p className={styles.heroNote}>初回相談は無料・オンライン　／　予算や仕様が未定でも構いません</p>
+        <p className={styles.heroNote}>初回相談無料・全国オンライン対応<span className={styles.heroNoteSeparator} aria-hidden="true">／</span><span>予算・仕様は未定でも可</span></p>
       </div>
       <figure className={styles.heroStage}>
         <div className={styles.stageTop}><span><i aria-hidden="true" />自社で開発・運用中のAIアプリ</span><span className={styles.stageSource}>アプリ実画面・App Store掲載画像</span></div>

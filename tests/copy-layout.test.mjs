@@ -13,7 +13,7 @@ const headingById = (source, id) => {
 };
 
 test("unnecessary manual line breaks remain absent from specified headings", () => {
-  for (const id of ["approach-title", "case-title", "services-title", "process-title"]) {
+  for (const id of ["case-title", "services-title", "process-title", "example-title", "specialist-title"]) {
     const heading = headingById(home, id);
     assert.ok(heading, id);
     assert.doesNotMatch(heading, /<br\b/, id);

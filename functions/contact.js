@@ -30,7 +30,7 @@ const isGuideForSource = (value, source) => isKnownGuide(value) && GUIDE_SOURCES
 const SOURCES = new Set(["home", "business_automation", "business_systems", "sports_dx", "case_study", "security", "privacy", "ai_development", "other"]);
 const BUDGET_LABELS = { undecided: "相談して決めたい", under_50: "50万円未満", "50_100": "50〜100万円", "100_300": "100〜300万円", "300_500": "300〜500万円", over_500: "500万円以上" };
 const SOURCE_LABELS = { business_automation: "業務自動化の相談ページ", business_systems: "業務システムの相談ページ", home: "ホーム", sports_dx: "スポーツDX", case_study: "アプリ事例", security: "セキュリティ", privacy: "プライバシー", ai_development: "AI・プロダクト開発の受託相談", other: "その他" };
-const SERVICE_LABELS = { "business-automation": "AI導入・業務自動化", "business-systems": "Excel・紙の業務をシステム化", "sports-ai": "動画・画像解析／スポーツAI", product: "Web・モバイルプロダクト開発", "ai-improvement": "AI機能の追加・改修", advisory: "開発顧問・技術支援", "sports-dx": "スポーツDX・AI実証", other: "相談しながら整理したい" };
+const SERVICE_LABELS = { "business-automation": "AI導入・業務自動化", "business-systems": "業務システム開発", "sports-ai": "動画・画像解析／スポーツAI", product: "Web・モバイルプロダクト開発", "ai-improvement": "AI機能の追加・改修", advisory: "開発顧問・技術支援", "sports-dx": "スポーツDX・AI実証", other: "相談しながら整理したい" };
 
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), {

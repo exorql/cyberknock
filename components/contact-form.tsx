@@ -7,7 +7,7 @@ import { pageCategory, trackEvent } from "@/lib/analytics"
 import { guideConsultations, guideFromContactSearch, inquiryMessageHint, isGuideForSource, type B2BGuide } from "@/lib/b2b-inquiry"
 
 const services = [
-  ["business-automation", "AI導入・業務自動化"], ["business-systems", "Excel・紙の業務をシステム化"],
+  ["business-automation", "AI導入・業務自動化"], ["business-systems", "業務システム開発"],
   ["sports-ai", "動画・画像解析／スポーツAI"], ["product", "Web・モバイルプロダクト開発"],
   ["ai-improvement", "AI機能の追加・改修"], ["advisory", "開発顧問・技術支援"],
   ["sports-dx", "スポーツDX・AI実証"], ["other", "相談しながら整理したい"],

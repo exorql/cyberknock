@@ -69,7 +69,7 @@ export function CaseStudyContent() {
         <div className="evidence-links">
           <Link href="/ai-development/ai-quality-evaluation" className="text-link">AIの品質評価・公開判断の考え方を読む <ArrowRight size={18} aria-hidden="true" /></Link>
           <Link href="/ai-development/video-analysis#evaluation" className="text-link">動画解析AIの開発で行う評価 <ArrowRight size={18} aria-hidden="true" /></Link>
-          <Link href="/ai-development#standard-offers" className="text-link">自社素材で検証する範囲と料金 <ArrowRight size={18} aria-hidden="true" /></Link>
+          <Link href="/ai-development#standard-offers" className="text-link">自社素材で検証する範囲と進め方 <ArrowRight size={18} aria-hidden="true" /></Link>
           <Link href="/security" className="text-link">AIの限界とデータの取り扱い <ArrowUpRight size={18} aria-hidden="true" /></Link>
         </div>
       </div>

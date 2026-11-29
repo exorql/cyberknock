@@ -5,7 +5,7 @@ import { ContactForm } from "@/components/contact-form"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import { specialistContactHref, specialistJsonLd, specialistPages, type SpecialistPageId } from "@/lib/ai-development-pages"
-import { developmentStage, practicalityAssessment, pricingDisclaimer } from "@/lib/ai-development-pricing"
+import { developmentStage, practicalityAssessment } from "@/lib/ai-development-pricing"
 import styles from "@/app/ai-development/specialist.module.css"
 
 /** Page frame: header/footer consultation links stay on this page's own form. */
@@ -171,14 +171,12 @@ export function ConsultBand({ id, text, label, service }: { id: SpecialistPageId
 }
 
 /**
- * Production development is quoted individually and shown first; the fixed-price
- * assessment and wider validation ranges are optional steps, never the headline offer.
+ * Production development is quoted individually. Optional validation scope stays
+ * visible; numerical reference costs live in the linked commercial guides.
  */
 export function ImageVideoPricing({ id, factors, validationLabel }: { id: SpecialistPageId; factors: readonly string[]; validationLabel: string }) {
   const page = specialistPages[id]
   const production = developmentStage("production")
-  const small = developmentStage("small-validation")
-  const poc = developmentStage("poc")
   return (
     <>
       <div className={styles.priceLayout}>
@@ -194,7 +192,7 @@ export function ImageVideoPricing({ id, factors, validationLabel }: { id: Specia
         <div className={styles.priceSide}>
           <article className={styles.miniPrice} id="practicality-assessment">
             <h3>事前に確かめる場合：{practicalityAssessment.name}</h3>
-            <p className={styles.miniFigure}>{practicalityAssessment.price}<small>（税別・固定見積）</small></p>
+            <p>対象と評価範囲を確認したうえで、着手前に見積もりを提示します。</p>
             <p>{practicalityAssessment.scope}</p>
             <details className={styles.assessment}>
               <summary>納品物・ご用意いただくもの・対象外</summary>
@@ -216,13 +214,13 @@ export function ImageVideoPricing({ id, factors, validationLabel }: { id: Specia
           </article>
           <article className={styles.miniPrice}>
             <h3>標準条件を外れる検証</h3>
-            <p>{small.title} <strong>{small.price}</strong> ／ {poc.title} <strong>{poc.price}</strong>（いずれも税別の参考範囲）。評価の範囲を合意してから見積もります。</p>
+            <p>評価データや比較方式、必要な成果物に応じて、検証範囲と費用を個別にお見積もりします。</p>
           </article>
         </div>
       </div>
       <p className={styles.notice}>
         <strong>検証は必須ではありません。</strong>
-        既存の技術で方式と条件が見通せる場合は、検証を挟まず要件定義と実装から進めます。検証費用に商用の画面開発や本番連携は含みません。{pricingDisclaimer}
+        既存の技術で方式と条件が見通せる場合は、検証を挟まず要件定義と実装から進めます。検証費用に商用の画面開発や本番連携は含みません。初回相談・概算見積もりは無料です。
       </p>
     </>
   )

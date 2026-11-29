@@ -81,7 +81,7 @@ const steps = [
 const faqs = [
   { q: "スマートフォンで撮影した動画でも開発できますか？", a: "ご相談いただけます。画角、明るさ、人物の大きさ、手ぶれ、動きの隠れ方によって解析条件が変わります。対象動画の条件と欲しい結果を確認して、必要な検証と実装の範囲を決めます。" },
   { q: "姿勢や関節の角度を正確に測れますか？", a: "必要な誤差範囲と撮影条件によります。画面上の点を推定できることと、業務判断に使える測定ができることは分けて確認します。見えない箇所や判断できない場面は、保留として返す設計も行います。" },
-  { q: "60万円の判定で、アプリまで完成しますか？", a: "60万円は合意した素材と条件で実用性を判断するための検証です。1用途・1種類の入力・1種類の出力で最大2方式、最大30評価単位、かつ動画合計15分または画像50枚まで。画面開発や本番連携は含まず、別途見積もります。" },
+  { q: "事前検証だけで、アプリまで完成しますか？", a: "事前検証は合意した素材と条件で実用性を判断するための工程です。1用途・1種類の入力・1種類の出力で最大2方式、最大30評価単位、かつ動画合計15分または画像50枚まで。画面開発や本番連携は含まず、別途見積もります。" },
   { q: "工場や店舗のカメラを常時監視するシステムも対象ですか？", a: "このページでは録画やアップロード動画を使う解析・サービス組み込みを中心にご案内しています。カメラ設置、現地対応、24時間監視、設備制御が必要な場合は、対応体制も含めて個別に可否を確認します。" },
   { q: "動画を送らずに相談できますか？", a: "はい。撮影方法、対象となる動作、欲しい結果、月間の本数を分かる範囲でお知らせください。実データを使う段階で、利用権限、保管・削除、検証範囲と費用を合意します。" },
 ] as const
@@ -225,7 +225,7 @@ export default function VideoAnalysisPage() {
       <Section
         id="pricing"
         code="07 / PRICING"
-        title="本開発の見積もりと、事前検証の費用"
+        title="開発費用について"
         lead="動画解析の本開発や既存サービスへの組み込みは、条件を確認して個別に見積もります。撮影条件などに不確実性が大きい場合に限り、先に検証をご提案します。"
         tone="toned"
       >
@@ -257,7 +257,7 @@ export default function VideoAnalysisPage() {
       <Section id="related" code="10 / RELATED" title="あわせて確認できるページ" tone="toned">
         <RelatedLinks
           links={[
-            { href: "/ai-development", label: "AI・新サービス開発の全体像", note: "4つの専門分野と参考費用の一覧" },
+            { href: "/ai-development", label: "AI・新サービス開発の全体像", note: "4つの専門分野と開発の進め方" },
             { href: "/insights/ai-video-analysis-development-request", label: "動画解析の依頼前に整理する条件", track: "insight_click", guide: "ai-video-analysis-development-request" },
             { href: "/insights/ai-video-analysis-poc-cost", label: "動画解析の費用と見積もりの見方", track: "insight_click", guide: "ai-video-analysis-poc-cost" },
             { href: "/cases/ai-sports-trainer#quality-evaluation", label: "分析結果を公開するための評価設計", track: "case_study_click" },

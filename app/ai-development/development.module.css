@@ -270,8 +270,7 @@
 .areaKicker { color: #2e7760; font-family: "Courier New", monospace; font-size: 12px; font-weight: 700; letter-spacing: .05em; }
 .areaTitle { font-size: clamp(19px, 1.7vw, 22px); line-height: 1.45; letter-spacing: -.03em; word-break: auto-phrase; }
 .areaFit { color: #24413a; font-size: 14px; font-weight: 700; line-height: 1.8; word-break: auto-phrase; text-wrap: pretty; }
-.areaPrice { margin-top: auto; padding-top: 12px; border-top: 1px solid #e0e9e1; color: #1d503f; font-size: 12px; font-weight: 700; line-height: 1.7; }
-.areaMore { display: inline-flex; align-items: center; gap: 8px; color: #216b52; font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.areaMore { margin-top: auto; padding-top: 8px; display: inline-flex; align-items: center; gap: 8px; color: #216b52; font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .areaNote { margin-top: 22px; color: #4e655d; font-size: 14px; line-height: 1.9; }
 @media (max-width: 1100px) { .areaGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .areaGrid { grid-template-columns: minmax(0, 1fr); } .areaCard { padding: 20px; } }

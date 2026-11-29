@@ -121,7 +121,7 @@ export const insights: InsightArticle[] = [
             ["保守費", "モデル更新の頻度、障害受付時間、品質確認の頻度", "月額内で行う作業、都度見積もりとなる変更"],
           ],
         },
-        link: { href: "/ai-development#standard-offers", label: "Cyber Knockに検証・レビューを依頼する場合の料金と納品物" },
+        link: { href: "/ai-development#standard-offers", label: "Cyber Knockに技術検証を依頼する場合の料金と納品物" },
       },
       {
         heading: "6. データ・権利・検収を事前に決める",

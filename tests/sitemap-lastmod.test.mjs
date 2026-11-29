@@ -20,9 +20,9 @@ test("sitemap lastmod tracks page changes rather than deployment time", () => {
     businessSystems: "2026-11-29",
     sportsDx: "2026-11-12",
     aiDevelopment: "2026-11-29",
-    aiQualityEvaluation: "2026-11-28",
+    aiQualityEvaluation: "2026-11-29",
     growthWeb: "2026-11-23",
-    caseStudy: "2026-11-28",
+    caseStudy: "2026-11-29",
     security: "2026-11-12",
     privacy: "2026-11-23",
   })

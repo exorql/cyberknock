@@ -15,9 +15,9 @@ const lastSignificantUpdate = {
   businessSystems: "2026-11-29",
   sportsDx: "2026-11-12", // canonical domain and linked content updated
   aiDevelopment: "2026-11-29", // New-service scope and MVP pricing
-  aiQualityEvaluation: "2026-11-28", // quality review service
+  aiQualityEvaluation: "2026-11-29", // evaluation guide, no review offer
   growthWeb: "2026-11-23", // Cyber Knock Growth Web service LP launched
-  caseStudy: "2026-11-28", // release evaluation and failure analysis
+  caseStudy: "2026-11-29", // quality evaluation guide link
   security: "2026-11-12", // canonical domain updated
   privacy: "2026-11-23", // Growth Web LP and demo data handling disclosure added
 } as const

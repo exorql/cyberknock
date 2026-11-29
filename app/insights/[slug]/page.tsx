@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { findInsight, insights } from "@/lib/b2b-insights"
-import { consultationForGuide, guideContactHref } from "@/lib/b2b-inquiry"
+import { consultationForGuide } from "@/lib/b2b-inquiry"
 import styles from "../insights.module.css"
 
 const origin = "https://cyberknock.jp"
@@ -147,11 +147,8 @@ export default async function InsightPage({ params }: Props) {
                 <p className={styles.relatedOverline}>AFTER RELEASE / 運用中のAI機能</p>
                 <h2 id="production-evaluation-heading">公開済みAIの精度・原価を改善するときは</h2>
                 <p>モデルやプロンプトを更新する前に、現行方式と改善案を同じ評価データ・同じ採点基準で比較します。正解と照合できる項目、誤答や保留の内訳、1件当たりの処理費用と人による確認時間を分けて確認すると、変更の採否を判断しやすくなります。</p>
-                <p>基準データと実装担当者がいるチーム向けに、月額20万円（税別）のレビューを用意しています。公開を検討している変更点と困っている失敗例を、概要からご相談ください。</p>
-                <Link href="/ai-development/ai-quality-evaluation">AI品質・原価改善レビューの対象と納品物を見る <ArrowUpRight size={18} aria-hidden="true" /></Link>
-                <Link href={guideContactHref("ai-poc-process-evaluation", "ai-improvement")} data-track="cta_click" data-location="content" data-guide="ai-poc-process-evaluation" data-service="ai-improvement">
-                  運用中のAIの品質・原価改善を相談する（無料） <ArrowUpRight size={18} aria-hidden="true" />
-                </Link>
+                <p>開発・改修の際は、こうした評価を実装と受入条件に組み込みます。自社アプリの事例を交えた評価方法も紹介しています。</p>
+                <Link href="/ai-development/ai-quality-evaluation">AIの品質評価と公開判断の考え方を読む <ArrowUpRight size={18} aria-hidden="true" /></Link>
               </section>
             )}
 

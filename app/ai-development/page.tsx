@@ -12,7 +12,7 @@ import styles from "./development.module.css"
 
 const title = "AI開発・PoC・Web／モバイルアプリ受託開発｜動画解析・骨格推定・マルチモーダルAI | Cyber Knock"
 const description =
-  "画像・動画AI実用性判定は60万円、稼働中のAI品質・原価改善レビューは月額20万円（いずれも税別）。自社アプリの開発・運用経験をもとに、動画解析・生成AIの有償検証からWeb・モバイルへの本番実装まで支援します。"
+  "画像・動画AI実用性判定は60万円（税別）。自社アプリの開発・運用経験をもとに、動画解析・生成AIの有償検証からWeb・モバイルへの本番実装まで支援します。"
 const ogImage = "/images/og/cyberknock-b2b.png"
 
 export const metadata: Metadata = {
@@ -78,7 +78,7 @@ const consultationShortcuts = [
   },
   {
     service: "ai-improvement",
-    label: "AI機能の組み込み・品質や原価の改善を相談する",
+    label: "既存サービスへのAI機能追加・改修を相談する",
   },
   {
     service: "product",
@@ -102,17 +102,7 @@ const standardOffers = [
     detail: { href: "#report-sample", label: "評価レポートの見本を読む（架空の例）" },
     consultation: { service: "sports-ai", label: "検証したい画像・動画の用途を相談する" },
   },
-  {
-    name: "AI品質・原価改善レビュー",
-    price: "月額20万円",
-    audience: "運用中のAI機能で、モデルやプロンプトを更新するか決めたいチーム向けです。改善を実装する担当者がいることが前提です。",
-    requirements: "現行版のモデル・設定、変更候補、正解と判断基準を付けた固定データ、失敗や再処理・費用が分かるログをご用意ください。同等の評価資産があれば、初回の実用性判定を経ずに依頼できます。",
-    scope: "1サービスで固定30評価単位以内、合計15分以内の動画または50枚以内の画像を使用します。現行版と候補版の最大2版を月1回比較し、失敗分の再実行は5評価単位まで各1回です。",
-    delivery: "誤判定・未判定の変化、待ち時間、再試行を含む利用可能な結果1件あたりの原価を比較できる範囲で報告します。変更の採否と、実装担当者が次に直す項目の優先順位をお渡しします。",
-    exclusions: "初回は単月です。新規データの追加、基準の変更、改善実装、常時監視は個別見積もりです。",
-    detail: { href: "/ai-development/ai-quality-evaluation", label: "品質評価の進め方と必要なログを見る" },
-    consultation: { service: "ai-improvement", label: "運用中のAI機能の評価を相談する" },
-  },
+
 ] as const
 
 const developmentPricing = [
@@ -128,10 +118,10 @@ const developmentPricing = [
   { title: "本開発・既存システム統合", price: "個別見積もり", audience: "商用環境への導入や既存システムとの連携を進めたい方へ。", scope: "成果物：要件に応じた実装・テスト・リリース支援。" },
   {
     title: "継続開発・運用改善",
-    consultation: { service: "ai-improvement", label: "運用中のAI機能の改善を相談する" },
+    consultation: { service: "ai-improvement", label: "AI機能の追加・改修を相談する" },
     price: "個別見積もり",
-    audience: "運用中のAI機能で、更新のたびに品質や処理原価を見直したい方へ。",
-    scope: "標準の月次レビューから先の改善実装、機能追加、監視・保守は、変更の頻度と担当範囲に応じて個別に見積もります。",
+    audience: "AI機能の追加・改修や、公開後の機能改善を進めたい方へ。",
+    scope: "対象機能、実装範囲、運用分担に応じて個別に見積もります。必要な品質評価は開発・改修の工程に含めます。",
   },
 ] as const
 
@@ -158,7 +148,7 @@ const faqs = [
   },
   {
     q: "費用や期間、成果物の権利はどのように決まりますか？",
-    a: "標準条件でお引き受けする場合、画像・動画AI実用性判定は60万円（税別）、AI品質・原価改善レビューは月額20万円（税別）です。合意した範囲で固定見積もりを提示し、条件外の開発や調査は個別に見積もります。日程は素材の受領時期を確認して決めます。NDA、契約形態（準委任・請負）、成果物および知的財産権の帰属は、着手前に契約書で明確に定めます。",
+    a: "標準条件でお引き受けする場合、画像・動画AI実用性判定は60万円（税別）です。合意した範囲で固定見積もりを提示し、条件外の開発や調査は個別に見積もります。日程は素材の受領時期を確認して決めます。NDA、契約形態（準委任・請負）、成果物および知的財産権の帰属は、着手前に契約書で明確に定めます。",
   },
 ] as const
 
@@ -229,7 +219,7 @@ export default function AiDevelopmentPage() {
                   実際の技術デモを見る <ArrowDownRight size={18} aria-hidden="true" />
                 </Link>
                 <Link href="#standard-offers" className={`text-link ${styles.secondary}`}>
-                  検証・レビューの料金を見る <ArrowDownRight size={18} aria-hidden="true" />
+                  技術検証の料金を見る <ArrowDownRight size={18} aria-hidden="true" />
                 </Link>
               </div>
               <p className={styles.heroMicro}>
@@ -281,9 +271,9 @@ export default function AiDevelopmentPage() {
 
         <section id="standard-offers" className={styles.chapter} aria-labelledby="standard-offers-title">
           <div className="wrap">
-            <h2 id="standard-offers-title" className={styles.chapterTitle}>AI検証・改善の標準料金</h2>
+            <h2 id="standard-offers-title" className={styles.chapterTitle}>AI技術検証の標準料金</h2>
             <p className={styles.chapterLead}>
-              新しいAI機能を採用する判断と、運用中の機能を更新する判断。それぞれに必要なデータと納品物を定めた、法人向けの標準商品です。
+              手元の画像・動画でAI機能が業務に使えるか、本開発に進む前に確かめるための標準商品です。
             </p>
             <div className={styles.offerGrid}>
               {standardOffers.map((offer) => (
@@ -636,7 +626,7 @@ export default function AiDevelopmentPage() {
                 </article>
               ))}
             </div>
-            <p className={styles.disclosure}>上記の価格帯は個別見積もりのための税抜の参考費用です。固定料金や認識精度の保証ではありません。<Link href="#standard-offers" className="subtle-link">2つの標準商品</Link>は、対象データと納品物の範囲を確認したうえで固定見積もりを提示します。</p>
+            <p className={styles.disclosure}>上記の価格帯は個別見積もりのための税抜の参考費用です。固定料金や認識精度の保証ではありません。<Link href="#standard-offers" className="subtle-link">画像・動画AI実用性判定</Link>は、対象データと納品物の範囲を確認したうえで固定見積もりを提示します。</p>
             <div className={styles.faqList}>
               <details id="report-sample">
                 <summary>技術検証の評価レポート見本を見る（架空の例）</summary>

@@ -86,7 +86,7 @@ export default function Home() {
         </article>)}
       </div>
       <div className={styles.offerFoot}>
-        <p>運用中のAIの誤答や利用コストを見直したい方へ　<Link href="/ai-development/ai-quality-evaluation" className="subtle-link" data-track="cta_click" data-location="inquiry" data-service="ai-improvement">AIの品質評価 <ArrowRight size={15} aria-hidden="true" /></Link></p>
+        <p>AI機能の開発・公開時に重視すること　<Link href="/ai-development/ai-quality-evaluation" className="subtle-link">AIの品質評価の考え方 <ArrowRight size={15} aria-hidden="true" /></Link></p>
         <Link href="#contact" className="text-link inquiry-cta" data-track="cta_click" data-location="inquiry">相談内容を送る <ArrowUpRight size={18} aria-hidden="true" /></Link>
       </div>
     </div></section>
@@ -159,7 +159,7 @@ export default function Home() {
     <section id="specialist-services" className={styles.specialistSection} aria-labelledby="specialist-title"><div className="wrap">
       <div className={styles.sectionHead}>
         <div><p className="section-label">専門開発</p><h2 id="specialist-title" className={styles.sectionTitle}>技術の判断が要る開発も。</h2></div>
-        <p className={styles.sectionIntro}>スポーツ映像のAI分析から、AI機能の品質改善、開発顧問まで。業種を問わず、Web・モバイル開発とAI機能の導入・改善をご相談いただけます。</p>
+        <p className={styles.sectionIntro}>スポーツ映像のAI分析から、既存サービスへのAI機能追加、開発顧問まで。業種を問わず、Web・モバイル開発とAI機能の導入・改修をご相談いただけます。</p>
       </div>
       <div className={styles.specialistGrid}>{services.map(service => <article key={service.id}>
         <p className={styles.offerKicker}><span className="mono">{service.number}</span>{service.audience}</p>

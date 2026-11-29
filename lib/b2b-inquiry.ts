@@ -84,7 +84,7 @@ export function inquiryMessageHint(source: string, service: string): string {
     case "sports-ai":
       return "対象の動画・画像、撮影条件、取り出したい情報、判断したい品質・希望時期を分かる範囲で。動画や機密資料は添付・記載しなくて構いません。"
     case "ai-improvement":
-      return "現在使っているAI機能、困っている誤答・処理時間・原価、改善前後で比較したい指標を分かる範囲で。ログ原文や機密データは不要です。"
+      return "追加・改修したいAI機能、現在の仕組み、品質・処理時間・原価など実装上の課題を分かる範囲で。ログ原文や機密データは不要です。"
     case "product":
       return "対象ユーザー、解決したい課題、最初に必要な機能、Web・モバイルの希望、公開したい時期を分かる範囲で。"
     case "advisory":

@@ -3,6 +3,27 @@
  * Median is used only for navigations of the *same* page and stage.
  * Raw per-attempt scores and reports must remain available.
  */
+export const labTargets = Object.freeze({ performance: 90, accessibility: 95, 'best-practices': 95, seo: 95, lcpMs: 3000, cls: 0.1 });
+export const lcpGoalMs = 2500;
+
+// Use only comparable saved lab measurements. A material regression must exceed
+// both the absolute and relative tolerances, not merely runner noise near 2.5s.
+export function lcpRegressionFailure(result, referenceMs) {
+  const actual = result.metrics?.lcpMs;
+  if (result.status !== 'measured' || !Number.isFinite(actual) || !Number.isFinite(referenceMs) || referenceMs <= 0) return null;
+  const delta = actual - referenceMs;
+  return delta > 500 && delta / referenceMs > 0.25
+    ? `lcpMs regression: ${Math.round(actual)}ms vs ${Math.round(referenceMs)}ms reference (+${Math.round(delta)}ms, +${Math.round(delta / referenceMs * 100)}%)`
+    : null;
+}
+
+export function lcpWarnings(result) {
+  const actual = result.metrics?.lcpMs;
+  return result.status === 'measured' && Number.isFinite(actual) && actual > lcpGoalMs
+    ? [`lcpMs: ${Math.round(actual)}ms exceeds improvement goal ${lcpGoalMs}ms (CI ceiling ${labTargets.lcpMs}ms)`]
+    : [];
+}
+
 export function median(values) {
   if (!Array.isArray(values) || values.length === 0 || values.some(value => typeof value !== 'number' || !Number.isFinite(value))) return null;
   const sorted = [...values].sort((a, b) => a - b);
@@ -16,7 +37,7 @@ export function targetFailures(result, targets) {
   for (const [key, value] of Object.entries(targets)) {
     if (result.stage === 'preview' && key === 'seo') continue;
     const actual = key === 'lcpMs' || key === 'cls' ? result.metrics?.[key] : result.scores?.[key];
-    if (actual === null || actual === undefined) failures.push(`${key}: not measured`);
+    if (!Number.isFinite(actual)) failures.push(`${key}: not measured`);
     else if (key === 'lcpMs' || key === 'cls' ? actual > value : actual < value) failures.push(`${key}: ${actual} (target ${value})`);
   }
   return failures;

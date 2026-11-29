@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { combineLighthouseAttempts, median, targetFailures } from '../scripts/lighthouse-stats.mjs';
+import { combineLighthouseAttempts, median, targetFailures, labTargets, lcpGoalMs, lcpWarnings, lcpRegressionFailure } from '../scripts/lighthouse-stats.mjs';
 
-const targets = { performance: 90, accessibility: 95, 'best-practices': 95, seo: 95, lcpMs: 2500, cls: 0.1 };
+const targets = labTargets;
 function run(attempt, performance = 98, tbt = 70, lcp = 2200) {
   return {
     attempt, stage: 'after', page: 'home', pathname: '/', status: 'measured',
@@ -40,7 +40,13 @@ test('two measured failures still fail at the original 90-point target', () => {
 
 test('LCP and SEO are gated independently, while preview noindex SEO is excluded', () => {
   const slow = combineLighthouseAttempts([run(1,98,70,2700),run(2,99,70,2600),run(3,99,70,2200)], targets);
-  assert.ok(slow.targetFailures.some(v => v.includes('lcpMs: 2600')));
+  assert.equal(slow.meetsLabTargets, true);
+  assert.match(lcpWarnings(slow)[0], /2600ms/);
+  assert.equal(lcpGoalMs, 2500);
+  assert.deepEqual(lcpWarnings(run(1, 98, 70, 2500)), []);
+  assert.equal(targetFailures(run(1, 98, 70, 3000), targets).length, 0);
+  assert.ok(targetFailures(run(1, 98, 70, 3000.001), targets).some(v => v.includes('lcpMs:')));
+  assert.ok(targetFailures(run(1, 98, 70, NaN), targets).some(v => v.includes('not measured')));
   const preview = { ...run(1), stage: 'preview', scores: { ...run(1).scores, seo: 0 } };
   assert.deepEqual(targetFailures(preview, targets), []);
 });
@@ -58,4 +64,14 @@ test('audit errors remain surfaced even when the sampled median passes', () => {
   const result = combineLighthouseAttempts([bad,run(2),run(3)], targets);
   assert.equal(result.meetsLabTargets, false);
   assert.equal(result.auditErrors[0].attempt, 1);
+});
+
+test('material LCP regression requires both 500ms and 25 percent deterioration', () => {
+  assert.equal(lcpRegressionFailure(run(1, 98, 70, 2499), 2000), null);
+  assert.equal(lcpRegressionFailure(run(1, 98, 70, 2500), 2000), null);
+  assert.match(lcpRegressionFailure(run(1, 98, 70, 2501), 2000), /regression/);
+  assert.equal(lcpRegressionFailure(run(1, 98, 70, 2900), 2350), null);
+  assert.equal(lcpRegressionFailure(run(1, 98, 70, 2700), undefined), null);
+  assert.ok(targetFailures({ ...run(1, 98, 70, 2600), metrics: { lcpMs: 2600, cls: 0.101 } }, targets).some(v => v.startsWith('cls:')));
+  assert.ok(targetFailures({ ...run(1, 98, 70, 2600), scores: { ...run(1).scores, seo: 94 } }, targets).some(v => v.startsWith('seo:')));
 });

@@ -1,0 +1,56 @@
+{
+  "sourceRun": "https://github.com/exorql/cyberknock/actions/runs/46268420287",
+  "sourceHead": "f7248a25316703024b16c8d01d7b74edbc6d84c1",
+  "measuredMergeCommit": "6bcb15601868405bd3445a2dfadbcd1d1272922b",
+  "originalGate": "LCP 2500ms; failed only LCP",
+  "lighthouseVersion": "12.8.2",
+  "japaneseSystemFont": "Noto Sans CJK JP",
+  "cpuSlowdownMultiplier": 4,
+  "rttMs": 150,
+  "throughputKbps": 1638.4,
+  "screenWidth": 412,
+  "screenHeight": 823,
+  "deviceScaleFactor": 1.75,
+  "pages": {
+    "/": {
+      "lcpMs": 2588.8486000000003,
+      "attemptCount": 3
+    },
+    "/sports-dx": {
+      "lcpMs": 1902.114,
+      "attemptCount": 1
+    },
+    "/cases/ai-sports-trainer": {
+      "lcpMs": 2354.6879,
+      "attemptCount": 1
+    },
+    "/security": {
+      "lcpMs": 1914.3752,
+      "attemptCount": 1
+    },
+    "/privacy-policy": {
+      "lcpMs": 1908.3668000000002,
+      "attemptCount": 1
+    },
+    "/ai-development": {
+      "lcpMs": 2526.270625,
+      "attemptCount": 3
+    },
+    "/ai-development/ai-app-development": {
+      "lcpMs": 2533.50725,
+      "attemptCount": 3
+    },
+    "/ai-development/video-analysis": {
+      "lcpMs": 2517.6759999999995,
+      "attemptCount": 3
+    },
+    "/ai-development/image-recognition": {
+      "lcpMs": 2666.7971,
+      "attemptCount": 3
+    },
+    "/ai-development/mvp-development": {
+      "lcpMs": 2226.2852,
+      "attemptCount": 3
+    }
+  }
+}

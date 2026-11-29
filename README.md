@@ -41,7 +41,7 @@ Next.jsの静的出力をCloudflare Pagesへ配信し、問い合わせだけを
 | [components/site-analytics.tsx](components/site-analytics.tsx) | 指定リンクのクリックと事例ページの表示計測 |
 | [functions/contact.js](functions/contact.js) | サーバー入力検証・通知処理 |
 | [scripts/serve-qa.mjs](scripts/serve-qa.mjs) | 外部通知を行わないローカルQAサーバー |
-| [scripts/audit-lighthouse.mjs](scripts/audit-lighthouse.mjs) | 主要5ページのMobileラボ監査 |
+| [scripts/audit-lighthouse.mjs](scripts/audit-lighthouse.mjs) | 主要10ページのMobileラボ監査 |
 | [tests/contact.test.mjs](tests/contact.test.mjs)、[tests/analytics.test.mjs](tests/analytics.test.mjs) | API・PII除外などの自動テスト |
 
 ## 2. 開発を始める
@@ -228,9 +228,9 @@ node scripts/audit-lighthouse.mjs --enforce
 
 このスクリプトは自分で4173番のQAサーバーを起動する。**先に4173番で動いているQAサーバーを止める。** 別のサイトを誤測定しないため、ポートが使用中ならエラーにする。
 
-固定版Lighthouse 12.8.2を用い、公開サイトとローカル静的buildの主要5ページずつを順に測定する。出力先は `docs/redesign-20261102/lighthouse/`。HTML・JSON・ログ・集計・条件を保存し、CIではartifactへアップロードする。フォーム、通知、分析用エンドポイントを遮断し、フォーム送信や分析API取得を行わない。
+固定版Lighthouse 12.8.2を用い、公開サイトの旧ベースライン5ページとローカル静的build／プレビューの主要10ページを順に測定する。出力先は `docs/redesign-20261102/lighthouse/`。HTML・JSON・ログ・集計・条件を保存し、CIではartifactへアップロードする。フォーム、通知、分析用エンドポイントを遮断し、フォーム送信や分析API取得を行わない。
 
-目標はMobileでPerformance 90以上、Accessibility／Best Practices／SEO 95以上、ラボLCP 2.5秒以下、CLS 0.1以下。`--enforce` は変更後の未達を失敗扱いにする。詳細はスクリプトと各artifactの条件を参照する。
+目標はMobileでPerformance 90以上、Accessibility／Best Practices／SEO 95以上、ラボLCP 2.5秒以下、CLS 0.1以下。LCPは2.5秒超を改善警告、3.0秒超をCI不合格とする（Cyber Knockのラボ運用基準であり、Googleの実ユーザーp75基準を変更するものではない）。同等のLinux CI・Lighthouse設定でのローカル静的出力については、保存済み参考測定より500msかつ25%を超える悪化も不合格とする。`--enforce` は必須基準の未達を失敗扱いにする。警告・実測値・全試行をartifactへ保存する。公開サイトとローカル／プレビューの異なる配信条件は回帰判定に使わない。詳細はスクリプトと各artifactの条件を参照する。
 
 公開前を「before」、ローカルbuildを「after」として測るため、CDN・HTTPS・ネットワーク・キャッシュ条件は一致しない。各ページ1回のラボ測定で、実ユーザーINPや75パーセンタイルのCore Web Vitals達成を証明しない。自動Accessibility scoreだけでWCAG 2.2 AA完全適合を宣言しない。
 

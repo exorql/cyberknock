@@ -13,10 +13,10 @@ const { validateContact, buildSlackPayload, handleContact } = await import("data
 const base = { name: "QA", email: "synthetic@example.test", company: "", message: "synthetic only", budget: "", service: "", privacy: true, website: "" }
 
 const expected = {
-  "ai-app-development": { path: "/ai-development/ai-app-development", source: "ai_app_development", service: "product", h1: "AIアプリ開発・既存アプリへのAI組み込み" },
-  "video-analysis": { path: "/ai-development/video-analysis", source: "ai_video_analysis", service: "sports-ai", h1: "動画解析AI・姿勢推定・動作解析の開発" },
-  "image-recognition": { path: "/ai-development/image-recognition", source: "ai_image_recognition", service: "sports-ai", h1: "画像認識AI・画像解析アプリの開発" },
-  "mvp-development": { path: "/ai-development/mvp-development", source: "mvp_development", service: "product", h1: "MVP開発・新規サービスのWeb開発" },
+  "ai-app-development": { path: "/ai-development/ai-app-development", source: "ai_app_development", service: "product", h1: "AIアプリ開発" },
+  "video-analysis": { path: "/ai-development/video-analysis", source: "ai_video_analysis", service: "sports-ai", h1: "動画解析AI開発" },
+  "image-recognition": { path: "/ai-development/image-recognition", source: "ai_image_recognition", service: "sports-ai", h1: "画像認識・画像解析AI開発" },
+  "mvp-development": { path: "/ai-development/mvp-development", source: "mvp_development", service: "product", h1: "MVP・新規サービス開発" },
 }
 
 test("four specialist pages keep fixed URLs, classifications and one page-specific H1", () => {
@@ -237,4 +237,24 @@ test("new commercial guides cite dated primary sources and separate assumptions 
   }
   const runningCost = development.find((a) => a.slug === "ai-app-running-cost")
   assert.match(JSON.stringify(runningCost), /計算例（説明のための仮定）/)
+})
+
+
+test("specialist hero copy is compact and CI gates every specialist route", () => {
+  for (const id of specialistPageIds) {
+    const file = "app" + specialistPages[id].path + "/page.tsx"
+    const hero = read(file).split("<SpecialistHero")[1].split("visual={")[0]
+    assert.ok([...specialistPages[id].h1].length <= 14, id)
+    assert.ok([...hero.match(/body="([^"]+)"/)[1]].length <= 65, id)
+    assert.match(hero, /primaryLabel="無料で開発相談する"/)
+    assert.match(hero, /note="初回相談無料・全国オンライン対応"/)
+  }
+  const audit = read("scripts/audit-lighthouse.mjs")
+  for (const id of specialistPageIds) assert.ok(audit.includes("'"+specialistPages[id].path+"'"), id)
+  assert.match(audit, /pagesForStage\(stage\)/)
+  assert.match(audit, /stage === 'before' \? legacyPages : \[\.\.\.legacyPages, \.\.\.specialistPages\]/)
+  assert.match(audit, /lcpMs: 2500, cls: 0\.1/)
+  assert.match(audit, /specialistPages\.some/)
+  const css = read("app/ai-development/specialist.module.css")
+  assert.doesNotMatch(css, /text-wrap:\s*(balance|pretty)/)
 })

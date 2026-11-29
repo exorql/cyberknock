@@ -37,7 +37,7 @@ concurrency:
 jobs:
   quality:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 55
     env:
       NEXT_TELEMETRY_DISABLED: '1'
       # No analytics ID or contact-delivery credentials are passed to this job.

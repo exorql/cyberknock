@@ -15,8 +15,9 @@
   align-items: center;
   padding-block: clamp(40px, 4.2vw, 64px) clamp(36px, 3.6vw, 52px);
 }
-/* Japanese copy breaks between phrases where supported (Chromium); others fall back to normal wrapping. */
-.heroLead, .heroBody, .heroNote, .sectionTitle, .sectionIntro, .offer h3, .offerText, .exampleLead, .productLead, .product p, .bridge dd, .specialistGrid p { word-break: auto-phrase; }
+/* Apply phrase-aware breaking to headings only; ordinary body text uses normal Japanese wrapping. */
+.sectionTitle, .offer h3 { word-break: auto-phrase; }
+.heroLead, .heroBody, .heroNote, .sectionIntro, .offerText, .exampleLead, .productLead, .product p, .bridge dd, .specialistGrid p { word-break: normal; line-break: strict; }
 .heroCopy { min-width: 0; }
 .heroEyebrow {
   display: inline-block;
@@ -41,7 +42,7 @@
   line-height: 1.75;
   letter-spacing: -.01em;
   color: #f4f8ee;
-  text-wrap: pretty;
+  text-wrap: normal;
 }
 .heroBody {
   max-width: 36em;
@@ -49,7 +50,7 @@
   font-size: 15px;
   line-height: 1.95;
   color: #c9dad1;
-  text-wrap: pretty;
+  text-wrap: normal;
 }
 .heroActions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; margin-top: 36px; }
 .heroActions :global(.button-primary) { min-width: 228px; justify-content: space-between; background: var(--signal-light); color: var(--signal-ink); font-size: 15px; }

@@ -65,12 +65,12 @@ export default function MvpDevelopmentPage() {
       <SpecialistHero
         id={id}
         eyebrow="MVP & NEW SERVICE DEVELOPMENT"
-        headline="新しいサービスを、顧客が試せる形に。"
-        body="最初に確かめたい価値を一つに絞り、利用者が実際に使えるWebサービスを作ります。AIを使わないサービスも対象です。自社プロダクトの企画・公開・運用経験をもとに、機能の選定から利用計測、公開後の改善まで支援します。"
-        primaryLabel="MVPの開発範囲と費用を相談する"
+        headline="新しいサービスを顧客が試せる形に。"
+        body="中心機能を一つに絞ったWebサービスを企画・開発。AIを使わない新規事業にも対応します。"
+        primaryLabel="無料で開発相談する"
         secondary={{ label: "標準プランの範囲を見る", href: "#scope" }}
-        proofLine={<><span>参考費用</span><strong>{mvpPlan.range}</strong><span>（税別）・</span><strong>{mvpPlan.standard}</strong></>}
-        note="標準プランは、中心機能を一つに絞ったWebサービスが対象です。両OSのアプリや複雑な連携は別途お見積もりします。"
+        proofLine={<><span>参考費用</span><strong>{mvpPlan.range}</strong><span>（税別）・</span><strong>{mvpPlan.standard}</strong><span>（Web・中心機能1つ／アプリは別見積もり）</span></>}
+        note="初回相談無料・全国オンライン対応"
         visual={
           <figure className={styles.concept} aria-label="MVPの構成例">
             <div className={styles.stageHead}><span>STRUCTURE EXAMPLE</span><strong>構成例（実際の画面ではありません）</strong></div>

@@ -92,17 +92,17 @@ export default function VideoAnalysisPage() {
       <SpecialistHero
         id={id}
         eyebrow="VIDEO ANALYSIS DEVELOPMENT"
-        headline="動画の中の動きを、サービスに使える結果へ。"
-        body="スマートフォンで撮影した動画や録画映像から、必要な動きや場面を取り出し、利用者や担当者が確認できる画面にします。対象映像の検証から、Web・モバイルアプリへの組み込みまでご相談ください。"
-        primaryLabel="動画解析の用途と開発範囲を相談する"
+        headline="映像の動きや場面を使える情報に。"
+        body="録画・アップロード動画の姿勢推定・動作解析・場面抽出から、Webやアプリへの組み込みまで支援します。"
+        primaryLabel="無料で開発相談する"
         secondary={{ label: "25秒の実デモを見る", href: "#demo" }}
-        note="自社アプリの画面を公開しています。貴社の映像への適合は、撮影条件と目的を確認して判断します。録画・アップロード動画の解析が主な対象です。"
+        note="初回相談無料・全国オンライン対応"
         visual={
           <figure className={styles.stage} aria-label="動画解析アプリの実画面">
             <div className={styles.stageHead}><span>ACTUAL SCREENS</span><strong>AIスポーツトレーナー（自社開発）</strong></div>
             <div className={styles.shots}>
               <figure className={styles.shot}>
-                <img src="/images/cases/01-analysis.jpg" width={333} height={720} loading="lazy" decoding="async" alt="投球映像上に姿勢情報を重ねたAIスポーツトレーナーの解析画面" />
+                <img src="/images/cases/01-analysis.jpg" width={333} height={720} loading="eager" decoding="async" alt="投球映像上に姿勢情報を重ねたAIスポーツトレーナーの解析画面" />
                 <figcaption>01 映像に姿勢情報を重ねる</figcaption>
               </figure>
               <figure className={styles.shot}>
@@ -112,7 +112,7 @@ export default function VideoAnalysisPage() {
                   sizes="(max-width: 600px) 44vw, (max-width: 900px) 28vw, 220px"
                   width={640}
                   height={1385}
-                  loading="lazy"
+                  loading="eager"
                   decoding="async"
                   alt="動画の解析結果と改善ポイントを表示したAIスポーツトレーナーの画面"
                 />

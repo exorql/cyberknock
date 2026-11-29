@@ -94,18 +94,17 @@ export default function AiAppDevelopmentPage() {
       <SpecialistHero
         id={id}
         eyebrow="AI APP DEVELOPMENT"
-        headline="AIでできることを、使われるアプリに。"
-        body="写真や動画の解析、個別の説明や提案を、利用者が使える画面へ。自社AIアプリを企画・公開・運用してきた経験をもとに、Web・iOS・Androidの開発と、公開後の改善を支援します。"
-        primaryLabel="AIアプリの開発範囲と費用を相談する"
+        headline="AIを活用したサービスを形にする。"
+        body="写真・動画・文章を扱うAIアプリを開発。Web・iOS・Androidの新規開発や既存アプリへのAI組み込みに対応します。"
+        primaryLabel="無料で開発相談する"
         secondary={{ label: "実際のアプリ画面を見る", href: "#proof" }}
-        proofLine={<><span>公開・運用中の自社プロダクト：</span><strong>AIスポーツトレーナー、</strong><strong>コレステAI</strong></>}
-        note="仕様が未定でも相談できます。初回に機密データを送る必要はありません。"
+        note="初回相談無料・全国オンライン対応"
         visual={
           <figure className={styles.stage} aria-label="自社AIアプリの画面">
             <div className={styles.stageHead}><span>FIRST-PARTY PRODUCTS</span><strong>自社企画・開発・運用</strong></div>
             <div className={styles.shots} style={{ ["--shots" as string]: 3 }}>
               <figure className={styles.shot}>
-                <img src="/images/cases/01-analysis.jpg" width={333} height={720} loading="lazy" decoding="async" alt="投球映像上に姿勢情報を重ねたAIスポーツトレーナーの解析画面" />
+                <img src="/images/cases/01-analysis.jpg" width={333} height={720} loading="eager" decoding="async" alt="投球映像上に姿勢情報を重ねたAIスポーツトレーナーの解析画面" />
                 <figcaption>動画の解析</figcaption>
               </figure>
               <figure className={styles.shot}>
@@ -115,14 +114,14 @@ export default function AiAppDevelopmentPage() {
                   sizes="(max-width: 600px) 30vw, (max-width: 900px) 20vw, 170px"
                   width={640}
                   height={1385}
-                  loading="lazy"
+                  loading="eager"
                   decoding="async"
                   alt="動画の解析結果と改善ポイントを表示したAIスポーツトレーナーの画面"
                 />
                 <figcaption>結果と改善点</figcaption>
               </figure>
               <figure className={styles.shot}>
-                <img src="/images/product/choleste-store-meal-analysis.webp" srcSet="/images/product/choleste-store-meal-analysis-400.webp 400w, /images/product/choleste-store-meal-analysis.webp 804w" sizes="(max-width: 600px) 45vw, 200px" width={804} height={1748} loading="lazy" decoding="async" alt="食事写真の分析例を紹介するコレステAIのApp Store掲載画像" />
+                <img src="/images/product/choleste-store-meal-analysis.webp" srcSet="/images/product/choleste-store-meal-analysis-400.webp 400w, /images/product/choleste-store-meal-analysis.webp 804w" sizes="(max-width: 600px) 26vw, (max-width: 850px) 26vw, 160px" width={804} height={1748} loading="eager" decoding="async" alt="食事写真の分析例を紹介するコレステAIのApp Store掲載画像" />
                 <figcaption>写真の分析例</figcaption>
               </figure>
             </div>

@@ -130,21 +130,21 @@ export default function ImageRecognitionPage() {
       <SpecialistHero
         id={id}
         eyebrow="IMAGE RECOGNITION DEVELOPMENT"
-        headline="写真から必要な情報を取り出し、使える画面へ。"
-        body="撮影した画像を読み取り、確認できる項目や利用者向けの結果にします。自社アプリでの画像AIの実装・運用をもとに、入力の条件整理からWeb・モバイルへの組み込み、既存システムとの連携まで支援します。"
-        primaryLabel="画像AIの用途と開発範囲を相談する"
+        headline="写真の情報を業務やサービスに活かす。"
+        body="写真から必要な情報を抽出。確認・記録するアプリの開発や既存システムとの連携まで支援します。"
+        primaryLabel="無料で開発相談する"
         secondary={{ label: "公開中のアプリ画面を見る", href: "#proof" }}
-        note="読み取りたい対象と、その結果をどう使うかを分かる範囲でお知らせください。初回に画像を添付する必要はありません。"
+        note="初回相談無料・全国オンライン対応"
         visual={
           <figure className={styles.stage} aria-label="画像AIを使う自社アプリの紹介画像">
             <div className={styles.stageHead}><span>FIRST-PARTY PRODUCT</span><strong>コレステAI（自社開発）</strong></div>
             <div className={styles.shots}>
               <figure className={styles.shot}>
-                <img src={storeImages[0].src} srcSet={storeSrcSet(storeImages[0].src)} sizes="(max-width: 600px) 40vw, 200px" width={804} height={1748} loading="lazy" decoding="async" alt={storeImages[0].alt} />
+                <img src={storeImages[0].src} srcSet={storeSrcSet(storeImages[0].src)} sizes="(max-width: 600px) 40vw, 200px" width={804} height={1748} loading="eager" decoding="async" alt={storeImages[0].alt} />
                 <figcaption>写真の分析例</figcaption>
               </figure>
               <figure className={styles.shot}>
-                <img src={storeImages[2].src} srcSet={storeSrcSet(storeImages[2].src)} sizes="(max-width: 600px) 40vw, 200px" width={804} height={1748} loading="lazy" decoding="async" alt={storeImages[2].alt} />
+                <img src={storeImages[2].src} srcSet={storeSrcSet(storeImages[2].src)} sizes="(max-width: 600px) 40vw, 200px" width={804} height={1748} loading="eager" decoding="async" alt={storeImages[2].alt} />
                 <figcaption>記録の履歴例</figcaption>
               </figure>
             </div>

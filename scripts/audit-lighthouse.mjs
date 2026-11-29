@@ -30,13 +30,22 @@ if (stages.includes('preview')) {
   }
   previewOrigin = preview.origin;
 }
-const pages = [
+const legacyPages = [
   ['home', '/'],
   ['sports-dx', '/sports-dx'],
   ['case-study', '/cases/ai-sports-trainer'],
   ['security', '/security'],
   ['privacy-policy', '/privacy-policy'],
 ];
+const specialistPages = [
+  ['ai-development', '/ai-development'],
+  ['ai-app-development', '/ai-development/ai-app-development'],
+  ['video-analysis', '/ai-development/video-analysis'],
+  ['image-recognition', '/ai-development/image-recognition'],
+  ['mvp-development', '/ai-development/mvp-development'],
+];
+// Preserve the historical live-site baseline; unpublished routes must be gated in after/preview.
+const pagesForStage = stage => stage === 'before' ? legacyPages : [...legacyPages, ...specialistPages];
 const targets = { performance: 90, accessibility: 95, 'best-practices': 95, seo: 95, lcpMs: 2500, cls: 0.1 };
 const blocked = [
   '*://*/contact*',
@@ -79,6 +88,7 @@ const summary = {
     baseline: 'Before means the live site at audit time; preserve this artifact before a production release changes that site.',
   },
   targets,
+  expectedPagesByStage: Object.fromEntries(stages.map(stage => [stage, pagesForStage(stage).map(([, pathname]) => pathname)])),
   results: [],
 };
 
@@ -166,7 +176,7 @@ async function audit(stage, name, pathname, origin, attempt = 1) {
       warnings: report.runWarnings ?? [],
       auditErrors: Object.values(report.audits ?? {}).filter(item => item.scoreDisplayMode === 'error' || item.errorMessage).map(item => ({ id: item.id, title: item.title, errorMessage: item.errorMessage, explanation: item.explanation })),
       failedAudits: Object.values(report.audits ?? {}).filter(item => item.score !== null && item.score < 1 && !['manual', 'notApplicable', 'informative'].includes(item.scoreDisplayMode)).map(item => ({ id: item.id, title: item.title, score: item.score, displayValue: item.displayValue, explanation: item.explanation })),
-      files: { json: `${stage}/${name}.report.json`, html: `${stage}/${name}.report.html`, log: `${stage}/${name}.log` },
+      files: { json: `${stage}/${attempt === 1 ? name : name + "-attempt-" + attempt}.report.json`, html: `${stage}/${attempt === 1 ? name : name + "-attempt-" + attempt}.report.html`, log: `${stage}/${attempt === 1 ? name : name + "-attempt-" + attempt}.log` },
     });
   } catch (error) { result.error = error.message; }
   result.targetFailures = targetFailures(result);
@@ -188,16 +198,16 @@ try {
     await waitForServer();
   }
   // Sequential measurements avoid competition between Lighthouse Chrome processes.
-  // The fluctuating homepage is always sampled 3 times in gated stages.
+  // The homepage and specialist acquisition pages always use 3 gated navigations.
   // Other gated pages are sampled 3 times only if the first run fails.
   // Thresholds are unchanged. Each original CLI report and score is retained.
-  for (const [name, pathname] of pages) {
-    for (const stage of stages) {
+  for (const stage of stages) {
+    for (const [name, pathname] of pagesForStage(stage)) {
       const origin = stage === 'before' ? publicOrigin : stage === 'after' ? localOrigin : previewOrigin;
       const attempts = [];
       await audit(stage, name, pathname, origin, 1);
       attempts.push(summary.results.pop());
-      if (stage !== 'before' && (name === 'home' || !attempts[0].meetsLabTargets)) {
+      if (stage !== 'before' && (name === 'home' || specialistPages.some(([page]) => page === name) || !attempts[0].meetsLabTargets)) {
         for (const attempt of [2, 3]) {
           await audit(stage, name, pathname, origin, attempt);
           attempts.push(summary.results.pop());
@@ -224,7 +234,7 @@ try {
   summary.completedAt = new Date().toISOString();
   summary.stageLabTargetsMet = Object.fromEntries(stages.map(stage => {
     const results = summary.results.filter(item => item.stage === stage);
-    return [stage, results.length === pages.length && results.every(item => item.meetsLabTargets)];
+    return [stage, results.length === pagesForStage(stage).length && results.every(item => item.meetsLabTargets)];
   }));
   summary.afterLabTargetsMet = summary.stageLabTargetsMet.after ?? null;
   await writeFile(resolve(output, 'summary.json'), JSON.stringify(summary, null, 2) + '\n');
@@ -233,7 +243,7 @@ try {
   const markdown = [
     '## Cyber Knock — Lighthouse mobile lab audit',
     '',
-    `Lighthouse ${version}; Node ${process.version}; baseline uses one navigation; gated home and initially failing gated pages use 3 with per-metric medians. All raw reports are saved. See artifact summary.json for exact settings.`,
+    `Lighthouse ${version}; Node ${process.version}; baseline uses one navigation; gated home, specialist acquisition pages and initially failing gated pages use 3 with per-metric medians. All raw reports are saved. See artifact summary.json for exact settings.`,
     '',
     '| Stage | Page | Performance | Accessibility | Best Practices | SEO | LCP (s, lab) | CLS (lab) | Audit errors | Lab targets |',
     '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |',
@@ -258,5 +268,5 @@ try {
   if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, markdown + '\n');
   console.log(markdown);
   const gatedStages = stages.filter(stage => stage !== 'before');
-  if (summary.results.some(item => item.status !== 'measured') || summary.results.length !== pages.length * stages.length || (enforce && gatedStages.some(stage => !summary.stageLabTargetsMet[stage]))) process.exitCode = 1;
+  if (summary.results.some(item => item.status !== 'measured') || summary.results.length !== stages.reduce((count, stage) => count + pagesForStage(stage).length, 0) || (enforce && gatedStages.some(stage => !summary.stageLabTargetsMet[stage]))) process.exitCode = 1;
 }

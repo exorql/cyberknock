@@ -17,15 +17,16 @@
 }
 
 .root :is(h1, h2, h3) {
-  text-wrap: balance;
+  text-wrap: normal;
+  word-break: normal;
   word-break: auto-phrase;
   line-break: strict;
 }
-/* Japanese body copy and link labels: break at phrase boundaries and avoid one-character last lines. */
+/* Use normal Japanese line breaking for body copy. */
 .root :is(p, li, dd, dt, summary, figcaption, a, strong) {
-  word-break: auto-phrase;
+  word-break: normal;
   line-break: strict;
-  text-wrap: pretty;
+  text-wrap: normal;
 }
 
 .root :is(a, button, summary):focus-visible {
@@ -278,12 +279,15 @@
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
-  .hero { padding: 20px 0 50px; }
-  .crumbs { margin-bottom: 18px; }
-  .title { font-size: clamp(25px, 7.2vw, 32px); line-height: 1.36; }
-  .headline { font-size: 17px; }
-  .lead { font-size: 14.5px; line-height: 1.9; }
-  .actions { flex-direction: column; align-items: stretch; gap: 12px; margin-top: 24px; }
+  .hero { padding: 16px 0 40px; }
+  .crumbs { margin-bottom: 12px; }
+  .heroGrid { gap: 22px; }
+  .title { margin-top: 12px; font-size: clamp(25px, 7.2vw, 32px); line-height: 1.36; }
+  .headline { margin-top: 10px; font-size: 17px; }
+  .lead { margin-top: 10px; font-size: 14.5px; line-height: 1.75; }
+  .proofLine { margin-top: 10px; }
+  .actions { flex-direction: column; align-items: stretch; gap: 8px; margin-top: 18px; }
+  .note { margin-top: 10px; line-height: 1.7; }
   .actions .primary { width: 100%; justify-content: space-between; min-height: 52px; }
   .actions .secondary { width: max-content; max-width: 100%; }
   .stage, .concept { padding: 15px; box-shadow: none; }

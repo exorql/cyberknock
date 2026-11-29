@@ -50,7 +50,7 @@ export default function Home() {
         <div className={styles.stageTop}><span><i aria-hidden="true" />自社で開発・運用中のAIアプリ</span><span className={styles.stageSource}>アプリ実画面・App Store掲載画像</span></div>
         <div className={styles.stageScreens}>
           <div className={styles.stageScreen}><img src="/images/product/pitching-feedback.webp" srcSet="/images/product/pitching-feedback-320.webp 320w, /images/product/pitching-feedback-480.webp 480w, /images/product/pitching-feedback.webp 640w" sizes="(max-width: 600px) 42vw, (max-width: 1100px) 30vw, 250px" alt="AIスポーツトレーナーの実画面：投球動画の分析とAIトレーナーからのフィードバック" width="640" height="1385" fetchPriority="high" /></div>
-          <div className={`${styles.stageScreen} ${styles.stageScreenSecond}`}><img src="/images/product/choleste-store-meal-analysis.webp" sizes="(max-width: 600px) 38vw, (max-width: 1100px) 27vw, 226px" alt="コレステAIのApp Store掲載画像：食事の写真をAIが分析し、次の食事のヒントを示す" width="804" height="1748" /></div>
+          <div className={`${styles.stageScreen} ${styles.stageScreenSecond}`}><img src="/images/product/choleste-store-meal-analysis.webp" srcSet="/images/product/choleste-store-meal-analysis-400.webp 400w, /images/product/choleste-store-meal-analysis.webp 804w" sizes="(max-width: 600px) 38vw, (max-width: 1100px) 27vw, 226px" alt="コレステAIのApp Store掲載画像：食事の写真をAIが分析し、次の食事のヒントを示す" width="804" height="1748" decoding="async" /></div>
         </div>
         <figcaption className={styles.stageCaption}>
           <span><strong>AIスポーツトレーナー</strong>動画のAI分析　iOS / Android</span>
@@ -135,7 +135,7 @@ export default function Home() {
     <section id="specialist-services" className={styles.specialistSection} aria-labelledby="specialist-title"><div className="wrap">
       <div className={styles.sectionHead}>
         <div><p className="section-label">専門開発</p><h2 id="specialist-title" className={styles.sectionTitle}>技術の判断が要る開発も。</h2></div>
-        <p className={styles.sectionIntro}>スポーツ映像のAI分析から、既存サービスへのAI機能追加、開発顧問まで。業種を問わず、Web・モバイル開発とAI機能の導入・改修をご相談いただけます。</p>
+        <p className={styles.sectionIntro}>画像・動画のAI解析から、既存サービスへのAI機能追加、開発顧問まで。業種を問わず、Web・モバイル開発とAI機能の導入・改修をご相談いただけます。</p>
       </div>
       <div className={styles.specialistGrid}>{services.map(service => <article key={service.id}>
         <p className={styles.offerKicker}><span className="mono">{service.number}</span>{service.audience}</p>

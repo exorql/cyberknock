@@ -7,12 +7,14 @@ import { SiteHeader } from "@/components/site-header"
 import { projectSteps } from "@/components/development/project-steps"
 import { DemoVideoPlayer } from "@/components/development/demo-video-player"
 import { InsightsEntryPoints } from "@/components/insights-entrypoints"
+import { specialistPageIds, specialistPages } from "@/lib/ai-development-pages"
+import { developmentStage, freeConsultationScope, mvpPlan, practicalityAssessment, pricingDisclaimer, type DevelopmentStageId } from "@/lib/ai-development-pricing"
 import { site } from "@/lib/site"
 import styles from "./development.module.css"
 
-const title = "AI開発・PoC・Web／モバイルアプリ受託開発｜動画解析・骨格推定・マルチモーダルAI | Cyber Knock"
+const title = "AI受託開発・新規サービス開発｜AIアプリ・動画解析・画像認識・MVP | Cyber Knock"
 const description =
-  "画像・動画AI実用性判定は60万円（税別）。自社アプリの開発・運用経験をもとに、動画解析・生成AIの有償検証からWeb・モバイルへの本番実装まで支援します。"
+  "AIアプリ、動画解析、画像認識、新サービスのMVPまで。自社AIアプリを企画・開発・運用してきた代表エンジニアが、要件整理から本開発・既存システムへの組み込み、公開後の改善まで支援します。"
 const ogImage = "/images/og/cyberknock-b2b.png"
 
 export const metadata: Metadata = {
@@ -43,7 +45,9 @@ const capabilities = [
     title: "動画解析・骨格推定・動作分析AI",
     description:
       "スマートフォン撮影動画や既存カメラ録画からの骨格推定・姿勢推定、フォームや作業動作の評価、複数人映像の人物追跡（トラッキング）や特定シーンの自動抽出まで設計・実装します。撮影条件の整理から評価基準の策定まで対応します。",
-    scope: "対応例：スポーツ・フィットネス動作解析、リハビリ姿勢評価、作業教育映像の振り返り、シーン抽出など",
+    scope: "応用例：作業手順や研修映像の振り返り、フォーム・姿勢の確認、長い録画からの場面抽出など",
+    href: "/ai-development/video-analysis",
+    linkLabel: "動画解析AIの開発",
   },
   {
     number: "02",
@@ -51,7 +55,9 @@ const capabilities = [
     title: "マルチモーダルAI・生成AI組み込み",
     description:
       "画像・動画・文書・数値を扱うマルチモーダルLLMを、既存のWebサービスや業務システム、モバイルアプリへ統合します。既存アプリへ1機能を追加する場合は、利用するAPI、送信できるデータと閲覧権限、失敗時に画面へ返す内容を整理します。貴社が担当する画面・認証と、当社が実装する出力検証や再試行の範囲を分けて見積もります。",
-    scope: "対応例：写真や動画解析結果の構造化レポート生成、画像と数値の複合判定、業務知識の検索・要約支援など",
+    scope: "応用例：写真から項目を読み取る記録機能、画像と数値を合わせたレポート、業務知識の検索・要約支援など",
+    href: "/ai-development/image-recognition",
+    linkLabel: "画像認識AIの開発",
   },
   {
     number: "03",
@@ -60,6 +66,8 @@ const capabilities = [
     description:
       "手元のサンプルデータで実現可能性を早期に確かめる小規模な技術検証から、評価基準を定めた本格PoC、実ユーザー向けに課金・運用まで検証する新規事業MVP開発まで対応。次の事業判断に使える明確な検証結果とプロダクトを残します。",
     scope: "成果物例：技術検証プロトタイプ、評価データに対する達成・未達レポート、最小実用プロダクト（MVP）",
+    href: "/ai-development/mvp-development",
+    linkLabel: "MVP・新規サービス開発",
   },
   {
     number: "04",
@@ -68,13 +76,15 @@ const capabilities = [
     description:
       "AIモデルやAPI単体で終わらせず、現場担当者やエンドユーザーが迷わず使える画面（Next.js / React / React Native / TypeScript）とクラウド基盤を一貫開発。ストア公開申請から公開後のGA4計測・SEO・継続改善まで支えます。",
     scope: "対応範囲：企画・UI/UX設計、Web・モバイル実装、API・認証・サブスク課金基盤、ストア公開・運用改善",
+    href: "/ai-development/ai-app-development",
+    linkLabel: "AIアプリ開発",
   },
 ] as const
 
 const consultationShortcuts = [
   {
     service: "sports-ai",
-    label: "動画解析・骨格推定の実現性を相談する",
+    label: "画像・動画解析AIの開発を相談する",
   },
   {
     service: "ai-improvement",
@@ -90,40 +100,18 @@ const consultationShortcuts = [
   },
 ] as const
 
-const standardOffers = [
-  {
-    name: "画像・動画AI実用性判定",
-    price: "60万円",
-    audience: "手元の画像や録画でAI機能を公開できるか判断したい、SaaS・業務アプリの責任者や開発会社向けです。",
-    requirements: "利用権限のある素材、成功例と失敗例、業務上の正解を判断できる方をご用意ください。画像認識・画像解析では、照明や撮影角度をそろえた場合と変えた場合で、誤検出・見逃しと人の確認が必要な条件を調べます。",
-    scope: "1用途・1種類の入力・1種類の出力に絞り、最大2方式を比較。判定する場面などを1評価単位と定め、最大30単位、かつ動画は合計15分または画像は50枚までとします。",
-    delivery: "評価仕様、データと方式の版、再現手順、失敗例、原価・遅延と測定できなかった項目をレポートにまとめます。60分の報告会で、採用・条件付き採用・見送りの根拠と次の検証条件を説明します。",
-    exclusions: "大量の正解付け、独自モデルの学習、画面開発・本番連携は個別見積もりです。判定は合意した評価素材と条件に限ります。",
-    detail: { href: "#report-sample", label: "評価レポートの見本を読む（架空の例）" },
-    consultation: { service: "sports-ai", label: "検証したい画像・動画の用途を相談する" },
-  },
+const developmentAreas = specialistPageIds.map((id) => specialistPages[id])
 
-] as const
+// Production development first; validation is an optional step, not the headline offer.
+const hubPriceOrder: DevelopmentStageId[] = ["production", "mvp", "continuous", "poc", "small-validation"]
 
-const developmentPricing = [
-  {
-    title: "小規模技術検証",
-    consultation: { service: "sports-ai", label: "動画解析の技術検証を相談する" },
-    price: "30万〜80万円",
-    audience: "手元の動画・画像で、AIを業務に使えるか判断したい方へ。",
-    scope: "画像・動画AI実用性判定は、この範囲に含まれる標準商品です。対象や評価方法が標準条件を外れるときは、必要な検証項目に合わせて見積もります。",
-  },
-  { title: "本格PoC", price: "80万〜250万円", audience: "評価基準を定め、本開発の投資判断をしたい方へ。", scope: "成果物：試作パイプライン、定量評価・本開発の要件整理。評価範囲は事前合意。" },
-  { title: "新規事業MVP開発", price: "300万〜800万円", consultation: { service: "product", label: "新サービスの開発範囲を相談する" }, audience: "標準500万円。自社の顧客に新しいサービスを試してもらいたい事業責任者向けです。", scope: "中心機能を一つに絞ったWebサービス、認証・管理画面、利用計測、運用手順と改善計画を納品します。課金の要否は事前に確認し、両OSのアプリや複雑な連携は別途見積もります。" },
-  { title: "本開発・既存システム統合", price: "個別見積もり", audience: "商用環境への導入や既存システムとの連携を進めたい方へ。", scope: "成果物：要件に応じた実装・テスト・リリース支援。" },
-  {
-    title: "継続開発・運用改善",
-    consultation: { service: "ai-improvement", label: "AI機能の追加・改修を相談する" },
-    price: "個別見積もり",
-    audience: "AI機能の追加・改修や、公開後の機能改善を進めたい方へ。",
-    scope: "対象機能、実装範囲、運用分担に応じて個別に見積もります。必要な品質評価は開発・改修の工程に含めます。",
-  },
-] as const
+const individualQuote = developmentStage("production").price
+const areaDetails: Record<string, { kicker: string; fit: string; price: string }> = {
+  "ai-app-development": { kicker: "AI APP", fit: "AIの結果を、利用者が使うアプリとして公開したい。既存アプリにAI機能を加えたい。", price: `Web MVPは${mvpPlan.range}。モバイル・既存アプリへの組み込みは${individualQuote}` },
+  "video-analysis": { kicker: "VIDEO", fit: "録画やスマートフォン動画から、動きや場面を取り出す機能を作りたい。", price: `本開発・既存サービスへの組み込みは${individualQuote}` },
+  "image-recognition": { kicker: "IMAGE", fit: "写真から項目を読み取り、人が確認して記録や既存システムへ渡したい。", price: `本開発・アプリへの組み込みは${individualQuote}` },
+  "mvp-development": { kicker: "MVP", fit: "新しいサービスの中心機能を、まず顧客に試してもらいたい。AIを使わない案件も対象。", price: `${mvpPlan.range}、${mvpPlan.standard}（Web・税別）` },
+}
 
 const faqs = [
   {
@@ -148,7 +136,7 @@ const faqs = [
   },
   {
     q: "費用や期間、成果物の権利はどのように決まりますか？",
-    a: "標準条件でお引き受けする場合、画像・動画AI実用性判定は60万円（税別）です。合意した範囲で固定見積もりを提示し、条件外の開発や調査は個別に見積もります。日程は素材の受領時期を確認して決めます。NDA、契約形態（準委任・請負）、成果物および知的財産権の帰属は、着手前に契約書で明確に定めます。",
+    a: `新しいWebサービスのMVPは${mvpPlan.range}（${mvpPlan.standard}・税別）、本開発や既存システムへの組み込みは${developmentStage("production").price}です。合意した範囲で見積もりを提示し、条件外の開発や調査は別途お見積もりします。日程は範囲と素材の受領時期を確認して決めます。NDA、契約形態（準委任・請負）、成果物および知的財産権の帰属は、着手前に契約書で明確に定めます。`,
   },
 ] as const
 
@@ -156,9 +144,9 @@ const schema = [
   {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "AI開発・PoC・Web／モバイルアプリ受託開発",
+    name: "AI受託開発・新規サービス開発",
     serviceType:
-      "動画解析・骨格推定AI開発、マルチモーダルAI・生成AI組み込み、小規模技術検証・PoC・MVP開発、Web・iOS・Androidアプリ開発と運用改善",
+      "AIアプリ開発、動画解析・姿勢推定AI開発、画像認識AI開発、MVP・新規サービス開発、既存システムへのAI組み込みと運用改善",
     provider: {
       "@type": "Organization",
       "@id": "https://cyberknock.jp/#organization",
@@ -195,11 +183,10 @@ export default function AiDevelopmentPage() {
           <div className={`wrap ${styles.heroLayout}`}>
             <div className={styles.heroCopy}>
               <p className={styles.eyebrow}>B2B AI &amp; PRODUCT DEVELOPMENT</p>
-              <h1 id="development-title" className={styles.heroTitle}>
-                動画解析・生成AIを、<span><strong>現場で使われるプロダクトへ。</strong></span>
-              </h1>
+              <h1 id="development-title" className={styles.heroTitle}>AI受託開発・新規サービス開発</h1>
+              <p className={styles.heroHeadline}>AIを、事業で使われるプロダクトへ。</p>
               <p className={styles.heroLead}>
-                AI機能開発、動画解析、Web・モバイルアプリ開発。動画・画像解析AIや既存サービスへの生成AI組み込み、必要に応じた技術検証（PoC）からWeb・iOS・Androidアプリの実装・運用まで一貫して支援します。
+                AIアプリ、動画解析、画像認識、新サービスのMVPまで。自社でAIアプリを企画・開発・運用してきた代表エンジニアが、要件の整理から本開発、既存システムへの組み込み、公開後の改善まで担当します。
               </p>
               <div className={styles.heroActions}>
                 <Link
@@ -210,6 +197,9 @@ export default function AiDevelopmentPage() {
                 >
                   開発について相談する（無料） <ArrowUpRight size={19} aria-hidden="true" />
                 </Link>
+                <Link href="#development-areas" className={`text-link ${styles.secondary}`}>
+                  依頼したい内容から選ぶ <ArrowDownRight size={18} aria-hidden="true" />
+                </Link>
                 <Link
                   href="#product-proof"
                   className={`text-link ${styles.secondary}`}
@@ -218,12 +208,9 @@ export default function AiDevelopmentPage() {
                 >
                   実際の技術デモを見る <ArrowDownRight size={18} aria-hidden="true" />
                 </Link>
-                <Link href="#standard-offers" className={`text-link ${styles.secondary}`}>
-                  技術検証の料金を見る <ArrowDownRight size={18} aria-hidden="true" />
-                </Link>
               </div>
               <p className={styles.heroMicro}>
-                仕様・予算が未定でも相談可能 ／ 初回フォームで機密動画の添付は不要 ／ 代表エンジニアが直接対応
+                仕様・予算が未定でも相談可能 ／ 初回フォームで機密データの添付は不要 ／ 代表エンジニアが直接対応
               </p>
             </div>
 
@@ -269,45 +256,33 @@ export default function AiDevelopmentPage() {
           </div>
         </section>
 
-        <section id="standard-offers" className={styles.chapter} aria-labelledby="standard-offers-title">
+        <section id="development-areas" className={styles.chapter} aria-labelledby="development-areas-title">
           <div className="wrap">
-            <h2 id="standard-offers-title" className={styles.chapterTitle}>AI技術検証の標準料金</h2>
-            <p className={styles.chapterLead}>
-              手元の画像・動画でAI機能が業務に使えるか、本開発に進む前に確かめるための標準商品です。
-            </p>
-            <div className={styles.offerGrid}>
-              {standardOffers.map((offer) => (
-                <article className={styles.offerCard} key={offer.name}>
-                  <h3>{offer.name}</h3>
-                  <p className={styles.offerPrice}>{offer.price}<small>（税別）</small></p>
-                  <p>{offer.audience}</p>
-                  <dl className={styles.offerTerms}>
-                    <dt>ご用意いただくもの</dt><dd>{offer.requirements}</dd>
-                    <dt>検証範囲</dt><dd>{offer.scope}</dd>
-                    <dt>納品物</dt><dd>{offer.delivery}</dd>
-                    <dt>適用条件・対象外</dt><dd>{offer.exclusions}</dd>
-                  </dl>
-                  <div className={styles.offerLinks}>
-                    <Link href={offer.detail.href} className={styles.challengeGuideLink}>
-                      {offer.detail.label} <ArrowRight size={15} aria-hidden="true" />
-                    </Link>
-                    <Link
-                      href={`?service=${offer.consultation.service}#contact`}
-                      className={styles.consultBridgeLink}
-                      data-track="cta_click"
-                      data-location="ai_development"
-                      data-service={offer.consultation.service}
-                    >
-                      {offer.consultation.label} <ArrowDownRight size={16} aria-hidden="true" />
-                    </Link>
-                  </div>
-                </article>
-              ))}
+            <div className={styles.chapterHead}>
+              <p className={styles.sectionCode}>00 / WHAT WE BUILD</p>
+              <div>
+                <h2 id="development-areas-title" className={styles.chapterTitle}>依頼したい内容から選ぶ</h2>
+                <p className={styles.chapterLead}>
+                  つくりたいものに近い分野から、対応範囲、進め方、費用の考え方をご覧いただけます。どれに当てはまるか分からない場合も、そのままご相談ください。
+                </p>
+              </div>
             </div>
-            <p className={styles.disclosure}>
-              <strong>無料相談の範囲</strong>　課題の概要を伺い、必要に応じて初回面談（30分以内・1回）で、適用条件と概算を確認します。
-              実データの解析、コード調査、比較検証は、データの扱いと見積もりに合意してから有償で行います。
-              標準条件を超える場合は<Link href="#pricing" className="subtle-link">開発サービスの参考費用</Link>をご覧ください。
+            <div className={styles.areaGrid}>
+              {developmentAreas.map((area) => {
+                const detail = areaDetails[area.id]
+                return (
+                  <Link key={area.id} href={area.path} prefetch={false} className={styles.areaCard} data-track="cta_click" data-location="services" data-service={area.defaultService}>
+                    <span className={styles.areaKicker}>{detail.kicker}</span>
+                    <strong className={styles.areaTitle}>{area.hubLabel}</strong>
+                    <span className={styles.areaFit}>{detail.fit}</span>
+                    <span className={styles.areaPrice}>{detail.price}</span>
+                    <span className={styles.areaMore}>詳しく見る <ArrowRight size={16} aria-hidden="true" /></span>
+                  </Link>
+                )
+              })}
+            </div>
+            <p className={styles.areaNote}>
+              社内の業務を改善したい場合は、<Link className="subtle-link" href="/services/business-automation">受発注・見積の自動化</Link>、<Link className="subtle-link" href="/services/business-systems">Excel台帳の業務システム化</Link>をご覧ください。
             </p>
           </div>
         </section>
@@ -430,13 +405,13 @@ export default function AiDevelopmentPage() {
                     </figcaption>
                     <ul className={styles.cholesteStoreGallery} aria-label="コレステAIのApp Store掲載画面" tabIndex={0}>
                       <li>
-                        <img src="/images/product/choleste-store-meal-analysis.webp" alt="食事写真をAIで分析し、次の食事のヒントを提案するコレステAIの紹介画像" width={804} height={1748} loading="lazy" decoding="async" />
+                        <img src="/images/product/choleste-store-meal-analysis.webp" srcSet="/images/product/choleste-store-meal-analysis-400.webp 400w, /images/product/choleste-store-meal-analysis-480.webp 480w, /images/product/choleste-store-meal-analysis.webp 804w" sizes="auto, (max-width: 600px) min(82vw, 242px), 250px" alt="食事写真をAIで分析し、次の食事のヒントを提案するコレステAIの紹介画像" width={804} height={1748} loading="lazy" decoding="async" />
                       </li>
                       <li>
-                        <img src="/images/product/choleste-store-lipid-report.webp" alt="5項目の食事バランスをレーダーチャートで可視化するコレステAIの紹介画像" width={804} height={1748} loading="lazy" decoding="async" />
+                        <img src="/images/product/choleste-store-lipid-report.webp" srcSet="/images/product/choleste-store-lipid-report-400.webp 400w, /images/product/choleste-store-lipid-report-480.webp 480w, /images/product/choleste-store-lipid-report.webp 804w" sizes="auto, (max-width: 600px) min(82vw, 242px), 250px" alt="5項目の食事バランスをレーダーチャートで可視化するコレステAIの紹介画像" width={804} height={1748} loading="lazy" decoding="async" />
                       </li>
                       <li>
-                        <img src="/images/product/choleste-store-lab-history.webp" alt="LDL・HDLなどの検査値を食事と一緒に記録するコレステAIの紹介画像" width={804} height={1748} loading="lazy" decoding="async" />
+                        <img src="/images/product/choleste-store-lab-history.webp" srcSet="/images/product/choleste-store-lab-history-400.webp 400w, /images/product/choleste-store-lab-history-480.webp 480w, /images/product/choleste-store-lab-history.webp 804w" sizes="auto, (max-width: 600px) min(82vw, 242px), 250px" alt="LDL・HDLなどの検査値を食事と一緒に記録するコレステAIの紹介画像" width={804} height={1748} loading="lazy" decoding="async" />
                       </li>
                     </ul>
                   </figure>
@@ -493,6 +468,9 @@ export default function AiDevelopmentPage() {
                   <h3>{item.title}</h3>
                   <p>{item.description}</p>
                   <p className={styles.challengeScope}>{item.scope}</p>
+                  <Link href={item.href} className={styles.challengeGuideLink}>
+                    {item.linkLabel}のページへ <ArrowRight size={15} aria-hidden="true" />
+                  </Link>
                   {item.number === "01" && (
                     <Link
                       href="/insights/ai-video-analysis-development-request"
@@ -601,32 +579,68 @@ export default function AiDevelopmentPage() {
               <p className={styles.sectionCode}>04 / ESTIMATED COST</p>
               <div>
                 <h2 id="pricing-title" className={styles.chapterTitle}>AI開発の参考費用。</h2>
-                <p className={styles.chapterLead}>小さな技術検証から商用サービスの開発まで、必要な範囲に合わせてご提案します。</p>
-                <p>社内の仕事を改善したい方は、<Link className="subtle-link" href="/services/business-automation">受発注・見積の自動化</Link>、<Link className="subtle-link" href="/services/business-systems">Excel台帳のシステム化</Link>をご覧ください。</p>
+                <p className={styles.chapterLead}>商用サービスの本開発や既存システムへの組み込みは、範囲を確認して個別にお見積もりします。新しいWebサービスのMVPと、必要な場合の技術検証は参考費用を公開しています。</p>
               </div>
             </div>
             <div className={styles.priceGrid}>
-              {developmentPricing.map((item) => (
-                <article className={styles.challengeCard} key={item.title}>
+              {hubPriceOrder.map(developmentStage).map((item) => (
+                <article className={styles.challengeCard} key={item.id}>
                   <h3>{item.title}</h3>
                   <p className={styles.priceAmount}>{item.price}</p>
                   <p>{item.audience}</p>
                   <p className={styles.challengeScope}>{item.scope}</p>
-                  {"consultation" in item && (
+                  {item.id === "mvp" && (
+                    <Link href="/ai-development/mvp-development" className={styles.challengeGuideLink}>
+                      MVP・新規サービス開発の範囲を見る <ArrowRight size={15} aria-hidden="true" />
+                    </Link>
+                  )}
+                  {item.id === "continuous" && (
                     <Link
-                      href={`?service=${item.consultation.service}#contact`}
+                      href="?service=ai-improvement#contact"
                       className={styles.challengeGuideLink}
                       data-track="cta_click"
                       data-location="ai_development"
-                      data-service={item.consultation.service}
+                      data-service="ai-improvement"
                     >
-                      {item.consultation.label} <ArrowRight size={15} aria-hidden="true" />
+                      AI機能の追加・改修を相談する <ArrowRight size={15} aria-hidden="true" />
                     </Link>
                   )}
                 </article>
               ))}
             </div>
-            <p className={styles.disclosure}>上記の価格帯は個別見積もりのための税抜の参考費用です。固定料金や認識精度の保証ではありません。<Link href="#standard-offers" className="subtle-link">画像・動画AI実用性判定</Link>は、対象データと納品物の範囲を確認したうえで固定見積もりを提示します。</p>
+            <p className={styles.disclosure}>{pricingDisclaimer}<Link href="#standard-offers" className="subtle-link">画像・動画AI実用性判定</Link>は、対象データと納品物の範囲を確認したうえで固定見積もりを提示します。</p>
+
+            <div id="standard-offers" className={styles.offerGrid}>
+              <article className={styles.offerCard}>
+                <p className={styles.sectionCode}>OPTIONAL / 本開発の前に確かめる場合</p>
+                <h3>{practicalityAssessment.name}</h3>
+                <p className={styles.offerPrice}>{practicalityAssessment.price}<small>（税別）</small></p>
+                <p>{practicalityAssessment.audience}すべての案件に必要なわけではなく、既存の技術で条件が見通せる場合は実装から進めます。</p>
+                <dl className={styles.offerTerms}>
+                  <dt>ご用意いただくもの</dt><dd>{practicalityAssessment.requirements}</dd>
+                  <dt>検証範囲</dt><dd>{practicalityAssessment.scope}</dd>
+                  <dt>納品物</dt><dd>{practicalityAssessment.delivery}</dd>
+                  <dt>適用条件・対象外</dt><dd>{practicalityAssessment.exclusions}</dd>
+                </dl>
+                <div className={styles.offerLinks}>
+                  <Link href="#report-sample" className={styles.challengeGuideLink}>
+                    評価レポートの見本を読む（架空の例） <ArrowRight size={15} aria-hidden="true" />
+                  </Link>
+                  <Link
+                    href="?service=sports-ai#contact"
+                    className={styles.consultBridgeLink}
+                    data-track="cta_click"
+                    data-location="ai_development"
+                    data-service="sports-ai"
+                  >
+                    検証したい画像・動画の用途を相談する <ArrowDownRight size={16} aria-hidden="true" />
+                  </Link>
+                </div>
+              </article>
+            </div>
+            <p className={styles.disclosure}>
+              <strong>無料相談の範囲</strong>　{freeConsultationScope}
+            </p>
             <div className={styles.faqList}>
               <details id="report-sample">
                 <summary>技術検証の評価レポート見本を見る（架空の例）</summary>

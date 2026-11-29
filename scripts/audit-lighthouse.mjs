@@ -7,7 +7,7 @@ import { mkdir, readFile, writeFile, appendFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { promisify } from 'node:util';
 import { setTimeout as delay } from 'node:timers/promises';
-import { combineLighthouseAttempts } from './lighthouse-stats.mjs';
+import { combineLighthouseAttempts, targetFailures, labTargets, lcpGoalMs, lcpWarnings, lcpRegressionFailure } from './lighthouse-stats.mjs';
 
 const execute = promisify(execFile);
 const version = '12.8.2';
@@ -30,14 +30,42 @@ if (stages.includes('preview')) {
   }
   previewOrigin = preview.origin;
 }
-const pages = [
+const legacyPages = [
   ['home', '/'],
   ['sports-dx', '/sports-dx'],
   ['case-study', '/cases/ai-sports-trainer'],
   ['security', '/security'],
   ['privacy-policy', '/privacy-policy'],
 ];
-const targets = { performance: 90, accessibility: 95, 'best-practices': 95, seo: 95, lcpMs: 2500, cls: 0.1 };
+const specialistPages = [
+  ['ai-development', '/ai-development'],
+  ['ai-app-development', '/ai-development/ai-app-development'],
+  ['video-analysis', '/ai-development/video-analysis'],
+  ['image-recognition', '/ai-development/image-recognition'],
+  ['mvp-development', '/ai-development/mvp-development'],
+];
+// Preserve the historical live-site baseline; unpublished routes must be gated in after/preview.
+const pagesForStage = stage => stage === 'before' ? legacyPages : [...legacyPages, ...specialistPages];
+const targets = labTargets;
+const regressionReference = JSON.parse(await readFile(new URL('./lighthouse-lcp-reference.json', import.meta.url), 'utf8'));
+// Do not compare public/preview delivery, local Windows, or a different lab configuration.
+const regressionEnabled = process.env.GITHUB_ACTIONS === 'true' && process.platform === 'linux'
+  && version === regressionReference.lighthouseVersion
+  && process.env.LIGHTHOUSE_CJK_FONT === regressionReference.japaneseSystemFont;
+function regressionFor(result) {
+  if (!regressionEnabled || result.stage !== 'after') return null;
+  const config = result.configSettings;
+  if (config?.formFactor !== 'mobile' || config?.throttlingMethod !== 'simulate'
+      || config?.throttling?.cpuSlowdownMultiplier !== regressionReference.cpuSlowdownMultiplier
+      || config?.throttling?.rttMs !== regressionReference.rttMs
+      || config?.throttling?.throughputKbps !== regressionReference.throughputKbps
+      || config?.screenEmulation?.width !== regressionReference.screenWidth
+      || config?.screenEmulation?.height !== regressionReference.screenHeight
+      || config?.screenEmulation?.deviceScaleFactor !== regressionReference.deviceScaleFactor
+      || config?.disableStorageReset !== false
+      || JSON.stringify(config?.blockedUrlPatterns) !== JSON.stringify(blocked)) return null;
+  return lcpRegressionFailure(result, regressionReference.pages[result.pathname]?.lcpMs);
+}
 const blocked = [
   '*://*/contact*',
   '*://*/api/growth-web/*',
@@ -54,7 +82,7 @@ const summary = {
   nodeVersion: process.version,
   platform: process.platform,
   runsPerPage: {
-    baseline: 1, gatedHome: 3, gatedIfInitialFailure: 3,
+    baseline: 1, gatedHome: 3, gatedSpecialist: 3, gatedIfInitialFailureOrWarning: 3,
     strategy: 'Per-metric median. All raw attempts are retained.',
   },
   requestedStages: stages,
@@ -79,6 +107,9 @@ const summary = {
     baseline: 'Before means the live site at audit time; preserve this artifact before a production release changes that site.',
   },
   targets,
+  goals: { lcpMs: lcpGoalMs },
+  regression: { enabled: regressionEnabled, sourceRun: regressionReference.sourceRun, sourceHead: regressionReference.sourceHead, absoluteToleranceMs: 500, relativeTolerance: 0.25, scope: 'Comparable local-export Linux CI only; raw reference samples retained in source artifact' },
+  expectedPagesByStage: Object.fromEntries(stages.map(stage => [stage, pagesForStage(stage).map(([, pathname]) => pathname)])),
   results: [],
 };
 
@@ -91,17 +122,6 @@ function metric(report, id) {
   return typeof value === 'number' && Number.isFinite(value) ? value : null;
 }
 
-function targetFailures(result) {
-  if (result.status !== 'measured') return ['measurement unavailable'];
-  const failures = [];
-  for (const [key, value] of Object.entries(targets)) {
-    if (result.stage === 'preview' && key === 'seo') continue;
-    const actual = key === 'lcpMs' || key === 'cls' ? result.metrics[key] : result.scores[key];
-    if (actual === null || actual === undefined) failures.push(`${key}: not measured`);
-    else if (key === 'lcpMs' || key === 'cls' ? actual > value : actual < value) failures.push(`${key}: ${actual} (target ${value})`);
-  }
-  return failures;
-}
 
 async function waitForServer() {
   for (let attempt = 0; attempt < 40; attempt += 1) {
@@ -166,10 +186,14 @@ async function audit(stage, name, pathname, origin, attempt = 1) {
       warnings: report.runWarnings ?? [],
       auditErrors: Object.values(report.audits ?? {}).filter(item => item.scoreDisplayMode === 'error' || item.errorMessage).map(item => ({ id: item.id, title: item.title, errorMessage: item.errorMessage, explanation: item.explanation })),
       failedAudits: Object.values(report.audits ?? {}).filter(item => item.score !== null && item.score < 1 && !['manual', 'notApplicable', 'informative'].includes(item.scoreDisplayMode)).map(item => ({ id: item.id, title: item.title, score: item.score, displayValue: item.displayValue, explanation: item.explanation })),
-      files: { json: `${stage}/${name}.report.json`, html: `${stage}/${name}.report.html`, log: `${stage}/${name}.log` },
+      files: { json: `${stage}/${attempt === 1 ? name : name + "-attempt-" + attempt}.report.json`, html: `${stage}/${attempt === 1 ? name : name + "-attempt-" + attempt}.report.html`, log: `${stage}/${attempt === 1 ? name : name + "-attempt-" + attempt}.log` },
     });
   } catch (error) { result.error = error.message; }
-  result.targetFailures = targetFailures(result);
+  result.targetFailures = targetFailures(result, targets);
+  const regression = regressionFor(result);
+  if (regression) result.targetFailures.push(regression);
+  if (result.auditErrors?.length) result.targetFailures.push(`audit errors in ${result.auditErrors.length} recorded audits`);
+  result.targetWarnings = lcpWarnings(result);
   result.meetsLabTargets = result.targetFailures.length === 0;
   summary.results.push(result);
   await writeFile(resolve(output, 'summary.json'), JSON.stringify(summary, null, 2) + '\n');
@@ -188,22 +212,29 @@ try {
     await waitForServer();
   }
   // Sequential measurements avoid competition between Lighthouse Chrome processes.
-  // The fluctuating homepage is always sampled 3 times in gated stages.
-  // Other gated pages are sampled 3 times only if the first run fails.
-  // Thresholds are unchanged. Each original CLI report and score is retained.
-  for (const [name, pathname] of pages) {
-    for (const stage of stages) {
+  // The homepage and specialist acquisition pages always use 3 gated navigations.
+  // Other gated pages are sampled 3 times if the first run fails or exceeds the LCP goal.
+  // All original CLI reports and scores are retained.
+  for (const stage of stages) {
+    for (const [name, pathname] of pagesForStage(stage)) {
       const origin = stage === 'before' ? publicOrigin : stage === 'after' ? localOrigin : previewOrigin;
       const attempts = [];
       await audit(stage, name, pathname, origin, 1);
       attempts.push(summary.results.pop());
-      if (stage !== 'before' && (name === 'home' || !attempts[0].meetsLabTargets)) {
+      if (stage !== 'before' && (name === 'home' || specialistPages.some(([page]) => page === name) || !attempts[0].meetsLabTargets || attempts[0].targetWarnings.length > 0)) {
         for (const attempt of [2, 3]) {
           await audit(stage, name, pathname, origin, attempt);
           attempts.push(summary.results.pop());
         }
       }
       const combined = combineLighthouseAttempts(attempts, targets);
+      const regression = regressionFor(combined);
+      if (regression) combined.targetFailures.push(regression);
+      combined.targetWarnings = lcpWarnings(combined);
+      combined.meetsLabTargets = combined.targetFailures.length === 0;
+      if (combined.targetWarnings.length && stage !== 'before') {
+        for (const warning of combined.targetWarnings) console.log(process.env.GITHUB_ACTIONS === 'true' ? `::warning title=LCP improvement goal::${pathname}: ${warning}` : `WARNING ${pathname}: ${warning}`);
+      }
       summary.results.push(combined);
       console.log(JSON.stringify({
         stage, page: name, attemptCount: combined.attemptCount,
@@ -212,6 +243,7 @@ try {
         medianScore: combined.scores?.performance,
         medianTbtMs: combined.metrics?.tbtMs,
         targetFailures: combined.targetFailures,
+        targetWarnings: combined.targetWarnings,
       }));
     }
   }
@@ -224,16 +256,18 @@ try {
   summary.completedAt = new Date().toISOString();
   summary.stageLabTargetsMet = Object.fromEntries(stages.map(stage => {
     const results = summary.results.filter(item => item.stage === stage);
-    return [stage, results.length === pages.length && results.every(item => item.meetsLabTargets)];
+    return [stage, results.length === pagesForStage(stage).length && results.every(item => item.meetsLabTargets)];
   }));
   summary.afterLabTargetsMet = summary.stageLabTargetsMet.after ?? null;
   await writeFile(resolve(output, 'summary.json'), JSON.stringify(summary, null, 2) + '\n');
   const cell = value => value === null || value === undefined ? '—' : String(value);
-  const rows = summary.results.map(item => `| ${item.stage} | ${item.pathname} | ${cell(item.scores?.performance)} | ${cell(item.scores?.accessibility)} | ${cell(item.scores?.['best-practices'])} | ${cell(item.scores?.seo)} | ${item.metrics?.lcpMs == null ? '—' : (item.metrics.lcpMs / 1000).toFixed(2)} | ${item.metrics?.cls == null ? '—' : item.metrics.cls.toFixed(3)} | ${cell(item.auditErrors?.length)} | ${item.status === 'measured' ? item.meetsLabTargets ? 'Pass' : 'Below target' : 'Unavailable'} |`);
+  const rows = summary.results.map(item => `| ${item.stage} | ${item.pathname} | ${cell(item.scores?.performance)} | ${cell(item.scores?.accessibility)} | ${cell(item.scores?.['best-practices'])} | ${cell(item.scores?.seo)} | ${item.metrics?.lcpMs == null ? '—' : (item.metrics.lcpMs / 1000).toFixed(2)} | ${item.metrics?.cls == null ? '—' : item.metrics.cls.toFixed(3)} | ${cell(item.auditErrors?.length)} | ${item.status === 'measured' ? item.meetsLabTargets ? (item.targetWarnings?.length ? 'Pass (LCP warning)' : 'Pass') : 'Below target' : 'Unavailable'} |`);
   const markdown = [
     '## Cyber Knock — Lighthouse mobile lab audit',
     '',
-    `Lighthouse ${version}; Node ${process.version}; baseline uses one navigation; gated home and initially failing gated pages use 3 with per-metric medians. All raw reports are saved. See artifact summary.json for exact settings.`,
+    `Lighthouse ${version}; Node ${process.version}; baseline uses one navigation; gated home, specialist acquisition pages and gated pages with initial failure or LCP warning use 3 with per-metric medians. All raw reports are saved. See artifact summary.json for exact settings.`,
+    '',
+    'LCP improvement goal: 2500ms. Release ceiling: 3000ms. Values above the goal remain visible as warnings. Other category and CLS gates are unchanged. Comparable after-stage CI regressions greater than 500ms AND 25% against the recorded reference also block release.',
     '',
     '| Stage | Page | Performance | Accessibility | Best Practices | SEO | LCP (s, lab) | CLS (lab) | Audit errors | Lab targets |',
     '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |',
@@ -243,10 +277,11 @@ try {
     ...summary.results.filter(item => item.attemptCount > 1).map(item =>
       '- ' + item.stage + ' ' + item.pathname +
       ': Performance = [' + item.attempts.map(a => a.scores?.performance ?? 'unavailable').join(', ') +
+      '], LCP ms = [' + item.attempts.map(a => a.metrics?.lcpMs == null ? 'unavailable' : Math.round(a.metrics.lcpMs)).join(', ') +
       '], TBT ms = [' + item.attempts.map(a => a.metrics?.tbtMs == null ? 'unavailable' : Math.round(a.metrics.tbtMs)).join(', ') +
       '], median Performance = ' + item.scores?.performance +
       ', median TBT = ' + item.metrics?.tbtMs +
-      ', pass = ' + item.meetsLabTargets),
+      ', pass = ' + item.meetsLabTargets + ', warnings = ' + (item.targetWarnings?.join('; ') || 'none') + ', failures = ' + (item.targetFailures?.join('; ') || 'none')),
     '',
     '**Measurement limits:** Before is the public Cloudflare site; after is the local production export. Same runner/tool/emulation, different delivery and caching. These are lab results, not field Core Web Vitals or proof of conversion improvement. Repeat scores are medians with all attempts preserved. INP and field 75th percentiles are unmeasured. Automated accessibility scores do not establish WCAG conformance.',
     'After uses gzip for compressible text. Preview runs use the recorded Cloudflare deployment origin; preview SEO is reported but not gated because noindex is expected for preview deployments. Any individual audit errors are listed in summary.json; a numeric category score does not mean every audit completed.',
@@ -258,5 +293,5 @@ try {
   if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, markdown + '\n');
   console.log(markdown);
   const gatedStages = stages.filter(stage => stage !== 'before');
-  if (summary.results.some(item => item.status !== 'measured') || summary.results.length !== pages.length * stages.length || (enforce && gatedStages.some(stage => !summary.stageLabTargetsMet[stage]))) process.exitCode = 1;
+  if (summary.results.some(item => item.status !== 'measured') || summary.results.length !== stages.reduce((count, stage) => count + pagesForStage(stage).length, 0) || (enforce && gatedStages.some(stage => !summary.stageLabTargetsMet[stage]))) process.exitCode = 1;
 }

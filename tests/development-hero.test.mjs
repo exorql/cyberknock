@@ -11,15 +11,19 @@ const casePage = readFileSync(new URL("../app/cases/ai-sports-trainer/page.tsx",
 const demoPage = readFileSync(new URL("../app/demos/ai-sports-trainer/page.tsx", import.meta.url), "utf8")
 const rootLayout = readFileSync(new URL("../app/layout.tsx", import.meta.url), "utf8")
 
-test("B2B development hero communicates video analysis & generative AI product development with real app screens", () => {
-  assert.match(
-    page,
-    /<h1 id="development-title" className=\{styles\.heroTitle\}>\s*動画解析・生成AIを、<span><strong>現場で使われるプロダクトへ。<\/strong><\/span>\s*<\/h1>/
-  )
+test("B2B development hub leads with commissioned AI / new-service development, not the fixed-price validation", () => {
+  assert.match(page, /<h1 id="development-title" className=\{styles\.heroTitle\}>AI受託開発・新規サービス開発<\/h1>/)
+  assert.equal((page.match(/<h1\b/g) || []).length, 1)
+  assert.ok(page.includes("AIを、事業で使われるプロダクトへ。"))
   assert.ok(!page.includes("使える条件を、<strong>PoCで確かめる。"))
   assert.ok(!page.includes("flowBoard"))
-  assert.ok(page.includes("AI開発・PoC・Web／モバイルアプリ受託開発"))
-  assert.ok(page.includes("AI機能開発、動画解析、Web・モバイルアプリ開発。"))
+  assert.ok(page.includes("AI受託開発・新規サービス開発｜AIアプリ・動画解析・画像認識・MVP"))
+  assert.ok(!/const description =\s*"画像・動画AI実用性判定は60万円/.test(page), "the hub description must not lead with the 60万円 assessment")
+  // The four specialist pages are offered before the product proof and well before pricing.
+  const areas = page.indexOf('id="development-areas"')
+  assert.ok(areas > 0 && areas < page.indexOf('id="product-proof"'))
+  assert.ok(page.indexOf('id="standard-offers"') > page.indexOf('id="pricing"'))
+  assert.ok(page.includes("依頼したい内容から選ぶ"))
   assert.ok(page.includes("開発について相談する（無料）"))
   assert.ok(page.includes("実際の技術デモを見る"))
   assert.ok(page.includes('/images/product/pitching-feedback.webp'))
@@ -164,11 +168,14 @@ test("B2B LP showcases Choleste AI commercial proof, consultation shortcuts, and
     assert.ok(page.includes(`?service=${service}#contact`) || page.includes("`?service=${shortcut.service}#contact`"))
     assert.ok(page.includes(`"${service}"`))
   }
+  const pricing = readFileSync(new URL("../lib/ai-development-pricing.ts", import.meta.url), "utf8")
   for (const approvedPrice of ["30万〜80万円", "80万〜250万円", "300万〜800万円", "標準500万円", "個別見積もり"]) {
-    assert.ok(page.includes(approvedPrice), `missing reference price: \${approvedPrice}`)
+    assert.ok(pricing.includes(approvedPrice), `missing reference price: \${approvedPrice}`)
   }
+  assert.ok(page.includes("hubPriceOrder.map(developmentStage)"), "the hub renders the shared price definition")
+  assert.match(page, /const hubPriceOrder: DevelopmentStageId\[\] = \["production", "mvp", "continuous", "poc", "small-validation"\]/)
   assert.ok(page.includes('id="pricing"'))
-  assert.ok(page.includes('税抜の参考費用'))
-  assert.ok(page.includes('固定料金や認識精度の保証ではありません'))
+  assert.ok(pricing.includes('税別の参考費用'))
+  assert.ok(pricing.includes('固定料金や認識精度の保証ではありません'))
   assert.ok(page.includes('href="#contact"'))
 })

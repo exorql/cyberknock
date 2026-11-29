@@ -14,23 +14,37 @@ const GUIDE_LABELS = Object.freeze({
   "business-automation-cost": "業務自動化の外注費用",
   "order-entry-automation": "受発注業務の自動化",
   "ai-adoption-cost": "中小企業のAI導入費用",
+  "ai-app-development-cost": "AIアプリ開発の費用と見積もりの内訳",
+  "image-recognition-ai-development-cost": "画像認識AIの開発費用と発注条件",
+  "mvp-development-cost": "MVP開発の費用と含まれる範囲",
+  "existing-app-ai-integration": "既存アプリへAI機能を追加する進め方",
+  "ai-app-running-cost": "AIアプリの運用費と料金設計",
+  "mvp-scope-validation": "MVPで作る範囲と検証する指標",
 });
+// Allowed contact pages per guide. The first entry is the primary page; any further entry is an
+// explicit legacy page that already-published deep links still use. Never a wildcard.
 const GUIDE_SOURCES = Object.freeze({
-  "ai-development-outsourcing-guide": "ai_development",
-  "ai-poc-process-evaluation": "ai_development",
-  "ai-video-analysis-poc-cost": "ai_development",
-  "ai-video-analysis-development-request": "ai_development",
-  "excel-systemization-cost": "business_systems",
-  "business-automation-cost": "business_automation",
-  "order-entry-automation": "business_automation",
-  "ai-adoption-cost": "business_automation"
+  "ai-development-outsourcing-guide": Object.freeze(["ai_development"]),
+  "ai-poc-process-evaluation": Object.freeze(["ai_development"]),
+  "ai-video-analysis-poc-cost": Object.freeze(["ai_video_analysis", "ai_development"]),
+  "ai-video-analysis-development-request": Object.freeze(["ai_video_analysis", "ai_development"]),
+  "excel-systemization-cost": Object.freeze(["business_systems"]),
+  "business-automation-cost": Object.freeze(["business_automation"]),
+  "order-entry-automation": Object.freeze(["business_automation"]),
+  "ai-adoption-cost": Object.freeze(["business_automation"]),
+  "ai-app-development-cost": Object.freeze(["ai_app_development"]),
+  "image-recognition-ai-development-cost": Object.freeze(["ai_image_recognition"]),
+  "mvp-development-cost": Object.freeze(["mvp_development"]),
+  "existing-app-ai-integration": Object.freeze(["ai_app_development"]),
+  "ai-app-running-cost": Object.freeze(["ai_app_development"]),
+  "mvp-scope-validation": Object.freeze(["mvp_development"]),
 });
-const isKnownGuide = value => typeof value === "string" && Object.hasOwn(GUIDE_LABELS, value);
-const isGuideForSource = (value, source) => isKnownGuide(value) && GUIDE_SOURCES[value] === source;
-const SOURCES = new Set(["home", "business_automation", "business_systems", "sports_dx", "case_study", "security", "privacy", "ai_development", "other"]);
+const isKnownGuide = value => typeof value === "string" && Object.hasOwn(GUIDE_LABELS, value) && Object.hasOwn(GUIDE_SOURCES, value);
+const isGuideForSource = (value, source) => isKnownGuide(value) && typeof source === "string" && GUIDE_SOURCES[value].includes(source);
+const SOURCES = new Set(["home", "business_automation", "business_systems", "sports_dx", "case_study", "security", "privacy", "ai_development", "ai_app_development", "ai_video_analysis", "ai_image_recognition", "mvp_development", "other"]);
 const BUDGET_LABELS = { undecided: "相談して決めたい", under_50: "50万円未満", "50_100": "50〜100万円", "100_300": "100〜300万円", "300_500": "300〜500万円", over_500: "500万円以上" };
-const SOURCE_LABELS = { business_automation: "業務自動化の相談ページ", business_systems: "業務システムの相談ページ", home: "ホーム", sports_dx: "スポーツDX", case_study: "アプリ事例", security: "セキュリティ", privacy: "プライバシー", ai_development: "AI・プロダクト開発の受託相談", other: "その他" };
-const SERVICE_LABELS = { "business-automation": "AI導入・業務自動化", "business-systems": "業務システム開発", "sports-ai": "動画・画像解析／スポーツAI", product: "Web・モバイルプロダクト開発", "ai-improvement": "AI機能の追加・改修", advisory: "開発顧問・技術支援", "sports-dx": "スポーツDX・AI実証", other: "相談しながら整理したい" };
+const SOURCE_LABELS = { business_automation: "業務自動化の相談ページ", business_systems: "業務システムの相談ページ", home: "ホーム", sports_dx: "スポーツDX", case_study: "アプリ事例", security: "セキュリティ", privacy: "プライバシー", ai_development: "AI・プロダクト開発の受託相談", ai_app_development: "AIアプリ開発の相談ページ", ai_video_analysis: "動画解析AI開発の相談ページ", ai_image_recognition: "画像認識AI開発の相談ページ", mvp_development: "MVP開発の相談ページ", other: "その他" };
+const SERVICE_LABELS = { "business-automation": "AI導入・業務自動化", "business-systems": "業務システム開発", "sports-ai": "画像・動画解析AI", product: "Web・モバイルプロダクト開発", "ai-improvement": "AI機能の追加・改修", advisory: "開発顧問・技術支援", "sports-dx": "スポーツDX・AI実証", other: "相談しながら整理したい" };
 
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), {

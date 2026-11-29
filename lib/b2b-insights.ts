@@ -1,5 +1,6 @@
 import { videoAnalysisRequestGuide } from "./b2b-video-analysis-procurement.ts"
 import { operationsInsights } from "./b2b-operations-insights.ts"
+import { developmentInsights } from "./b2b-development-insights.ts"
 
 export type InsightSection = {
   heading: string
@@ -8,6 +9,7 @@ export type InsightSection = {
   link?: { href: string; label: string }
   table?: { headings: [string, string, string]; rows: [string, string, string][] }
 }
+export type InsightSource = { label: string; url: string; retrieved: string; note: string }
 export type InsightArticle = {
   slug: string
   title: string
@@ -18,6 +20,12 @@ export type InsightArticle = {
   sections: InsightSection[]
   faqs: { question: string; answer: string }[]
   relatedResources: { label: string; href: string }[]
+  /** 1-3 closely related guides, shown before the full index link. */
+  relatedSlugs?: string[]
+  /** Primary sources with retrieval dates. Figures that are design examples or assumptions are labelled in the text. */
+  sources?: InsightSource[]
+  /** How to read the figures in this article (measured / design example / assumption). */
+  basisNote?: string
 }
 
 export const insights: InsightArticle[] = [
@@ -138,7 +146,24 @@ export const insights: InsightArticle[] = [
         ],
       },
       {
-        heading: "7. 最初の相談は課題の概要から始められる",
+        heading: "7. 依頼したい内容に合う相談先を選ぶ",
+        paragraphs: [
+          "AI開発といっても、利用者向けのアプリを作るのか、動画や画像から情報を取り出すのか、新しいサービスを試すのかで、必要な技術も見積もりの考え方も変わります。依頼内容が近いページで、対応範囲と費用の前提を先に確認しておくと、相見積もりの条件もそろえやすくなります。",
+          "Cyber Knockでは次の4分野に分けて案内しています。社内の転記や台帳の整理が中心であれば、AI開発ではなく業務自動化や業務システムの窓口が適している場合もあります。",
+        ],
+        table: {
+          headings: ["依頼したいこと", "相談先の例", "見積もりで確認すること"],
+          rows: [
+            ["AIの結果を利用者向けアプリで提供したい", "AIアプリ開発", "画面、ログイン、課金、公開先、運用の分担"],
+            ["録画やスマートフォン動画から動きや場面を取り出したい", "動画解析AI開発", "撮影条件、出力の種類、評価データ、画面と連携"],
+            ["写真から項目を読み取り、確認して記録したい", "画像認識AI開発", "画像の条件、保留と修正の画面、保存・連携先"],
+            ["新サービスの中心機能を顧客に試してもらいたい", "MVP・新規サービス開発", "中心機能、試用する相手、計測する指標、別途費用"],
+          ],
+        },
+        link: { href: "/ai-development#development-areas", label: "4つの分野から、対応範囲と費用の考え方を確認する" },
+      },
+      {
+        heading: "8. 最初の相談は課題の概要から始められる",
         paragraphs: [
           "今のサービスにAI機能を追加したい、新しいWeb・モバイルサービスを検討したい、技術的に成立するか確かめたい。こうした段階でも相談できます。初回は機密資料ではなく、解決したいこと、利用者、現状の仕組み、次に判断したい項目を伝えるだけでも検討の入口になります。",
           "Cyber Knockでは、自社アプリの開発・運用経験をもとにAI機能とプロダクト全体の実現方法を整理します。未契約案件を受託実績として紹介したり、具体的な品質や納期を一律に保証したりするものではありません。",
@@ -147,15 +172,17 @@ export const insights: InsightArticle[] = [
     ],
     faqs: [
       { question: "仕様書がなくてもAI開発を相談できますか？", answer: "可能です。解決したいこと、誰が使うか、現在の課題を説明する段階から始められます。未定の事項はそのまま伝える方が合理的です。" },
-      { question: "AI開発の費用はどのくらいかかりますか？", answer: "外注先には、検証費、画面やAPIの実装費、月間の利用料、保守費を分けて提示してもらいます。Cyber Knockの画像・動画AI実用性判定は標準60万円（税別）です。画面への組み込みや標準条件外の検証は個別見積もりです。" },
+      { question: "AI開発の費用はどのくらいかかりますか？", answer: "外注先には、検証費、画面やAPIの実装費、月間の利用料、保守費を分けて提示してもらいます。Cyber Knockでは、新しいWebサービスのMVPを300万〜800万円（標準500万円・税別）、本開発や既存システムへの組み込みを個別見積もりとしています。画像・動画で使える条件を先に確かめる場合の標準検証は60万円（税別）です。" },
       { question: "AI開発会社の比較では何を重視すべきですか？", answer: "課題の理解、評価・検収方法、UIや運用の範囲、データの扱い、継続費用まで説明できるか確認します。デモやモデル名だけで判断しないことが大切です。" },
       { question: "PoCなしでWebやモバイルアプリを開発できますか？", answer: "要件や方式が明確ならPoCを独立させずに実装から着手する場合もあります。必要なデータの適合性や品質が不明な場合は先に検証します。" },
     ],
     relatedResources: [
       { label: "AI・プロダクト開発の受託相談（法人向けLP）", href: "/ai-development" },
+      { label: "AIアプリ開発・既存アプリへのAI組み込み", href: "/ai-development/ai-app-development" },
       { label: "実画面デモ：AI動画解析からフィードバックまで", href: "/demos/ai-sports-trainer" },
       { label: "AIスポーツトレーナー：自社アプリの開発・運用", href: "/cases/ai-sports-trainer" },
     ],
+    relatedSlugs: ["ai-poc-process-evaluation", "ai-app-development-cost", "mvp-development-cost"],
   },  {
     slug: "ai-poc-process-evaluation",
     title: "AI PoCの進め方と評価基準",
@@ -183,6 +210,7 @@ export const insights: InsightArticle[] = [
             ["運用・権限が未整理", "技術検証と運用設計を分ける", "担当と保守費用を合意できるか"],
           ],
         },
+        link: { href: "/ai-development#development-areas", label: "検証を挟まず本開発から進める場合の、分野別の進め方を見る" },
       },
       {
         heading: "2. 着手前に揃える7つの情報",
@@ -268,22 +296,40 @@ export const insights: InsightArticle[] = [
     ],
     relatedResources: [
       { label: "AI・プロダクト開発の受託相談（法人向けLP）", href: "/ai-development" },
+      { label: "MVP・新規サービスのWeb開発", href: "/ai-development/mvp-development" },
       { label: "実画面デモ：AI動画解析からフィードバックまで", href: "/demos/ai-sports-trainer" },
       { label: "AIスポーツトレーナー：自社アプリの開発・運用", href: "/cases/ai-sports-trainer" },
     ],
+    relatedSlugs: ["ai-development-outsourcing-guide", "ai-video-analysis-poc-cost", "mvp-scope-validation"],
   },
   {
     slug: "ai-video-analysis-poc-cost",
     title: "AI動画解析の開発費用とPoCの見積ポイント",
-    description: "録画を使ったAI動画解析のPoC費用を検討する法人向けに、標準60万円（税別）の検証範囲、撮影条件で変わる見積項目、本番での再処理費用の考え方を紹介します。",
+    description: "AI動画解析の開発費用を検討する法人向けに、本開発の費用が分かれる構成、撮影条件で変わる見積項目、事前検証（PoC）の範囲、再処理を含む運用費の考え方を紹介します。",
     eyebrow: "COST & SCOPE / 発注前の判断材料",
-    lead: "手元の録画で、特定の場面をAIが拾えるか確かめたい。Cyber Knockの「画像・動画AI実用性判定」は標準60万円（税別）です。この金額で何を判断できるか、画面開発や運用の予算をどこから別に見積もるかを説明します。",
-    summary: ["価格表を見る前に、対象動画と期待する出力を定義する", "AIの処理工数だけでなく、正解作成・人の確認・UI連携が費用を左右する", "一度に全自動化せず、評価可能な小さなPoCで判断する"],
+    lead: "動画解析の費用は、既存のAIを組み込むのか、独自に学習するのか、カメラなどの設備まで含めるのかで大きく変わります。本開発の見積もりを左右する条件と、撮影条件に不確実性があるときに先に行う検証（PoC）の範囲、公開後の運用費の考え方を順に説明します。",
+    summary: ["価格表を見る前に、対象動画と期待する出力を定義する", "AIの処理工数だけでなく、正解作成・人の確認・画面や連携が費用を左右する", "不確実性が大きい部分だけを、評価できる小さな検証で先に判断する"],
     sections: [
       {
-        heading: "1. 動画解析PoCの標準60万円に含まれる範囲",
+        heading: "1. 本開発の費用が分かれる3つの構成",
         paragraphs: [
-          "対象は1用途・1種類の入力・1種類の出力です。動画を使う場合は合計15分以内、評価は最大30単位、比較は最大2方式です。たとえば「録画から対象動作の開始時刻を返す」なら、どの動作を1件として採点するかを決め、発注側で正解の時刻を用意します。",
+          "動画解析の本開発は、多くの場合、条件を確認したうえでの個別見積もりになります。費用の差が最も大きく出るのは、解析の方式と、どこまでを開発会社が担当するかです。",
+          "既存のAIやAPIを組み込む構成では学習の費用はかかりませんが、処理する動画の量に応じた利用料が継続して発生します。独自に学習する構成では、学習用の映像と正解付け、評価の工程が加わります。カメラの選定・設置や現地での常時監視を含めると、機器と保守の費用が別に必要です。",
+        ],
+        table: {
+          headings: ["構成", "費用が増える主な要素", "向いている状況"],
+          rows: [
+            ["既存のAI・APIを組み込む", "画面と連携の開発、利用量に応じた利用料", "汎用の姿勢推定や場面の検出で目的を満たせる"],
+            ["既存モデルに独自の処理を加える", "判定ルールの設計、評価データ、確認画面", "時刻の確定や対象の取り違え防止が必要"],
+            ["独自に学習する・設備を含める", "学習用の映像と正解付け、機器、現地対応、保守", "汎用のAIでは見分けられない対象や環境"],
+          ],
+        },
+        link: { href: "/ai-development/video-analysis#pricing", label: "動画解析AIの開発範囲と費用の考え方を見る" },
+      },
+      {
+        heading: "2. 事前検証（PoC）の標準60万円に含まれる範囲",
+        paragraphs: [
+          "撮影条件や対象の見え方に不確実性が大きい場合に限り、本開発の前に使える条件を確かめます。Cyber Knockの「画像・動画AI実用性判定」は標準60万円（税別）です。対象は1用途・1種類の入力・1種類の出力です。動画を使う場合は合計15分以内、評価は最大30単位、比較は最大2方式です。たとえば「録画から対象動作の開始時刻を返す」なら、どの動作を1件として採点するかを決め、発注側で正解の時刻を用意します。",
           "納品するのは、合意したサンプルでの成否、失敗する条件、処理時間・原価と次の開発判断をまとめた評価資料です。対象を増やす場合や、長尺対応、修正画面、既存アプリへの組み込みが必要な場合は個別見積もりです。",
         ],
         link: { href: "/ai-development#standard-offers", label: "画像・動画AI実用性判定の標準条件と納品内容を見る" },
@@ -297,7 +343,7 @@ export const insights: InsightArticle[] = [
         },
       },
       {
-        heading: "2. 見積もりに影響する7項目",
+        heading: "3. 見積もりに影響する7項目",
         paragraphs: ["次の項目を埋めると、開発会社が仮定で工数を積む範囲を減らせます。すべて確定していなくても構いません。「未定」と「検証したい」を区別することが重要です。"],
         table: {
           headings: ["項目", "発注前に確認すること", "工数が増えやすい条件"],
@@ -313,7 +359,7 @@ export const insights: InsightArticle[] = [
         },
       },
       {
-        heading: "3. 金額だけでなく、判断できるPoCになっているか確認する",
+        heading: "4. 金額だけでなく、判断できるPoCになっているか確認する",
         paragraphs: [
           "低価格でも、デモ映像が1本動いただけで品質を比較できなければ事業判断につながりません。見積書には「検証で何を測るか」「未達だった場合に何を報告するか」「元動画や成果物をどう取り扱うか」を含めましょう。",
           "確認用のサンプルは成功しやすい動画だけでなく、対象が隠れる場面や画角外になる場面も必要です。全条件を網羅する必要はありませんが、商用利用時の代表的な失敗要因を最初から含めると、後戻りを抑えられます。",
@@ -321,14 +367,14 @@ export const insights: InsightArticle[] = [
         bullets: ["評価対象の動画リストと、評価を担当する人", "計測する指標と合格・保留の条件", "誤検出・欠測時に人が修正できる範囲", "納品物・知的財産・データ削除・次段階の条件"],
       },
       {
-        heading: "4. 再処理を含めて本番の推論原価を見積もる",
+        heading: "5. 再処理を含めて本番の推論原価を見積もる",
         paragraphs: [
           "月間の運用予算には、初回の解析に加え、タイムアウトによる再試行や結果を作り直す際の推論費も含めます。利用可能な結果1件当たりの推論原価は、同じ期間に発生した推論費の合計を、採用基準を満たして利用者に届いた結果の件数で割って求めます。同じ依頼への再試行で件数を増やさないようにします。",
           "例えば、録画10本を受け付け、再試行2回を含む12回の推論に合計960円かかり、8本で利用可能な結果が得られたと仮定します。呼び出し1回は平均80円、利用可能な結果1件は120円です。これは計算例です。人手での確認、保存、配信の費用は別に積み上げます。",
         ],
       },
       {
-        heading: "5. 発注前に動画ファイルを送らなくても相談できる",
+        heading: "6. 発注前に動画ファイルを送らなくても相談できる",
         paragraphs: [
           "初回は、動画の種類、撮影位置、長さ、解決したい業務、見たいアウトプットを文章で伝えれば十分な場合があります。選手・児童などが映る動画は、撮影や共有の同意、受け渡し方法、閲覧範囲を先に決めてから共有します。",
           "無料相談では、撮影条件と欲しい結果を伺い、標準の有償検証が適するか整理します。実データの解析は、素材の扱い・評価範囲・費用を合意してから始めます。"
@@ -338,12 +384,14 @@ export const insights: InsightArticle[] = [
     faqs: [
       {question:"動画1本だけで見積もりを確定できますか？",answer:"撮影条件の代表例として役立ちますが、最終的な精度・対象規模・運用条件が未確定なら費用も変わります。まず検証範囲を区切って見積もる方が現実的です。"},
       {question:"無料トライアルや固定料金のPoCはありますか？",answer:"課題と検証範囲の相談は無料です。実データを使う画像・動画AI実用性判定は標準60万円（税別）です。対象用途・データ・納品物が標準条件を超える場合は個別にお見積もりします。"},
-      {question:"スポーツ以外の動画も対象ですか？",answer:"技術的に適合する場合は相談可能です。現在の具体例はスポーツ映像を中心としています。"}
+      {question:"スポーツ以外の動画も対象ですか？",answer:"はい。業種を問わずご相談いただけます。公開している自社事例はスポーツの動画ですが、作業や研修の録画なども、撮影条件と取り出したい情報を確認して判断します。"}
     ],
-    relatedResources:[{label:"AIスポーツトレーナー：自社アプリの開発・運用",href:"/cases/ai-sports-trainer"},{label:"実画面デモ：AI動画解析からフィードバックまで",href:"/demos/ai-sports-trainer"},{label:"AI・プロダクト開発の受託相談",href:"/ai-development"}],
+    relatedResources:[{label:"動画解析AI・姿勢推定・動作解析の開発",href:"/ai-development/video-analysis"},{label:"AIスポーツトレーナー：自社アプリの開発・運用",href:"/cases/ai-sports-trainer"},{label:"実画面デモ：AI動画解析からフィードバックまで",href:"/demos/ai-sports-trainer"},{label:"AI・プロダクト開発の受託相談",href:"/ai-development"}],
+    relatedSlugs: ["ai-video-analysis-development-request", "ai-poc-process-evaluation", "image-recognition-ai-development-cost"],
   },
 
   videoAnalysisRequestGuide,
+  ...developmentInsights,
   ...operationsInsights,
 ] as const
 

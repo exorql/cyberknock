@@ -50,7 +50,9 @@ export function BusinessServicePage({ id }: { id: BusinessServiceId }) {
       </div></section>
 
       <section className="section"><div className="wrap business-layout">
-        <div><p className="section-label">活用例</p><h2 className="business-title">{automation ? "自動化できる業務" : "開発できるシステム"}</h2></div>
+        <div><p className="section-label">活用例</p><h2 className="business-title">{automation ? "自動化できる業務" : "開発できるシステム"}</h2>
+          {!automation && <p className="business-crosslink">写真から項目をAIで読み取る機能が中心の場合は<Link href="/ai-development/image-recognition" data-track="cta_click" data-location="services" data-service="sports-ai">画像認識AIの開発</Link>、顧客に提供する新しいサービスを作る場合は<Link href="/ai-development/mvp-development" data-track="cta_click" data-location="services" data-service="product">MVP・新規サービス開発</Link>もご覧ください。</p>}
+        </div>
         <div className="business-rows">{service.examples.map(([name, problem, change]) => <article key={name}>
           <p className="business-kicker">{name}</p><h3>{problem}</h3><p>{change}</p>
         </article>)}</div>

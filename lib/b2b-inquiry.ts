@@ -17,7 +17,7 @@ export const guideConsultations = {
     lead: "実現したいこと、使えるデータ、判断に必要な品質や費用をお聞かせください。PoCを省いて実装から進める場合も含めて整理します。",
   },
   "ai-video-analysis-poc-cost": {
-    source: "ai_development", path: "/ai-development",
+    source: "ai_video_analysis", path: "/ai-development/video-analysis", legacySources: ["ai_development"],
     label: "AI動画解析の開発費用とPoCの見積ポイント",
     service: "sports-ai",
     cta: "動画解析の検証範囲・見積を相談する（無料）",
@@ -25,7 +25,7 @@ export const guideConsultations = {
     lead: "対象の映像、取り出したい情報、品質や処理時間の条件を、分かる範囲でお聞かせください。機密動画の添付は不要です。",
   },
   "ai-video-analysis-development-request": {
-    source: "ai_development", path: "/ai-development",
+    source: "ai_video_analysis", path: "/ai-development/video-analysis", legacySources: ["ai_development"],
     label: "AI動画解析システム開発の依頼ガイド",
     service: "sports-ai",
     cta: "動画解析システムの開発を相談する（無料）",
@@ -36,17 +36,81 @@ export const guideConsultations = {
   "business-automation-cost": {"label":"業務自動化の外注費用","source":"business_automation","path":"/services/business-automation","service":"business-automation","cta":"自動化の範囲・費用を相談する（無料）","heading":"時間がかかる仕事を、一つ教えてください。","lead":"現在の手順と道具から、既存機能で済むか、連携や独自開発が必要かを整理します。"},
   "order-entry-automation": {"label":"受発注業務の自動化","source":"business_automation","path":"/services/business-automation","service":"business-automation","cta":"受注入力の自動化を相談する（無料）","heading":"受注の入力から確認・登録まで。","lead":"受信形式、件数、販売管理、困っている例外を文章でお聞かせください。実際の注文書の添付は不要です。"},
   "ai-adoption-cost": {"label":"中小企業のAI導入費用","source":"business_automation","path":"/services/business-automation","service":"business-automation","cta":"社内のAI導入・定着を相談する（無料）","heading":"何にAIを使うか、そこから相談できます。","lead":"対象部署、繰り返し行う仕事、現在使っているツールを教えてください。AIを使わない解決方法も比較します。"},
+  "ai-app-development-cost": {
+    source: "ai_app_development", path: "/ai-development/ai-app-development",
+    label: "AIアプリ開発の費用と見積もりの内訳",
+    service: "product",
+    cta: "AIアプリの開発範囲と費用を相談する（無料）",
+    heading: "見積もりの前に、作る範囲を一緒に決めませんか。",
+    lead: "使う人、入力するもの、返したい結果、Web・iOS・Androidの希望を分かる範囲でお知らせください。含める範囲と別途になる範囲を分けてご案内します。",
+  },
+  "image-recognition-ai-development-cost": {
+    source: "ai_image_recognition", path: "/ai-development/image-recognition",
+    label: "画像認識AIの開発費用と発注条件",
+    service: "sports-ai",
+    cta: "画像AIの用途と開発範囲を相談する（無料）",
+    heading: "どんな画像から、何を取り出したいですか。",
+    lead: "画像の種類、読み取りたい項目、現在の確認方法、結果を渡したい先を文章でお知らせください。初回に画像を添付する必要はありません。",
+  },
+  "mvp-development-cost": {
+    source: "mvp_development", path: "/ai-development/mvp-development",
+    label: "MVP開発の費用と含まれる範囲",
+    service: "product",
+    cta: "MVPの開発範囲と費用を相談する（無料）",
+    heading: "最初に試す範囲を、一緒に絞り込みます。",
+    lead: "対象の顧客、解決したい課題、試したい中心機能、希望時期を分かる範囲でお知らせください。標準範囲に収まるかと、別途になる項目をご案内します。",
+  },
+  "existing-app-ai-integration": {
+    source: "ai_app_development", path: "/ai-development/ai-app-development",
+    label: "既存アプリへAI機能を追加する進め方",
+    service: "ai-improvement",
+    cta: "既存アプリへのAI追加を相談する（無料）",
+    heading: "今のアプリを活かして、AI機能を加える。",
+    lead: "追加したい機能、現在のアプリの構成、AIへ送れるデータ、結果を表示する画面を分かる範囲でお知らせください。ソースコードや機密データの送付は不要です。",
+  },
+  "ai-app-running-cost": {
+    source: "ai_app_development", path: "/ai-development/ai-app-development",
+    label: "AIアプリの運用費と料金設計",
+    service: "product",
+    cta: "AIアプリの運用費を含めて相談する（無料）",
+    heading: "公開後の費用まで見込んで設計します。",
+    lead: "想定する利用者数と利用頻度、1回の処理で扱う画像・動画・文章、料金プランの考え方を分かる範囲でお知らせください。",
+  },
+  "mvp-scope-validation": {
+    source: "mvp_development", path: "/ai-development/mvp-development",
+    label: "MVPで作る範囲と検証する指標",
+    service: "product",
+    cta: "MVPで確かめることを相談する（無料）",
+    heading: "公開後に何を確かめるか、先に決めましょう。",
+    lead: "試してもらう顧客、中心機能、判断したいこと（使われるか、続くか、支払うか）を分かる範囲でお知らせください。",
+  },
 } as const
 
 export type B2BGuide = keyof typeof guideConsultations
-type ConsultationService = "advisory" | "sports-ai" | "ai-improvement" | "business-automation" | "business-systems"
+export type ConsultationService = "advisory" | "sports-ai" | "product" | "ai-improvement" | "business-automation" | "business-systems"
+
+/** Contact pages whose consultation themes include all AI / new-service development options. */
+export const developmentSources = ["ai_development", "ai_app_development", "ai_video_analysis", "ai_image_recognition", "mvp_development"] as const
+
+export function isDevelopmentSource(source: string): boolean {
+  return (developmentSources as readonly string[]).includes(source)
+}
 
 export function isB2BGuide(value: unknown): value is B2BGuide {
   return typeof value === "string" && Object.hasOwn(guideConsultations, value)
 }
 
+/**
+ * The primary source plus, for guides that moved to a specialist page, the exact legacy
+ * source that published deep links still use. Never a wildcard.
+ */
+export function guideSources(guide: B2BGuide): readonly string[] {
+  const config: { source: string; legacySources?: readonly string[] } = guideConsultations[guide]
+  return [config.source, ...(config.legacySources ?? [])]
+}
+
 export function isGuideForSource(value: unknown, source: string): value is B2BGuide {
-  return isB2BGuide(value) && guideConsultations[value].source === source
+  return isB2BGuide(value) && guideSources(value).includes(source)
 }
 
 export function guideFromContactSearch(rawSearch: string, source: string): B2BGuide | undefined {
@@ -57,7 +121,7 @@ export function guideFromContactSearch(rawSearch: string, source: string): B2BGu
 
 export function guideContactHref(guide: B2BGuide, service: ConsultationService): string {
   const config = guideConsultations[guide]
-  const selected = config.source === "ai_development" ? service : config.service
+  const selected = isDevelopmentSource(config.source) ? service : config.service
   return config.path + "?" + new URLSearchParams({ service: selected, guide }).toString() + "#contact"
 }
 
@@ -74,12 +138,21 @@ export function consultationForGuide(slug: string) {
   return { ...config, guide: slug, href: guideContactHref(slug, config.service) }
 }
 
+const specialistPageHints: Record<string, { service: string; hint: string }> = {
+  ai_app_development: { service: "product", hint: "使う人、入力するもの（写真・動画・文章など）、返したい結果、Web・iOS・Androidの希望、現在のサービスの有無、希望時期を分かる範囲で。" },
+  ai_video_analysis: { service: "sports-ai", hint: "撮影方法（固定カメラ・スマートフォンなど）、取り出したい動きや場面、結果を確認する人、必要な出力を分かる範囲で。初回に動画を添付する必要はありません。" },
+  ai_image_recognition: { service: "sports-ai", hint: "画像の種類、読み取りたい項目、現在の確認方法、結果を渡したいシステムや画面を分かる範囲で。初回に画像を添付する必要はありません。" },
+  mvp_development: { service: "product", hint: "試してもらいたい顧客、解決したい課題、中心となる機能、試用できる相手の有無、希望時期と予算帯を分かる範囲で。" },
+}
+
 export function inquiryMessageHint(source: string, service: string): string {
   const fallback = "実現したいこと、困っていること、希望時期など、分かる範囲でお聞かせください。"
   if (service === "business-automation") return "例：メールで受けた注文を販売管理に入力し直しています。今の手順、使っている道具、特に時間のかかる作業をお聞かせください。"
   if (service === "business-systems") return "例：顧客・案件管理や申請・承認の仕組みを整えたい。現在の業務や使っているツール、必要な機能を分かる範囲でお聞かせください。"
   if (source === "home" && !service) return "例：見積を作るたびに単価を探す、日報をExcelへ転記するなど。困っている仕事を一つお聞かせください。"
-  if (source !== "ai_development") return fallback
+  if (!isDevelopmentSource(source)) return fallback
+  const pageHint = specialistPageHints[source]
+  if (pageHint && (!service || service === pageHint.service)) return pageHint.hint
   switch (service) {
     case "sports-ai":
       return "対象の動画・画像、撮影条件、取り出したい情報、判断したい品質・希望時期を分かる範囲で。動画や機密資料は添付・記載しなくて構いません。"

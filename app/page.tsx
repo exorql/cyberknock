@@ -5,20 +5,16 @@ import { SiteFooter } from "@/components/site-footer"
 import { ContactForm } from "@/components/contact-form"
 import { BusinessOrderDemo } from "@/components/business-order-demo"
 import { Trajectory } from "@/components/trajectory"
-import { businessServices, businessPath } from "@/lib/business-services"
+import { businessPath } from "@/lib/business-services"
 import { services, site } from "@/lib/site"
 import { InsightsEntryPoints } from "@/components/insights-entrypoints"
 import styles from "./home.module.css"
 
-const automation = businessServices["business-automation"]
-const systems = businessServices["business-systems"]
-const range = ([low, high]: readonly [number, number]) => `${low}〜${high}万円`
-
 const offerings = [
-  { number: "01", kicker: "AI導入", title: "生成AIを、社内で安全に使える状態に", text: "問い合わせの返信案や報告書の下書きなど、部署の仕事に合わせて法人向けAIを設定。入力してよい情報のルールと実習まで整えます。", price: `初期 ${range(automation.offers[0].rangeManYen)}`, href: businessPath("business-automation"), service: "business-automation" },
-  { number: "02", kicker: "業務効率化", title: "受発注・見積・報告の転記を減らす", text: "注文メールから台帳への転記や単価の照合など、繰り返す作業を一つ選び、人の確認を残したまま自動化します。", price: `初期 ${range(automation.primary.rangeManYen)}`, href: businessPath("business-automation"), service: "business-automation" },
-  { number: "03", kicker: "業務システム開発", title: "部署ごとのExcelを、一つの台帳に", text: "案件・受注・承認の記録をそろえ、誰がいつ更新したかが分かる仕組みへ。既存データの移行と照合まで行います。", price: `初期 ${range(systems.primary.rangeManYen)}`, href: businessPath("business-systems"), service: "business-systems" },
-  { number: "04", kicker: "新サービス開発", title: "AIを使った新しいサービスをつくる", text: "お客様に使ってもらうWebサービスやアプリを、中心となる機能に絞って開発。使われ方と、事業として続ける条件を確かめます。", price: "初期 300〜800万円", href: "/ai-development", service: "product" },
+  { number: "01", kicker: "AI導入", title: "生成AIを、社内で安全に使える状態に", text: "問い合わせの返信案や報告書の下書きなど、部署の仕事に合わせて法人向けAIを設定。入力してよい情報のルールと実習まで整えます。", href: businessPath("business-automation"), service: "business-automation" },
+  { number: "02", kicker: "業務効率化", title: "受発注・見積・報告の転記を減らす", text: "注文メールから台帳への転記や単価の照合など、繰り返す作業を一つ選び、人の確認を残したまま自動化します。", href: businessPath("business-automation"), service: "business-automation" },
+  { number: "03", kicker: "業務システム開発", title: "部署ごとのExcelを、一つの台帳に", text: "案件・受注・承認の記録をそろえ、誰がいつ更新したかが分かる仕組みへ。既存データの移行と照合まで行います。", href: businessPath("business-systems"), service: "business-systems" },
+  { number: "04", kicker: "新サービス開発", title: "AIを使った新しいサービスをつくる", text: "お客様に使ってもらうWebサービスやアプリを、中心となる機能に絞って開発。使われ方と、事業として続ける条件を確かめます。", href: "/ai-development", service: "product" },
 ] as const
 
 const orderSteps = [
@@ -55,7 +51,7 @@ export default function Home() {
         <h1 id="hero-title" className={styles.heroTitle}><span>AIとシステムで、</span><span className={styles.heroAccent}>仕事を変える。</span></h1>
         <p className={styles.heroLead}>受発注・見積・報告・Excel管理の効率化から、新しいサービスの開発まで。</p>
         <p className={styles.heroBody}>社内にIT担当者がいなくても、自社AIアプリを開発・運用するエンジニアが直接支援します。</p>
-        <div className={styles.heroActions}><Link href="#contact" className="button button-primary" data-track="cta_click" data-location="hero">無料で相談する <ArrowUpRight size={20} aria-hidden="true" /></Link><Link href="#services" className="text-link" data-track="cta_click" data-location="hero">支援内容と料金を見る <ArrowRight size={18} aria-hidden="true" /></Link></div>
+        <div className={styles.heroActions}><Link href="#contact" className="button button-primary" data-track="cta_click" data-location="hero">無料で相談する <ArrowUpRight size={20} aria-hidden="true" /></Link><Link href="#services" className="text-link" data-track="cta_click" data-location="hero">支援内容を見る <ArrowRight size={18} aria-hidden="true" /></Link></div>
         <p className={styles.heroNote}>初回相談無料・全国オンライン対応<span className={styles.heroNoteSeparator} aria-hidden="true">／</span><span>予算・仕様は未定でも可</span></p>
       </div>
       <figure className={styles.heroStage}>
@@ -74,15 +70,15 @@ export default function Home() {
 
     <section id="services" className={styles.offerSection} aria-labelledby="services-title"><div className="wrap">
       <div className={styles.sectionHead}>
-        <div><p className="section-label">支援内容と料金</p><h2 id="services-title" className={styles.sectionTitle}>手作業の効率化から、<span>新サービスの開発まで。</span></h2></div>
-        <p className={styles.sectionIntro}>どれに当たるか分からなくても大丈夫です。初回の無料相談で、今の道具で足りるか、どこから始めるかを一緒に整理します。料金はすべて税別の目安です。</p>
+        <div><p className="section-label">支援内容</p><h2 id="services-title" className={styles.sectionTitle}>手作業の効率化から、<span>新サービスの開発まで。</span></h2></div>
+        <p className={styles.sectionIntro}>課題やご予算に応じて、最適な支援内容をご提案します。参考料金は各サービスの詳細ページをご覧ください。</p>
       </div>
       <div className={styles.offerGrid}>
         {offerings.map(offer => <article key={offer.number} className={styles.offer}>
           <p className={styles.offerKicker}><span className="mono">{offer.number}</span>{offer.kicker}</p>
-          <h3><Link href={offer.href} data-track="cta_click" data-location="inquiry" data-service={offer.service}>{offer.title}<ArrowUpRight size={20} aria-hidden="true" /></Link></h3>
+          <h3>{offer.title}</h3>
           <p className={styles.offerText}>{offer.text}</p>
-          <p className={styles.offerPrice}>{offer.price}</p>
+          <Link href={offer.href} className={styles.offerLink} aria-label={`${offer.kicker}の支援内容・費用を見る`} data-track="cta_click" data-location="inquiry" data-service={offer.service}>支援内容・費用を見る <ArrowUpRight size={16} aria-hidden="true" /></Link>
         </article>)}
       </div>
       <div className={styles.offerFoot}>

@@ -18,6 +18,7 @@ test("unnecessary manual line breaks remain absent from specified headings", () 
     assert.ok(heading, id);
     assert.doesNotMatch(heading, /<br\b/, id);
   }
+  assert.equal(headingById(home, "case-title"), "自社AIアプリの実績");
   const caseHero = casePage.match(/<h1 className="page-title">([\s\S]*?)<\/h1>/)?.[1];
   assert.ok(caseHero);
   assert.doesNotMatch(caseHero, /<br\b/);

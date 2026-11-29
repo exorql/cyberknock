@@ -50,7 +50,7 @@ export function BusinessServicePage({ id }: { id: BusinessServiceId }) {
       </div></section>
 
       <section className="section"><div className="wrap business-layout">
-        <div><p className="section-label">対象業務</p><h2 className="business-title">{automation ? "何度も入力する仕事から。" : "更新と引き継ぎが重なる仕事から。"}</h2></div>
+        <div><p className="section-label">対象業務</p><h2 className="business-title">{automation ? "繰り返しの作業を効率化。" : "業務の仕組みをシステム化。"}</h2></div>
         <div className="business-rows">{service.examples.map(([name, problem, change]) => <article key={name}>
           <p className="business-kicker">{name}</p><h3>{problem}</h3><p>{change}</p>
         </article>)}</div>
@@ -117,8 +117,8 @@ export function BusinessServicePage({ id }: { id: BusinessServiceId }) {
         <div className="business-rows">{operationsInsights.filter(article => automation ? article.slug !== "excel-systemization-cost" : article.slug === "excel-systemization-cost").map(article => <article key={article.slug}><h3><Link href={"/insights/" + article.slug} data-track="insight_click" data-location="content" data-guide={article.slug}>{article.title}</Link></h3><p>{article.description}</p></article>)}</div>
       </div></section>
       <section id="contact" className="section contact-section"><div className="wrap contact-grid">
-        <div className="contact-copy"><p className="eyebrow">初回無料相談</p><h2 className="section-title">どの作業に時間がかかっていますか？</h2>
-          <p>使っている道具と、困っている場面を一つ教えてください。代表が内容を確認し、次に整理したいことをメールでご連絡します。</p>
+        <div className="contact-copy"><p className="eyebrow">初回無料相談</p><h2 className="section-title">{automation ? "どの業務を効率化したいですか？" : "どのような仕組みが必要ですか？"}</h2>
+          <p>現在の業務や実現したいことをお聞かせください。代表が内容を確認し、次の進め方をご連絡します。</p>
           <Link href="/security" className="subtle-link">データの取り扱い</Link></div>
         <ContactForm key={id} source={service.source} defaultService={id} />
       </div></section>

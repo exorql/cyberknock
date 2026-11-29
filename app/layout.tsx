@@ -8,7 +8,7 @@ import { SiteAnalytics } from "@/components/site-analytics"
 const siteUrl = "https://cyberknock.jp"
 const siteTitle = "業務改善・自動化と業務システム開発 | Cyber Knock"
 const siteDescription =
-  "受発注・見積・報告の手作業やExcelの二重入力を整理し、既存ツールの活用から業務システムの導入・運用まで支援します。支援内容・料金の目安・無料相談のほか、AI開発や自社アプリの実績をご覧いただけます。"
+  "受発注・見積・報告の手作業やExcelの二重入力を整理し、既存ツールの活用から業務システムの導入・運用まで支援します。業務改善の具体例・支援内容・無料相談のほか、AI開発や自社アプリの実績をご覧いただけます。"
 
 export const metadata: Metadata = {
   title: siteTitle,

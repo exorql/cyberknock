@@ -8,7 +8,7 @@ const links = [
   { href: "/services/business-systems", label: "業務システム" },
   { href: "/ai-development", label: "AI・新サービス開発" },
   { href: "/#case-study", label: "開発実績" },
-  { href: "/#services", label: "料金・支援内容" },
+  { href: "/#services", label: "支援内容" },
   { href: "/#process", label: "進め方" },
 ]
 export function BrandMark() {

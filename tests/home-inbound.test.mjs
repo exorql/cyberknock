@@ -55,7 +55,7 @@ test("home presents service benefits rather than prices and routes visitors to d
   assert.equal((offerings.match(/number: "/g) || []).length, 4)
   assert.doesNotMatch(offerings, /price:|rangeManYen|standardManYen|万円/)
   assert.doesNotMatch(section, /offer\.price|offerPrice|万円/)
-  assert.match(section, /参考料金は各サービスの詳細ページ/)
+  assert.match(section, /課題やご予算に応じて、最適な支援内容をご提案します。参考料金は各サービスの詳細ページをご覧ください。/)
   assert.match(section, /href=\{offer\.href\} className=\{styles\.offerLink\}/)
   assert.match(section, /data-track="cta_click" data-location="inquiry" data-service=\{offer\.service\}/)
   assert.match(section, /支援内容・費用を見る/)

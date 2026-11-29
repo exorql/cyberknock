@@ -71,7 +71,7 @@ export default function Home() {
     <section id="services" className={styles.offerSection} aria-labelledby="services-title"><div className="wrap">
       <div className={styles.sectionHead}>
         <div><p className="section-label">支援内容</p><h2 id="services-title" className={styles.sectionTitle}>手作業の効率化から、<span>新サービスの開発まで。</span></h2></div>
-        <p className={styles.sectionIntro}>どこから始めればよいか分からなくても大丈夫です。初回の無料相談で課題を整理し、必要な支援と費用をご提案します。参考料金は各サービスの詳細ページでご確認いただけます。</p>
+        <p className={styles.sectionIntro}>課題やご予算に応じて、最適な支援内容をご提案します。参考料金は各サービスの詳細ページをご覧ください。</p>
       </div>
       <div className={styles.offerGrid}>
         {offerings.map(offer => <article key={offer.number} className={styles.offer}>

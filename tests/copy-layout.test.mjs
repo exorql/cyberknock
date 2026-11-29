@@ -6,6 +6,8 @@ const home = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
 const casePage = readFileSync(new URL("../app/cases/ai-sports-trainer/content.tsx", import.meta.url), "utf8");
 const sports = readFileSync(new URL("../app/sports-dx/content.tsx", import.meta.url), "utf8");
 const footer = readFileSync(new URL("../components/site-footer.tsx", import.meta.url), "utf8");
+const businessPage = readFileSync(new URL("../components/business-service-page.tsx", import.meta.url), "utf8");
+const businessCss = readFileSync(new URL("../app/art-direction.css", import.meta.url), "utf8");
 
 const headingById = (source, id) => {
   const re = new RegExp('<h[12][^>]*id="' + id + '"[^>]*>([\\s\\S]*?)</h[12]>');
@@ -25,6 +27,22 @@ test("unnecessary manual line breaks remain absent from specified headings", () 
   assert.match(caseHero.replace(/<[^>]+>/g, ""), /^AIを、次の練習につながる体験へ。$/);
   assert.match(footer, /つくる。その先の事業と、現場まで。/);
   assert.doesNotMatch(footer, /つくる。その先の<br\b/);
+});
+
+test("business service section titles use concise natural wrapping rather than forced breaks", () => {
+  const titles = [...businessPage.matchAll(/<h2 className="business-title">([\s\S]*?)<\/h2>/g)].map(m => m[1]);
+  assert.ok(titles.length >= 8);
+  assert.ok(titles.includes("自社AIアプリの実績"));
+  assert.doesNotMatch(businessPage, /使う人の画面と、運用まで。/);
+  for (const title of titles) {
+    assert.doesNotMatch(title, /<br\b|<span\b/);
+    const variants = title.startsWith("{") ? [...title.matchAll(/"([^"]+)"/g)].map(m => m[1]) : [title];
+    assert.ok(variants.every(value => [...value].length <= 12), title);
+  }
+  const style = businessCss.match(/\.business-title\s*\{([^}]+)\}/)?.[1];
+  assert.match(style, /text-wrap: normal/);
+  assert.match(style, /word-break: auto-phrase/);
+  assert.doesNotMatch(style, /white-space:\s*nowrap|text-wrap:\s*balance/);
 });
 
 test("the profile badge and redundant sports-DX evidence section are removed", () => {

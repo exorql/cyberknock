@@ -50,18 +50,18 @@ export function BusinessServicePage({ id }: { id: BusinessServiceId }) {
       </div></section>
 
       <section className="section"><div className="wrap business-layout">
-        <div><p className="section-label">対象業務</p><h2 className="business-title">{automation ? "繰り返しの作業を効率化。" : "業務の仕組みをシステム化。"}</h2></div>
+        <div><p className="section-label">活用例</p><h2 className="business-title">{automation ? "自動化できる業務" : "開発できるシステム"}</h2></div>
         <div className="business-rows">{service.examples.map(([name, problem, change]) => <article key={name}>
           <p className="business-kicker">{name}</p><h3>{problem}</h3><p>{change}</p>
         </article>)}</div>
       </div></section>
 
       {automation && <section id="order-demo" className="section business-tint"><div className="wrap business-layout">
-        <div><p className="section-label">受注入力の実演</p><h2 className="business-title">登録前に、確認する。</h2><p>通常の注文と、単価や品番が異なる例を比べてください。読み取った値をそのまま登録せず、業務のルールで確認する仕組みです。</p></div>
+        <div><p className="section-label">業務自動化の実演</p><h2 className="business-title">受注照合デモ</h2><p>通常の注文と、単価や品番が異なる例を比べてください。読み取った値をそのまま登録せず、業務のルールで確認する仕組みです。</p></div>
         <BusinessOrderDemo />
       </div></section>}
       <section className="section business-tint"><div className="wrap business-layout">
-        <div><p className="section-label">方法の選び方</p><h2 className="business-title">今ある道具で、どこまでできるか。</h2>
+        <div><p className="section-label">導入・開発</p><h2 className="business-title">導入方法の比較</h2>
           <p>同じ業務を対象に、導入費、毎月の利用料、担当者の作業時間を比べます。</p></div>
         <dl className="business-options">{service.choices.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
       </div></section>
@@ -85,7 +85,7 @@ export function BusinessServicePage({ id }: { id: BusinessServiceId }) {
       </div></section>
 
       <section className="section business-tint"><div className="wrap business-layout">
-        <div><p className="section-label">導入後の費用</p><h2 className="business-title">継続支援は必要に応じて。</h2>
+        <div><p className="section-label">導入後の費用</p><h2 className="business-title">継続サポート</h2>
           <p>導入費とは別の任意契約です。初回3か月を目安に、毎月の作業範囲を決めて効果を振り返ります。日々の入力・承認を行う社内担当者、障害時の連絡先、当社が調査・復旧を担う範囲を引き継ぎ時に確認します。</p></div>
         <div className="business-rows">{supportPlans.map(plan => <article key={plan.name}>
           <h3>{plan.name}</h3><p className="business-monthly">月{plan.monthlyManYen}万円{plan.from && "から"} <small>（税別）</small></p>
@@ -94,12 +94,12 @@ export function BusinessServicePage({ id }: { id: BusinessServiceId }) {
       </div></section>
 
       <section className="section"><div className="wrap business-layout">
-        <div><p className="section-label">導入の進め方</p><h2 className="business-title">{automation ? "小さく試し、負担の変化を測る。" : "元の台帳と比べながら切り替える。"}</h2></div>
+        <div><p className="section-label">導入ステップ</p><h2 className="business-title">{automation ? "自動化の進め方" : "開発・移行の進め方"}</h2></div>
         <ol className="business-steps">{[0, 2, 4].map(i => <li key={service.rollout[i]}><h3>{service.rollout[i]}</h3><p>{service.rollout[i + 1]}</p></li>)}</ol>
       </div></section>
 
       <section className="section business-proof"><div className="wrap business-layout">
-        <div><p className="section-label">自社開発の実績</p><h2 className="business-title">使う人の画面と、運用まで。</h2></div>
+        <div><p className="section-label">企画・開発・運用</p><h2 className="business-title">自社AIアプリの実績</h2></div>
         <div><p>自社アプリ「AIスポーツトレーナー」では、動画の入力から結果の確認、失敗時の再処理までを設計・運用しています。実際の画面と、公開後に見直した点をご覧いただけます。</p>
           <div className="business-actions"><Link className="text-link" href="/cases/ai-sports-trainer" data-track="case_study_click" data-location="case_study">自社アプリの開発・運用事例</Link>
             <Link className="text-link" href="/demos/ai-sports-trainer" data-track="demo_click" data-location="case_study">実画面デモを見る</Link></div></div>
@@ -113,11 +113,11 @@ export function BusinessServicePage({ id }: { id: BusinessServiceId }) {
       </div></section>
 
       <section className="section"><div className="wrap business-layout">
-        <div><p className="section-label">発注前のガイド</p><h2 className="business-title">費用と進め方を考える。</h2></div>
+        <div><p className="section-label">発注前のガイド</p><h2 className="business-title">費用と発注の流れ</h2></div>
         <div className="business-rows">{operationsInsights.filter(article => automation ? article.slug !== "excel-systemization-cost" : article.slug === "excel-systemization-cost").map(article => <article key={article.slug}><h3><Link href={"/insights/" + article.slug} data-track="insight_click" data-location="content" data-guide={article.slug}>{article.title}</Link></h3><p>{article.description}</p></article>)}</div>
       </div></section>
       <section id="contact" className="section contact-section"><div className="wrap contact-grid">
-        <div className="contact-copy"><p className="eyebrow">初回無料相談</p><h2 className="section-title">{automation ? "どの業務を効率化したいですか？" : "どのような仕組みが必要ですか？"}</h2>
+        <div className="contact-copy"><p className="eyebrow">初回無料相談</p><h2 className="section-title">ご相談・お問い合わせ</h2>
           <p>現在の業務や実現したいことをお聞かせください。代表が内容を確認し、次の進め方をご連絡します。</p>
           <Link href="/security" className="subtle-link">データの取り扱い</Link></div>
         <ContactForm key={id} source={service.source} defaultService={id} />

@@ -599,7 +599,10 @@
 .business-hero-price strong { font-size: 1.25rem; }
 .business-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 24px; margin-top: 24px; }
 .business-layout, .business-offer { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
-.business-title { margin: 9px 0 18px; font-size: clamp(1.85rem, 3.2vw, 3rem); line-height: 1.4; letter-spacing: -.055em; text-wrap: balance; }
+.business-title { margin: 9px 0 18px; font-size: clamp(1.85rem, 3.2vw, 3rem); line-height: 1.4; letter-spacing: -.055em; text-wrap: normal; overflow-wrap: break-word; word-break: normal; word-break: auto-phrase; line-break: strict; }
+/* Compact section headings fit the narrower editorial column without forced breaks. */
+.business-layout .business-title { font-size: clamp(1.6rem, 2.6vw, 2.5rem); }
+.business-page .contact-copy .section-title { text-wrap: normal; overflow-wrap: break-word; word-break: normal; word-break: auto-phrase; line-break: strict; }
 .business-rows, .business-options, .business-offer, .business-steps { border-top: 2px solid var(--signal-ink); }
 .business-rows article, .business-options > div, .business-steps li { padding: 20px 0; border-bottom: 1px solid var(--line); }
 .business-page h3, .business-options dt { font-size: clamp(1.125rem, 1.5vw, 1.4rem); line-height: 1.55; font-weight: 700; }

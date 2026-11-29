@@ -135,7 +135,7 @@ export default function Home() {
     <section id="specialist-services" className={styles.specialistSection} aria-labelledby="specialist-title"><div className="wrap">
       <div className={styles.sectionHead}>
         <div><p className="section-label">専門開発</p><h2 id="specialist-title" className={styles.sectionTitle}>技術の判断が要る開発も。</h2></div>
-        <p className={styles.sectionIntro}>スポーツ映像のAI分析から、既存サービスへのAI機能追加、開発顧問まで。業種を問わず、Web・モバイル開発とAI機能の導入・改修をご相談いただけます。</p>
+        <p className={styles.sectionIntro}>画像・動画のAI解析から、既存サービスへのAI機能追加、開発顧問まで。業種を問わず、Web・モバイル開発とAI機能の導入・改修をご相談いただけます。</p>
       </div>
       <div className={styles.specialistGrid}>{services.map(service => <article key={service.id}>
         <p className={styles.offerKicker}><span className="mono">{service.number}</span>{service.audience}</p>

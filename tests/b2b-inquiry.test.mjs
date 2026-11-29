@@ -2,11 +2,12 @@ import test from "node:test"
 import assert from "node:assert/strict"
 import { readFile } from "node:fs/promises"
 import { insights } from "../lib/b2b-insights.ts"
-import { guideConsultations, consultationForGuide, guideFromContactSearch, guideContactHref, inquiryMessageHint } from "../lib/b2b-inquiry.ts"
+import { guideConsultations, consultationForGuide, guideFromContactSearch, guideContactHref, guideSources, inquiryMessageHint } from "../lib/b2b-inquiry.ts"
 import { safeAnalyticsParams, trackEvent } from "../lib/analytics.ts"
 
 const functionSource = await readFile(new URL("../functions/contact.js", import.meta.url), "utf8")
 const { handleContact, validateContact, buildSlackPayload } = await import("data:text/javascript;base64," + Buffer.from(functionSource).toString("base64"))
+const contactSources = ["home", "ai_development", "ai_app_development", "ai_video_analysis", "ai_image_recognition", "mvp_development", "business_automation", "business_systems"]
 const base = { name: "QA", email: "synthetic@example.test", company: "QA", message: "synthetic only", budget: "", service: "sports-ai", source: "ai_development", privacy: true, website: "" }
 
 test("each canonical guide has distinct appropriate inquiry context and safe fixed href", () => {
@@ -20,12 +21,12 @@ test("each canonical guide has distinct appropriate inquiry context and safe fix
     assert.equal(url.searchParams.get("guide"), article.slug)
     assert.equal(url.searchParams.get("service"), entry.service)
     assert.equal(guideFromContactSearch(url.search, entry.source), article.slug)
-    for (const wrongSource of ["ai_development", "business_automation", "business_systems"].filter(x => x !== entry.source)) assert.equal(guideFromContactSearch(url.search, wrongSource), undefined)
-    assert.equal(guideFromContactSearch(url.search, "home"), undefined)
+    for (const wrongSource of contactSources.filter(x => !guideSources(article.slug).includes(x))) assert.equal(guideFromContactSearch(url.search, wrongSource), undefined)
     assert.equal(safeAnalyticsParams({ guide: article.slug }).guide, article.slug)
     ctas.add(entry.cta)
   }
-  assert.equal(ctas.size, 8)
+  assert.equal(ctas.size, insights.length)
+  assert.equal(insights.length, 14)
   assert.equal(consultationForGuide("private@example.test").href, "/ai-development#contact")
   assert.equal(consultationForGuide("__proto__").guide, undefined)
   assert.equal(new URL(guideContactHref("ai-poc-process-evaluation", "ai-improvement"), "https://cyberknock.jp").searchParams.get("service"), "ai-improvement")
@@ -50,7 +51,7 @@ test("existing contact endpoint delivers a safe guide only with eligible source,
   for (const article of insights) {
     const guide = article.slug
     const entry = consultationForGuide(guide)
-    for (const wrongSource of ["ai_development", "business_automation", "business_systems", "home"].filter(x => x !== entry.source)) {
+    for (const wrongSource of contactSources.filter(x => !guideSources(guide).includes(x))) {
       const data = validateContact({...base, source: wrongSource, guide}).data
       assert.equal(data.guide, undefined)
       assert.doesNotMatch(buildSlackPayload(data).blocks[0].text.text, /相談リンクのガイド:/)

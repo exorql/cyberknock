@@ -50,7 +50,7 @@ export default function InsightsIndex() {
             <div className={styles.cards}>
               {[...operationsInsights, ...insights.filter(article => !operationsInsights.some(item => item.slug === article.slug))].map((article, index) => (
                 <article className={styles.card} key={article.slug}>
-                  <div className={styles.cardTop}><span>0{index+1} / GUIDE</span><span>{article.eyebrow.split(" / ")[0]}</span></div>
+                  <div className={styles.cardTop}><span>{String(index + 1).padStart(2, "0")} / GUIDE</span><span>{article.eyebrow.split(" / ")[0]}</span></div>
                   <h3><Link href={`/insights/${article.slug}`}>{article.title}</Link></h3>
                   <p>{article.description}</p>
                   <Link className={styles.cardAction} href={`/insights/${article.slug}`}>詳しく読む <ArrowUpRight size={18} aria-hidden="true" /></Link>

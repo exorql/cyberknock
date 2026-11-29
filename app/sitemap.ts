@@ -14,7 +14,11 @@ const lastSignificantUpdate = {
   businessAutomation: "2026-11-29",
   businessSystems: "2026-11-29",
   sportsDx: "2026-11-12", // canonical domain and linked content updated
-  aiDevelopment: "2026-11-29", // New-service scope and MVP pricing
+  aiDevelopment: "2026-11-29", // Specialist entry points; production development first
+  aiAppDevelopment: "2026-11-29", // Specialist page launched
+  aiVideoAnalysis: "2026-11-29", // Specialist page launched
+  aiImageRecognition: "2026-11-29", // Specialist page launched
+  mvpDevelopment: "2026-11-29", // Specialist page launched
   aiQualityEvaluation: "2026-11-29", // evaluation guide, no review offer
   growthWeb: "2026-11-23", // Cyber Knock Growth Web service LP launched
   caseStudy: "2026-11-29", // quality evaluation guide link
@@ -32,6 +36,12 @@ const insightLastSignificantUpdate: Record<string, string> = {
   "business-automation-cost": "2026-11-29",
   "order-entry-automation": "2026-11-29",
   "ai-adoption-cost": "2026-11-29",
+  "ai-app-development-cost": "2026-11-29",
+  "image-recognition-ai-development-cost": "2026-11-29",
+  "mvp-development-cost": "2026-11-29",
+  "existing-app-ai-integration": "2026-11-29",
+  "ai-app-running-cost": "2026-11-29",
+  "mvp-scope-validation": "2026-11-29",
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -66,6 +76,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(lastSignificantUpdate.aiDevelopment),
       changeFrequency: "monthly",
       priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/ai-development/ai-app-development`,
+      lastModified: new Date(lastSignificantUpdate.aiAppDevelopment),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/ai-development/video-analysis`,
+      lastModified: new Date(lastSignificantUpdate.aiVideoAnalysis),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/ai-development/image-recognition`,
+      lastModified: new Date(lastSignificantUpdate.aiImageRecognition),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/ai-development/mvp-development`,
+      lastModified: new Date(lastSignificantUpdate.mvpDevelopment),
+      changeFrequency: "monthly",
+      priority: 0.9,
     },
     {
       url: `${baseUrl}/ai-development/ai-quality-evaluation`,

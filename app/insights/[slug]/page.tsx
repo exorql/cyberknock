@@ -5,11 +5,20 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { findInsight, insights } from "@/lib/b2b-insights"
-import { consultationForGuide } from "@/lib/b2b-inquiry"
+import { consultationForGuide, isDevelopmentSource } from "@/lib/b2b-inquiry"
 import styles from "../insights.module.css"
 
 const origin = "https://cyberknock.jp"
 type Props = { params: Promise<{ slug: string }> }
+
+/** Explicit related guides first; otherwise guides that lead to the same consultation family. */
+function relatedGuidesFor(slug: string) {
+  const article = findInsight(slug)
+  const explicit = (article?.relatedSlugs ?? []).map(findInsight).filter((item): item is NonNullable<typeof item> => Boolean(item) && item?.slug !== slug)
+  if (explicit.length) return explicit
+  const development = isDevelopmentSource(consultationForGuide(slug).source)
+  return insights.filter(other => other.slug !== slug && isDevelopmentSource(consultationForGuide(other.slug).source) === development).slice(0, 4)
+}
 
 export function generateStaticParams() {
   return insights.map(({ slug }) => ({ slug }))
@@ -48,6 +57,9 @@ export default async function InsightPage({ params }: Props) {
   const article = findInsight(slug)
   if (!article) notFound()
   const consultation = consultationForGuide(article.slug)
+  const relatedGuides = relatedGuidesFor(article.slug)
+  // "Main｜Sub" titles render the sub-title on its own line instead of wrapping at the bar.
+  const [titleMain, titleSub] = article.title.split("｜")
   const url = `${origin}/insights/${article.slug}`
   const jsonLd = [
     {
@@ -85,9 +97,9 @@ export default async function InsightPage({ params }: Props) {
               <span aria-current="page">この記事</span>
             </nav>
             <p className={styles.eyebrow}>{article.eyebrow}</p>
-            <h1>{article.title}</h1>
+            <h1>{titleMain}{titleSub && <span className={styles.titleSub}>{titleSub}</span>}</h1>
             <p className={styles.lead}>{article.lead}</p>
-            <p className={styles.updated}>対象：{consultation.source === "ai_development" ? "AI開発・動画解析の発注・PoC担当者" : "経営者・業務改善の担当者"}</p>
+            <p className={styles.updated}>対象：{isDevelopmentSource(consultation.source) ? "AI開発・新サービス開発の発注を検討する事業責任者・担当者" : "経営者・業務改善の担当者"}</p>
           </div>
         </header>
 
@@ -159,12 +171,28 @@ export default async function InsightPage({ params }: Props) {
               ))}</div>
             </section>
 
+            {(article.sources?.length || article.basisNote) && (
+              <section className={styles.bodySection} aria-labelledby="sources-title">
+                <h2 id="sources-title">参照した資料と数値の扱い</h2>
+                {article.basisNote && <p>{article.basisNote}</p>}
+                {article.sources && (
+                  <ul className={`${styles.checklist} ${styles.sourceList}`}>
+                    {article.sources.map(source => (
+                      <li key={source.url}>
+                        <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}<span className="sr-only">（新しいタブ）</span></a>（{source.retrieved.replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$1年$2月$3日")}取得）：{source.note}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            )}
+
             <section className={styles.related} aria-labelledby="more-guides-title">
               <p className={styles.relatedOverline}>RELATED GUIDES</p>
               <h2 id="more-guides-title">次に読む発注ガイド</h2>
               <p>業務改善・システム化から専門AI開発まで、発注前の判断材料をまとめました。</p>
-              {insights.filter(other => other.slug !== article.slug).map(other => (
-                <Link key={other.slug} href={"/insights/" + other.slug}>
+              {relatedGuides.map(other => (
+                <Link key={other.slug} href={"/insights/" + other.slug} data-track="insight_click" data-location="content" data-guide={other.slug}>
                   {other.title}<ArrowUpRight size={18} aria-hidden="true" />
                 </Link>
               ))}

@@ -4,18 +4,25 @@ import { insights, findInsight } from "../lib/b2b-insights.ts"
 import { pageCategory, trackEvent } from "../lib/analytics.ts"
 
 test("B2B insight pages have unique, substantive, decision-focused content", () => {
-  assert.equal(insights.length, 8)
+  assert.equal(insights.length, 14)
   assert.deepEqual(insights.map(article => article.slug), [
     "ai-development-outsourcing-guide",
     "ai-poc-process-evaluation",
     "ai-video-analysis-poc-cost",
     "ai-video-analysis-development-request",
+    "ai-app-development-cost",
+    "image-recognition-ai-development-cost",
+    "mvp-development-cost",
+    "existing-app-ai-integration",
+    "ai-app-running-cost",
+    "mvp-scope-validation",
     "excel-systemization-cost",
     "business-automation-cost",
     "order-entry-automation",
     "ai-adoption-cost",
   ])
-  assert.equal(new Set(insights.map(item => item.slug)).size, 8)
+  assert.equal(new Set(insights.map(item => item.slug)).size, 14)
+  const developmentSlugs = ["ai-app-development-cost", "image-recognition-ai-development-cost", "mvp-development-cost", "existing-app-ai-integration", "ai-app-running-cost", "mvp-scope-validation"]
   for (const article of insights) {
     assert.ok(article.title.length >= 12 && article.title.length <= 60)
     assert.ok(article.description.length >= 50 && article.description.length <= 160)
@@ -29,6 +36,8 @@ test("B2B insight pages have unique, substantive, decision-focused content", () 
     if (["ai-development-outsourcing-guide","ai-poc-process-evaluation","ai-video-analysis-poc-cost","ai-video-analysis-development-request"].includes(article.slug)) {
       assert.ok(article.relatedResources.some(x => x.href === '/cases/ai-sports-trainer'))
       assert.ok(article.relatedResources.some(x => x.href === '/ai-development'))
+    } else if (developmentSlugs.includes(article.slug)) {
+      assert.ok(article.relatedResources.some(x => x.href.startsWith('/ai-development')))
     } else assert.ok(article.relatedResources.some(x => x.href.startsWith('/services/business-')))
     assert.ok(article.relatedResources.every(x => !x.href.includes('/soccer-player-tracking') && !x.href.includes('/kyudo-motion-analysis')))
     assert.equal(findInsight(article.slug), article)
@@ -47,6 +56,12 @@ test("new article pages are tracked by fixed GA4-safe URL mapping", () => {
     ["/insights/business-automation-cost", "insight_automation_cost", "https://cyberknock.jp/insights/business-automation-cost"],
     ["/insights/order-entry-automation", "insight_order_entry", "https://cyberknock.jp/insights/order-entry-automation"],
     ["/insights/ai-adoption-cost", "insight_ai_adoption", "https://cyberknock.jp/insights/ai-adoption-cost"],
+    ["/insights/ai-app-development-cost", "insight_ai_app_cost", "https://cyberknock.jp/insights/ai-app-development-cost"],
+    ["/insights/image-recognition-ai-development-cost", "insight_image_ai_cost", "https://cyberknock.jp/insights/image-recognition-ai-development-cost"],
+    ["/insights/mvp-development-cost", "insight_mvp_cost", "https://cyberknock.jp/insights/mvp-development-cost"],
+    ["/insights/existing-app-ai-integration", "insight_ai_integration", "https://cyberknock.jp/insights/existing-app-ai-integration"],
+    ["/insights/ai-app-running-cost", "insight_ai_running_cost", "https://cyberknock.jp/insights/ai-app-running-cost"],
+    ["/insights/mvp-scope-validation", "insight_mvp_scope", "https://cyberknock.jp/insights/mvp-scope-validation"],
   ]
   for (const [path, category, canonical] of cases) {
     assert.equal(pageCategory(path + "?name=private&email=qa@example.com"), category)

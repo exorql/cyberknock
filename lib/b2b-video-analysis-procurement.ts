@@ -76,6 +76,7 @@ export const videoAnalysisRequestGuide: InsightArticle = {
           ["運用改善", "撮影条件の変化、再処理、問い合わせ対応、コスト", "監視・改善手順、品質と費用の継続把握"],
         ],
       },
+      link: { href: "/ai-development/video-analysis#scope", label: "解析処理から画面・連携まで、開発する範囲の例を見る" },
     },
     {
       heading: "5. 開発会社への初回相談で伝える7項目",
@@ -121,8 +122,10 @@ export const videoAnalysisRequestGuide: InsightArticle = {
     },
   ],
   relatedResources: [
+    { label: "動画解析AI・姿勢推定・動作解析の開発", href: "/ai-development/video-analysis" },
     { label: "AI動画解析・AIアプリ開発の受託相談", href: "/ai-development" },
     { label: "25秒デモと実アプリ画面を見る", href: "/demos/ai-sports-trainer" },
     { label: "AIスポーツトレーナーの開発・継続運用事例", href: "/cases/ai-sports-trainer" },
   ],
+  relatedSlugs: ["ai-video-analysis-poc-cost", "ai-poc-process-evaluation", "existing-app-ai-integration"],
 }

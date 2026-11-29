@@ -661,3 +661,7 @@
 .order-demo-ledger { margin-bottom: 16px; border-top: 1px solid var(--line); padding-top: 14px; }
 .order-demo-ledger ul { padding-left: 1.3em; }
 @media(max-width: 600px) { .order-demo-data { grid-template-columns: minmax(0,1fr); } .order-demo .business-actions { align-items: stretch; flex-direction: column; } }
+
+/* Business systems: contextual links to the specialist development pages. */
+.business-crosslink { margin-top: 4px; color: var(--muted); font-size: 14px; line-height: 1.9; word-break: auto-phrase; }
+.business-crosslink a { color: var(--teal); text-decoration: underline; text-underline-offset: 4px; font-weight: 700; }

@@ -32,6 +32,9 @@ Next.jsの静的出力をCloudflare Pagesへ配信し、問い合わせだけを
 | [app/privacy-policy](app/privacy-policy/page.tsx) | プライバシーポリシー |
 | [app/globals.css](app/globals.css) | 公開ページのデザイントークン・共通スタイル |
 | [lib/business-services.ts](lib/business-services.ts) | 法人向け2サービスの料金・提供範囲・継続支援 |
+| [lib/ai-development-pricing.ts](lib/ai-development-pricing.ts) | AI・新サービス開発の公開参考費用（親ハブと専門ページで共通） |
+| [lib/ai-development-pages.ts](lib/ai-development-pages.ts) | `/ai-development` 配下の専門ページ4件のURL・分類・metadata・構造化データ |
+| [components/development/specialist-lp.tsx](components/development/specialist-lp.tsx) | 専門ページ共通のヒーロー・節・料金・相談フォーム |
 | [lib/site.ts](lib/site.ts) | サービス内容、製品・ストアの参照先 |
 | [components/contact-form.tsx](components/contact-form.tsx) | フォームの状態、入力チェック、エラー・成功表示 |
 | [lib/analytics.ts](lib/analytics.ts) | イベント名・属性の許可リストとURL情報の除外 |
@@ -251,7 +254,9 @@ node scripts/audit-lighthouse.mjs --enforce
 
 本番ホストでは、有効な測定IDがあり既存タグがない場合にサイトのGA4タグを初期化し、初回・ページ遷移時の `page_view` を手動送信する。localhostやPagesプレビューではサイトのタグを初期化しない。
 
-`source` はフォーム設置ページ、`service` は相談テーマ。新LPの分類は `business_automation` と `business_systems`。計測には許可した属性・正規URLを使い、フォーム本文や個人情報を含めない。記事の `guide` は既存AI開発LPの相談文脈に限定する。イベントの正本は [lib/analytics.ts](lib/analytics.ts)。
+`source` はフォーム設置ページ、`service` は相談テーマ。業務LPの分類は `business_automation` と `business_systems`、AI・新サービス開発の専門ページは `ai_app_development`・`ai_video_analysis`・`ai_image_recognition`・`mvp_development`。計測には許可した属性・正規URLを使い、フォーム本文や個人情報を含めない。
+
+`source` は問い合わせを受けたページの固定分類で、`guide` は相談リンクを置いた記事の文脈です。どちらも初回接触や獲得チャネルを示すものではなく、自然検索などの獲得元はGA4標準のセッション参照元で判定する。記事ごとに受け付ける `source` は [lib/b2b-inquiry.ts](lib/b2b-inquiry.ts) と [functions/contact.js](functions/contact.js) で同じ値を許可する。動画解析の2記事は新しい動画解析ページを主導線とし、公開済みの `/ai-development?service=sports-ai&guide=...#contact` も明示的に受け付ける（任意の `source` は許可しない）。イベントの正本は [lib/analytics.ts](lib/analytics.ts)。
 
 ## 10. 調査・検証資料
 

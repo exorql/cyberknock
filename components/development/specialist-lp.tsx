@@ -33,6 +33,8 @@ type HeroProps = {
   headline: string
   body: string
   primaryLabel: string
+  /** Consultation theme for the hero CTA when it differs from the page default (e.g. existing-service integration). */
+  primaryService?: string
   secondary: { label: string; href: string; track?: "demo_click" | "case_study_click" | "cta_click" }
   proofLine?: ReactNode
   note: string
@@ -40,8 +42,9 @@ type HeroProps = {
 }
 
 /** metadata.h1 is the only H1; the headline is supporting copy. */
-export function SpecialistHero({ id, eyebrow, headline, body, primaryLabel, secondary, proofLine, note, visual }: HeroProps) {
+export function SpecialistHero({ id, eyebrow, headline, body, primaryLabel, primaryService, secondary, proofLine, note, visual }: HeroProps) {
   const page = specialistPages[id]
+  const heroService = primaryService ?? page.defaultService
   return (
     <section className={styles.hero} aria-labelledby={`${id}-title`}>
       <div className="wrap">
@@ -61,12 +64,12 @@ export function SpecialistHero({ id, eyebrow, headline, body, primaryLabel, seco
             {proofLine && <p className={styles.proofLine}>{proofLine}</p>}
             <div className={styles.actions}>
               <Link
-                href={specialistContactHref(id)}
+                href={specialistContactHref(id, heroService)}
                 prefetch={false}
                 className={`button ${styles.primary}`}
                 data-track="cta_click"
                 data-location="hero"
-                data-service={page.defaultService}
+                data-service={heroService}
               >
                 {primaryLabel} <ArrowUpRight size={19} aria-hidden="true" />
               </Link>

@@ -20,6 +20,9 @@ const GUIDE_LABELS = Object.freeze({
   "existing-app-ai-integration": "既存アプリへAI機能を追加する進め方",
   "ai-app-running-cost": "AIアプリの運用費と料金設計",
   "mvp-scope-validation": "MVPで作る範囲と検証する指標",
+  "ai-app-subscription-design": "AIアプリのサブスクリプション設計",
+  "image-ai-evaluation-data": "画像AI開発で必要な評価データと検収基準",
+  "ai-coaching-app-development": "AIコーチング機能の開発",
 });
 // Allowed contact pages per guide. The first entry is the primary page; any further entry is an
 // explicit legacy page that already-published deep links still use. Never a wildcard.
@@ -38,6 +41,9 @@ const GUIDE_SOURCES = Object.freeze({
   "existing-app-ai-integration": Object.freeze(["ai_app_development"]),
   "ai-app-running-cost": Object.freeze(["ai_app_development"]),
   "mvp-scope-validation": Object.freeze(["mvp_development"]),
+  "ai-app-subscription-design": Object.freeze(["ai_app_development"]),
+  "image-ai-evaluation-data": Object.freeze(["ai_image_recognition"]),
+  "ai-coaching-app-development": Object.freeze(["ai_video_analysis"]),
 });
 const isKnownGuide = value => typeof value === "string" && Object.hasOwn(GUIDE_LABELS, value) && Object.hasOwn(GUIDE_SOURCES, value);
 const isGuideForSource = (value, source) => isKnownGuide(value) && typeof source === "string" && GUIDE_SOURCES[value].includes(source);

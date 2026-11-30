@@ -6,7 +6,7 @@ import { CaseStudyContent } from "./content"
 const siteUrl = "https://cyberknock.jp"
 const title = "AIスポーツトレーナー 開発・運用事例 | スポーツAI・動画分析 | Cyber Knock"
 const description =
-  "AIスポーツトレーナーの開発・運用事例。動画AIの応答成功と利用可能な結果を分ける品質評価、保存・画面表示の検証、再試行を含む推論原価の考え方、モデル更新の公開判断を紹介します。"
+  "AIスポーツトレーナーの開発・運用事例。動画の受付から姿勢推定・マルチモーダルAI・個別フィードバックまでの処理設計、品質評価と回帰の確認、処理時間と推論原価、会員認証・課金・利用計測を紹介します。"
 const ogImage = "/images/og/ai-sports-trainer-demo.png"
 
 export const metadata: Metadata = {

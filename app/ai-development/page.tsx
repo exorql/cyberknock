@@ -105,9 +105,9 @@ const developmentAreas = specialistPageIds.map((id) => specialistPages[id])
 // Development scope first; validation is an optional step, not a price-led offer.
 const hubStageOrder: DevelopmentStageId[] = ["production", "mvp", "continuous", "poc", "small-validation"]
 const areaDetails: Record<string, { kicker: string; fit: string }> = {
-  "ai-app-development": { kicker: "AI APP", fit: "AIの結果を、利用者が使うアプリとして公開したい。既存アプリにAI機能を加えたい。" },
-  "video-analysis": { kicker: "VIDEO", fit: "録画やスマートフォン動画から、動きや場面を取り出す機能を作りたい。" },
-  "image-recognition": { kicker: "IMAGE", fit: "写真から項目を読み取り、人が確認して記録や既存システムへ渡したい。" },
+  "ai-app-development": { kicker: "AI APP", fit: "今のアプリ・SaaSに、会員や課金を活かして画像・動画AI機能を加えたい。新しいAIアプリも対象。" },
+  "video-analysis": { kicker: "VIDEO", fit: "動画から姿勢や動作を解析し、個別のフィードバックや履歴として利用者に届けたい。" },
+  "image-recognition": { kicker: "IMAGE", fit: "写真から項目を読み取り・分類し、人が確認して記録やレポート、既存システムへ渡したい。" },
   "mvp-development": { kicker: "MVP", fit: "新しいサービスの中心機能を、まず顧客に試してもらいたい。AIを使わない案件も対象。" },
 }
 
@@ -543,6 +543,7 @@ export default function AiDevelopmentPage() {
                   <li>要件整理・技術選定から、AI機能・Web／モバイル・クラウド実装、公開後の継続改善まで代表（渡辺 晴仁）が一貫して担当します</li>
                   <li>自社アプリ2本の企画・公開・課金・計測運用で得た知見を活かし、応答速度・APIコスト・利用継続まで見据えて設計します</li>
                   <li>既存の社内開発チームと連携し、AI機能や特定モジュールのみを分担する体制にも対応可能です</li>
+                  <li>業界SaaS・システム開発会社が販売・全体の進行・一次対応を担い、当社が画像・動画AI機能の実装と評価を担当する分業にも対応します</li>
                 </ul>
                 <p className={styles.requirementLinkRow}>
                   <Link href="/#profile" className={styles.caseCrosslink}>

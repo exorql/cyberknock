@@ -26,7 +26,7 @@ test("each canonical guide has distinct appropriate inquiry context and safe fix
     ctas.add(entry.cta)
   }
   assert.equal(ctas.size, insights.length)
-  assert.equal(insights.length, 14)
+  assert.equal(insights.length, 17)
   assert.equal(consultationForGuide("private@example.test").href, "/ai-development#contact")
   assert.equal(consultationForGuide("__proto__").guide, undefined)
   assert.equal(new URL(guideContactHref("ai-poc-process-evaluation", "ai-improvement"), "https://cyberknock.jp").searchParams.get("service"), "ai-improvement")

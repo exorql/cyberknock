@@ -4,7 +4,7 @@ import { insights, findInsight } from "../lib/b2b-insights.ts"
 import { pageCategory, trackEvent } from "../lib/analytics.ts"
 
 test("B2B insight pages have unique, substantive, decision-focused content", () => {
-  assert.equal(insights.length, 14)
+  assert.equal(insights.length, 17)
   assert.deepEqual(insights.map(article => article.slug), [
     "ai-development-outsourcing-guide",
     "ai-poc-process-evaluation",
@@ -16,13 +16,16 @@ test("B2B insight pages have unique, substantive, decision-focused content", () 
     "existing-app-ai-integration",
     "ai-app-running-cost",
     "mvp-scope-validation",
+    "ai-app-subscription-design",
+    "image-ai-evaluation-data",
+    "ai-coaching-app-development",
     "excel-systemization-cost",
     "business-automation-cost",
     "order-entry-automation",
     "ai-adoption-cost",
   ])
-  assert.equal(new Set(insights.map(item => item.slug)).size, 14)
-  const developmentSlugs = ["ai-app-development-cost", "image-recognition-ai-development-cost", "mvp-development-cost", "existing-app-ai-integration", "ai-app-running-cost", "mvp-scope-validation"]
+  assert.equal(new Set(insights.map(item => item.slug)).size, 17)
+  const developmentSlugs = ["ai-app-development-cost", "image-recognition-ai-development-cost", "mvp-development-cost", "existing-app-ai-integration", "ai-app-running-cost", "mvp-scope-validation", "ai-app-subscription-design", "image-ai-evaluation-data", "ai-coaching-app-development"]
   for (const article of insights) {
     assert.ok(article.title.length >= 12 && article.title.length <= 60)
     assert.ok(article.description.length >= 50 && article.description.length <= 160)
@@ -62,6 +65,9 @@ test("new article pages are tracked by fixed GA4-safe URL mapping", () => {
     ["/insights/existing-app-ai-integration", "insight_ai_integration", "https://cyberknock.jp/insights/existing-app-ai-integration"],
     ["/insights/ai-app-running-cost", "insight_ai_running_cost", "https://cyberknock.jp/insights/ai-app-running-cost"],
     ["/insights/mvp-scope-validation", "insight_mvp_scope", "https://cyberknock.jp/insights/mvp-scope-validation"],
+    ["/insights/ai-app-subscription-design", "insight_ai_subscription", "https://cyberknock.jp/insights/ai-app-subscription-design"],
+    ["/insights/image-ai-evaluation-data", "insight_image_ai_evaluation", "https://cyberknock.jp/insights/image-ai-evaluation-data"],
+    ["/insights/ai-coaching-app-development", "insight_ai_coaching", "https://cyberknock.jp/insights/ai-coaching-app-development"],
   ]
   for (const [path, category, canonical] of cases) {
     assert.equal(pageCategory(path + "?name=private&email=qa@example.com"), category)

@@ -10,18 +10,18 @@ import { insights } from "@/lib/b2b-insights"
  * the published page materially changes, not merely when deploying.
  */
 const lastSignificantUpdate = {
-  home: "2026-11-29", // Business operations services and pricing
+  home: "2026-11-30", // AI integration service card
   businessAutomation: "2026-11-29",
   businessSystems: "2026-11-29",
   sportsDx: "2026-11-12", // canonical domain and linked content updated
-  aiDevelopment: "2026-11-29", // Specialist entry points; production development first
-  aiAppDevelopment: "2026-11-29", // Specialist page launched
-  aiVideoAnalysis: "2026-11-29", // Specialist page launched
-  aiImageRecognition: "2026-11-29", // Specialist page launched
+  aiDevelopment: "2026-11-30", // Area copy and partner delivery model
+  aiAppDevelopment: "2026-11-30", // Existing app/SaaS integration as primary scope
+  aiVideoAnalysis: "2026-11-30", // Pose API vs service, AI coaching, latency/cost
+  aiImageRecognition: "2026-11-30", // Classification/report flow, field photo validation
   mvpDevelopment: "2026-11-29", // Specialist page launched
   aiQualityEvaluation: "2026-11-29", // evaluation guide, no review offer
   growthWeb: "2026-11-23", // Cyber Knock Growth Web service LP launched
-  caseStudy: "2026-11-29", // quality evaluation guide link
+  caseStudy: "2026-11-30", // Processing design, billing, cost and reuse sections
   security: "2026-11-12", // canonical domain updated
   privacy: "2026-11-23", // Growth Web LP and demo data handling disclosure added
 } as const
@@ -31,7 +31,7 @@ const insightLastSignificantUpdate: Record<string, string> = {
   "ai-development-outsourcing-guide": "2026-11-29",
   "ai-poc-process-evaluation": "2026-11-29",
   "ai-video-analysis-poc-cost": "2026-11-29",
-  "ai-video-analysis-development-request": "2026-11-29",
+  "ai-video-analysis-development-request": "2026-11-30",
   "excel-systemization-cost": "2026-11-29",
   "business-automation-cost": "2026-11-29",
   "order-entry-automation": "2026-11-29",
@@ -39,9 +39,12 @@ const insightLastSignificantUpdate: Record<string, string> = {
   "ai-app-development-cost": "2026-11-29",
   "image-recognition-ai-development-cost": "2026-11-29",
   "mvp-development-cost": "2026-11-29",
-  "existing-app-ai-integration": "2026-11-29",
-  "ai-app-running-cost": "2026-11-29",
+  "existing-app-ai-integration": "2026-11-30",
+  "ai-app-running-cost": "2026-11-30",
   "mvp-scope-validation": "2026-11-29",
+  "ai-app-subscription-design": "2026-11-30",
+  "image-ai-evaluation-data": "2026-11-30",
+  "ai-coaching-app-development": "2026-11-30",
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -135,8 +135,10 @@ test("Only web delivery files are public; the master, raw media and QA material 
   assert.ok(!publicFiles.some((file) => /master|pitching\.mp4|pose\.mp4|material-handoff|QA\.md|HANDOFF/i.test(file)))
 })
 
-test("Case study CTAs unify to /ai-development#contact and OGP images exist for B2B pages", () => {
-  assert.ok(caseContent.includes('href="/ai-development#contact"'))
+test("Case study CTAs retain the selected consultation theme and OGP images exist for B2B pages", () => {
+  assert.ok(caseContent.includes('href="/ai-development/video-analysis?service=sports-ai#contact"'))
+  assert.ok(caseContent.includes('href="/ai-development/ai-app-development?service=ai-improvement#contact"'))
+  assert.ok(caseContent.includes('href="/ai-development?service=advisory#contact"'))
   assert.ok(!caseContent.includes('href="/?service=sports-ai#contact"'))
   assert.ok(existsSync(new URL("../public/images/og/cyberknock-b2b.png", import.meta.url)))
   assert.ok(existsSync(new URL("../public/images/og/ai-sports-trainer-demo.png", import.meta.url)))

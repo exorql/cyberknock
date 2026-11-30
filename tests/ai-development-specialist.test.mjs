@@ -84,7 +84,7 @@ test("analytics keeps the four pages and six new guides out of other/home bucket
       assert.doesNotMatch(JSON.stringify(calls), /qa@example\.test|secret|service=product/)
     } finally { delete global.window }
   }
-  for (const slug of ["ai-app-development-cost", "image-recognition-ai-development-cost", "mvp-development-cost", "existing-app-ai-integration", "ai-app-running-cost", "mvp-scope-validation"]) {
+  for (const slug of ["ai-app-development-cost", "image-recognition-ai-development-cost", "mvp-development-cost", "existing-app-ai-integration", "ai-app-running-cost", "mvp-scope-validation", "ai-app-subscription-design", "image-ai-evaluation-data", "ai-coaching-app-development"]) {
     assert.equal(safeAnalyticsParams({ guide: slug }).guide, slug)
     assert.notEqual(pageCategory("/insights/" + slug), "other")
   }
@@ -100,6 +100,9 @@ test("new guides route to their specialist page and are accepted only there, in 
     "existing-app-ai-integration": ["ai_app_development", "ai-improvement"],
     "ai-app-running-cost": ["ai_app_development", "product"],
     "mvp-scope-validation": ["mvp_development", "product"],
+    "ai-app-subscription-design": ["ai_app_development", "ai-improvement"],
+    "image-ai-evaluation-data": ["ai_image_recognition", "sports-ai"],
+    "ai-coaching-app-development": ["ai_video_analysis", "sports-ai"],
   }
   for (const [guide, [source, service]] of Object.entries(mapping)) {
     const entry = consultationForGuide(guide)
@@ -221,13 +224,14 @@ test("internal links on the new pages and articles point to routes that exist", 
 })
 
 test("new commercial guides cite dated primary sources and separate assumptions from facts", () => {
-  const development = insights.filter((a) => ["ai-app-development-cost", "image-recognition-ai-development-cost", "mvp-development-cost", "existing-app-ai-integration", "ai-app-running-cost", "mvp-scope-validation"].includes(a.slug))
-  assert.equal(development.length, 6)
+  const development = insights.filter((a) => ["ai-app-development-cost", "image-recognition-ai-development-cost", "mvp-development-cost", "existing-app-ai-integration", "ai-app-running-cost", "mvp-scope-validation", "ai-app-subscription-design", "image-ai-evaluation-data", "ai-coaching-app-development"].includes(a.slug))
+  assert.equal(development.length, 9)
   for (const article of development) {
     assert.ok(article.sources && article.sources.length >= 1, article.slug)
     for (const source of article.sources) {
       assert.match(source.url, /^https:\/\//)
-      assert.equal(source.retrieved, "2026-11-29")
+      // Sources are re-verified when an article is materially revised; the date records that check.
+      assert.match(source.retrieved, /^2026-11-(29|30)$/)
       assert.ok(source.note.length > 10)
     }
     assert.ok(article.relatedSlugs && article.relatedSlugs.length >= 1 && article.relatedSlugs.length <= 3, article.slug)

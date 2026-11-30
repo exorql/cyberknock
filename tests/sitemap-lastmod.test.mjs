@@ -15,18 +15,18 @@ test("sitemap lastmod tracks page changes rather than deployment time", () => {
     [...block[1].matchAll(/(\w+):\s*"(\d{4}-\d{2}-\d{2})"/g)].map((m) => [m[1], m[2]])
   )
   assert.deepEqual(dates, {
-    home: "2026-11-29",
+    home: "2026-11-30",
     businessAutomation: "2026-11-29",
     businessSystems: "2026-11-29",
     sportsDx: "2026-11-12",
-    aiDevelopment: "2026-11-29",
-    aiAppDevelopment: "2026-11-29",
-    aiVideoAnalysis: "2026-11-29",
-    aiImageRecognition: "2026-11-29",
+    aiDevelopment: "2026-11-30",
+    aiAppDevelopment: "2026-11-30",
+    aiVideoAnalysis: "2026-11-30",
+    aiImageRecognition: "2026-11-30",
     mvpDevelopment: "2026-11-29",
     aiQualityEvaluation: "2026-11-29",
     growthWeb: "2026-11-23",
-    caseStudy: "2026-11-29",
+    caseStudy: "2026-11-30",
     security: "2026-11-12",
     privacy: "2026-11-23",
   })
@@ -57,8 +57,9 @@ test("sitemap lastmod tracks page changes rather than deployment time", () => {
   const guideMap = Object.fromEntries([...guideDates[1].matchAll(/"([a-z-]+)": "(\d{4}-\d{2}-\d{2})"/g)].map(m => [m[1], m[2]]))
   assert.deepEqual(guideMap, Object.fromEntries([
     "ai-development-outsourcing-guide", "ai-poc-process-evaluation",
-    "ai-video-analysis-poc-cost", "ai-video-analysis-development-request",
+    "ai-video-analysis-poc-cost",
   ].map(slug => [slug, "2026-11-29"]).concat([
+    ["ai-video-analysis-development-request", "2026-11-30"],
     ["excel-systemization-cost", "2026-11-29"],
     ["business-automation-cost", "2026-11-29"],
     ["order-entry-automation", "2026-11-29"],
@@ -66,9 +67,12 @@ test("sitemap lastmod tracks page changes rather than deployment time", () => {
     ["ai-app-development-cost", "2026-11-29"],
     ["image-recognition-ai-development-cost", "2026-11-29"],
     ["mvp-development-cost", "2026-11-29"],
-    ["existing-app-ai-integration", "2026-11-29"],
-    ["ai-app-running-cost", "2026-11-29"],
+    ["existing-app-ai-integration", "2026-11-30"],
+    ["ai-app-running-cost", "2026-11-30"],
     ["mvp-scope-validation", "2026-11-29"],
+    ["ai-app-subscription-design", "2026-11-30"],
+    ["image-ai-evaluation-data", "2026-11-30"],
+    ["ai-coaching-app-development", "2026-11-30"],
   ])))
   assert.match(src, /lastModified: insightLastSignificantUpdate\[slug\]/)
 })

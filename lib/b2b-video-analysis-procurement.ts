@@ -1,4 +1,11 @@
-import type { InsightArticle } from "./b2b-insights"
+import type { InsightArticle, InsightSource } from "./b2b-insights"
+
+const mediapipePose: InsightSource = {
+  label: "Google AI Edge「MediaPipe Pose Landmarker」",
+  url: "https://developers.google.com/edge/mediapipe/solutions/vision/pose_landmarker",
+  retrieved: "2026-11-30",
+  note: "画像・動画・カメラ映像から、1人あたり33点の身体の位置と各点の可視性を出力する。検出する人数の上限は設定で指定する。",
+}
 
 /**
  * 「動画解析AIの開発を依頼する」という発注意図に答える独立ガイド。
@@ -8,7 +15,7 @@ import type { InsightArticle } from "./b2b-insights"
 export const videoAnalysisRequestGuide: InsightArticle = {
   slug: "ai-video-analysis-development-request",
   title: "AI動画解析システム開発の依頼ガイド｜要件・精度評価・発注手順",
-  description: "AI動画解析システムの受託開発を検討する企業向けに、人物追跡・姿勢推定・場面抽出の違い、動画条件、精度の評価方法、PoCと本番実装の依頼範囲を整理。実アプリの開発例と確認項目を紹介します。",
+  description: "AI動画解析システムの受託開発を検討する企業向けに、人物追跡・姿勢推定・場面抽出・AIフィードバックの違い、動画条件、品質の段階別の評価、既存サービスへの組み込みとPoC・本番実装の依頼範囲を整理します。",
   eyebrow: "VIDEO AI DEVELOPMENT / 発注担当者向け",
   lead: "「動画をAIで分析したい」だけでは、開発会社に依頼する機能も、検証で合格とする条件も決まりません。人を追跡するのか、関節の動きを測るのか、特定場面を切り出すのかで必要な技術と評価方法が違うためです。AI動画解析システムの開発を外注する前に、発注側が確認したいことを具体例で整理します。",
   summary: [
@@ -63,7 +70,24 @@ export const videoAnalysisRequestGuide: InsightArticle = {
       },
     },
     {
-      heading: "4. PoC・アプリ開発・運用の依頼範囲を分ける",
+      heading: "4. 品質は「処理が終わった件数」と分けて確かめる",
+      paragraphs: [
+        "動画のAI解析では、処理が最後まで終わったことと、結果が正しく役に立つことは別です。AIの応答、出力の形式の検査、保存、画面への表示、映像との一致、利用者にとっての有用性を、それぞれ別に記録するよう依頼します。処理の完了率を、認識精度や指導の正しさとして報告してもらうことは避けます。",
+        "処理時間も、平均だけでなく、遅い側の処理にかかる時間を確認します。ただし、開発時に測った処理時間は、利用者の端末での待ち時間の保証ではありません。撮影条件や混雑で変わることを前提に、待ち時間の表示と、時間の上限を超えたときの扱いを仕様に含めます。",
+      ],
+      table: {
+        headings: ["段階", "確認すること", "報告に含めたい分母"],
+        rows: [
+          ["AIの応答", "モデルが応答したか、失敗・中断の理由", "受け付けた依頼の件数"],
+          ["形式の検査", "必須項目・採点理由・根拠がそろっているか", "応答した件数"],
+          ["保存と表示", "結果が保存され、画面に表示できたか", "検査を通った件数"],
+          ["内容の確認", "映像と結果が合っているか、断定しすぎていないか", "人が確認した件数"],
+        ],
+      },
+      link: { href: "/insights/ai-coaching-app-development", label: "個別フィードバックを返す場合の設計を読む" },
+    },
+    {
+      heading: "5. PoC・アプリ開発・運用の依頼範囲を分ける",
       paragraphs: [
         "最初のPoCでは、対象を代表的な少数の映像と評価項目に限定し、できる条件・できない条件・次の投資判断を示します。PoCの結果が十分でも、アップロード画面、待ち時間の通知、結果表示、権限制御、請求、監視・障害対応までは自動的に完成しません。",
         "自社アプリ「AIスポーツトレーナー」は、動画からの姿勢・動作解析、構造化されたフィードバック、練習提案をアプリ画面までつないだ公開例です。25秒の技術デモと実画面を確認できます。ただし、公開デモは特定用途の認識精度や、依頼案件での品質を保証するものではありません。",
@@ -79,7 +103,7 @@ export const videoAnalysisRequestGuide: InsightArticle = {
       link: { href: "/ai-development/video-analysis#scope", label: "解析処理から画面・連携まで、開発する範囲の例を見る" },
     },
     {
-      heading: "5. 開発会社への初回相談で伝える7項目",
+      heading: "6. 開発会社への初回相談で伝える8項目",
       paragraphs: [
         "最初から詳細な仕様書や機密動画を送る必要はありません。下の項目を文章で共有すると、PoCが必要か、既存のAI機能を組み込むだけでよいか、どの専門性が必要かを判断しやすくなります。動画を共有する段階では、同意・利用目的・保管先・削除手順などを事前に決めましょう。",
         "見積書では、解析だけでなく正解データの作成、評価レポート、人による修正画面、既存システムとの接続、API利用料、保守の責任範囲を分けて比較します。固定金額や保証精度を前提にせず、合意する範囲と判断時点を明確にすることが重要です。",
@@ -91,11 +115,12 @@ export const videoAnalysisRequestGuide: InsightArticle = {
         "出力：時刻、CSV、クリップ、角度、文章、利用画面のどれが必要か",
         "品質：見逃し・誤判定の許容度、人の確認・修正の有無",
         "連携：既存アプリの実装担当、動画の受付・結果保存を担うAPI、閲覧権限を管理する担当",
+        "会員と課金：既存の会員・プランに載せるか、利用回数や失敗時の扱いをどうするか",
         "判断：PoC終了時に何を確認して次段階へ進むか",
       ],
     },
     {
-      heading: "6. デモを見てから、実データに合わせて判断する",
+      heading: "7. デモを見てから、実データに合わせて判断する",
       paragraphs: [
         "録画アップロード型の発注では、映像を受け付けてから担当者が結果を確認するまでを通して試します。例えば依頼書には「対象が画角外なら判定保留と表示する」「通信が途切れたら前回の処理状態を確認してから再実行する」と書けます。保留を誰が確認するか、再試行の上限と費用を誰が決めるかも合意します。",
         "委託先にデモを依頼するときは、結果が得られた場面と、説明を利用者に出すべきでない場面を一つずつ見せてもらいます。自社の撮影条件と期待する出力を伝えれば、その場面をPoCの検収項目として依頼書に落とし込めます。",
@@ -104,6 +129,10 @@ export const videoAnalysisRequestGuide: InsightArticle = {
     },
   ],
   faqs: [
+    {
+      question: "姿勢推定のライブラリや既製SDKで足りる場合はありますか？",
+      answer: "あります。骨格の点を表示する、決まった種目の回数を数えるといった用途なら、既存のライブラリやSDKで十分なことがあります。対象の動作に合わせた評価、判定保留、個別のフィードバック、既存の会員・課金との連携が必要な場合に、個別の開発を検討します。",
+    },
     {
       question: "AI動画解析の開発は既存モデルやAPIで対応できますか？",
       answer: "用途と入力条件によります。既存モデルで人物や関節の候補を取得できても、対象の再識別、時刻の確定、利用者が読める結果の検証には追加実装が必要な場合があります。最初に小さなサンプルで適合性を確認します。",
@@ -127,5 +156,6 @@ export const videoAnalysisRequestGuide: InsightArticle = {
     { label: "25秒デモと実アプリ画面を見る", href: "/demos/ai-sports-trainer" },
     { label: "AIスポーツトレーナーの開発・継続運用事例", href: "/cases/ai-sports-trainer" },
   ],
-  relatedSlugs: ["ai-video-analysis-poc-cost", "ai-poc-process-evaluation", "existing-app-ai-integration"],
+  relatedSlugs: ["ai-video-analysis-poc-cost", "ai-coaching-app-development", "existing-app-ai-integration"],
+  sources: [mediapipePose],
 }

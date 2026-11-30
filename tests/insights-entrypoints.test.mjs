@@ -25,8 +25,8 @@ test("general development LP shows buyer guidance after the FAQ and before the f
 
 test("article links are sourced from public, non-client-specific insight URLs", () => {
   const source = read("components/insights-entrypoints.tsx")
-  assert.equal(insights.length, 14)
-  assert.equal(new Set(insights.map((article) => article.slug)).size, 14)
+  assert.equal(insights.length, 17)
+  assert.equal(new Set(insights.map((article) => article.slug)).size, 17)
   assert.match(source, /operationsInsights/)
   assert.match(source, /insights\.filter/)
   assert.match(source, /href=\{\x60\/insights\/\$\{article\.slug\}\x60\}/)

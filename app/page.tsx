@@ -12,7 +12,7 @@ import styles from "./home.module.css"
 const offerings = [
   { number: "01", kicker: "AI導入・業務自動化", title: "繰り返しの手作業を減らす", text: "受発注・見積・報告書作成など、日々の業務を既存のAIツールやシステム連携で効率化します。", href: businessPath("business-automation"), service: "business-automation" },
   { number: "02", kicker: "業務システム開発", title: "自社の業務に合ったシステムをつくる", text: "案件・顧客管理、申請・承認など、市販のソフトでは対応しきれない業務に合わせて専用システムを開発します。", href: businessPath("business-systems"), service: "business-systems" },
-  { number: "03", kicker: "新規サービス開発", title: "新しい事業アイデアを形にする", text: "AIを活用したサービスやWeb・モバイルアプリを、企画から開発・運用まで一貫して支援します。", href: "/ai-development", service: "product" },
+  { number: "03", kicker: "AI組み込み・新規サービス開発", title: "サービスにAIを組み込み、形にする", text: "既存のアプリ・SaaSへの画像・動画AI機能の追加や、新しいWeb・モバイルサービスを、企画から開発・運用まで支援します。", href: "/ai-development", service: "product" },
 ] as const
 
 const applications = [

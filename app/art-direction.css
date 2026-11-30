@@ -665,3 +665,6 @@
 /* Business systems: contextual links to the specialist development pages. */
 .business-crosslink { margin-top: 4px; color: var(--muted); font-size: 14px; line-height: 1.9; word-break: auto-phrase; }
 .business-crosslink a { color: var(--teal); text-decoration: underline; text-underline-offset: 4px; font-weight: 700; }
+
+/* Japanese phrase-aware wrapping for case-study chapter titles (avoids mid-word breaks on narrow screens). */
+.phrase-title { text-wrap: normal; overflow-wrap: break-word; word-break: normal; word-break: auto-phrase; line-break: strict; }

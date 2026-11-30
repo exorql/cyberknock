@@ -24,7 +24,7 @@ export const metadata: Metadata = specialistMetadata(id)
 
 const outcomes = [
   {
-    kicker: "RECORD",
+    kicker: "EXTRACT",
     title: "写真から項目を読み取り、記録に残す",
     rows: [
       ["入力", "現場や利用者がスマートフォンで撮った写真"],
@@ -34,25 +34,34 @@ const outcomes = [
     ],
   },
   {
-    kicker: "REPORT",
-    title: "画像と数値を合わせて、内容を整理する",
+    kicker: "CLASSIFY",
+    title: "写真を分類し、足りない写真を知らせる",
     rows: [
-      ["入力", "写真と、入力済みの数値やメモ"],
-      ["AI", "両方を合わせて、内容を項目ごとに整理"],
-      ["人の確認", "利用者や担当者が内容を確かめる"],
-      ["保存・連携", "振り返り用のレポートとして表示・保存"],
+      ["入力", "1件の作業や案件で撮った複数の写真"],
+      ["AI", "写っている対象や工程の候補で分類する"],
+      ["人の確認", "担当者が分類を確かめ、不足している写真を撮り足す"],
+      ["保存・連携", "案件や記録と紐付けて保存する"],
     ],
   },
   {
-    kicker: "CLASSIFY",
-    title: "対象物や状態の候補を出し、担当者が確定する",
+    kicker: "REPORT",
+    title: "写真と記録から、レポートの下書きをつくる",
     rows: [
-      ["入力", "製品・設備・書類などの写真"],
-      ["AI", "種類や状態の候補と、その理由を示す"],
-      ["人の確認", "担当者が候補から選び、確定する"],
-      ["保存・連携", "確定した結果を既存システムへ登録"],
+      ["入力", "分類済みの写真と、入力済みの数値やメモ"],
+      ["AI", "決めた様式に沿って説明文の下書きをつくる"],
+      ["人の確認", "担当者が訂正し、承認してから確定する"],
+      ["保存・連携", "既存の帳票や報告の形式で出力する"],
     ],
   },
+] as const
+
+const fieldPhotoFlow = [
+  { title: "写真の受付と分類", text: "1件の点検や作業で撮った写真を受け付け、対象や工程ごとの候補に分類します。" },
+  { title: "必要な写真の不足確認", text: "様式で求められる写真がそろっているかを確かめ、足りない写真を撮影者に知らせます。" },
+  { title: "記録との紐付け", text: "写真を案件・設備・項目などの既存の記録に紐付け、どの写真がどの記載の根拠かを残します。" },
+  { title: "説明文の下書き", text: "写真と入力済みの記録から、決めた様式に沿った説明文の下書きをつくります。" },
+  { title: "担当者による訂正と承認", text: "下書きと分類は担当者が確認・訂正し、承認してから確定します。修正の内容は改善に使います。" },
+  { title: "帳票への出力", text: "確定した内容を、既存の提出様式や帳票の形式で出力・連携します。" },
 ] as const
 
 const inputChecks = [
@@ -110,6 +119,7 @@ const faqs = [
   { q: "学習用の画像を大量に用意する必要がありますか？", a: "用途によります。既存のAIや画像処理で対応できるかを先に確認します。独自学習が必要な場合は、データ量、正解付け、評価方法と費用を別途ご相談します。少ない素材での判定結果を、あらゆる画像への性能保証には使いません。" },
   { q: "画像の認識精度は何％ですか？", a: "対象、撮影条件、何を正解とするかによって変わるため、一律の数値はご案内していません。誤検出・見逃し、読めない項目、確認や修正の負担を、合意した画像と評価方法で確認します。" },
   { q: "事前検証ではどこまで確認できますか？", a: "標準判定は画像50枚以内に加え、最大30評価単位、1用途・1種類の入力・1種類の出力、最大2方式という条件があります。判定単位と納品物を先に確認して固定見積を提示します。画面開発や本番連携は別途です。" },
+  { q: "点検写真から報告書を自動で作れますか？", a: "写真の分類、必要な写真の不足確認、説明文の下書きまでをAIで支援し、担当者が訂正・承認して確定する構成をご提案しています。現時点で法人の導入実績はないため、対象の写真と提出様式で使える条件を確かめる有償検証から始めます。合否や安全性の判定をAIに任せる用途は標準範囲に含みません。" },
   { q: "注文書や帳票を読み取って社内システムへ登録したい場合も相談できますか？", a: "はい。転記や受発注の業務改善が中心の場合は、AI導入・業務自動化の窓口で、現在の確認手順や既存ツールとの連携から整理します。自社サービスに画像AIを組み込む場合は、このページからご相談ください。" },
 ] as const
 
@@ -130,8 +140,8 @@ export default function ImageRecognitionPage() {
       <SpecialistHero
         id={id}
         eyebrow="IMAGE RECOGNITION DEVELOPMENT"
-        headline="写真の情報を業務やサービスに活かす。"
-        body="写真から必要な情報を抽出。確認・記録するアプリの開発や既存システムとの連携まで支援します。"
+        headline="写真を、確認済みの記録とレポートへ。"
+        body="写真からの情報抽出・分類から、人の確認、記録・レポート作成、既存システムとの連携まで開発します。"
         primaryLabel="無料で開発相談する"
         secondary={{ label: "公開中のアプリ画面を見る", href: "#proof" }}
         note="初回相談無料・全国オンライン対応"
@@ -160,7 +170,7 @@ export default function ImageRecognitionPage() {
         id="outcomes"
         code="01 / OUTCOMES"
         title="読み取ったあとに、何をしたいかを決めます"
-        lead="画像AIの価値は、読み取った結果が記録や業務の判断に使われてはじめて生まれます。入力から、人の確認、保存・連携先までをまとめて設計します。"
+        lead="画像AIの価値は、読み取った結果が記録や業務の判断に使われてはじめて生まれます。画像モデルの名前ではなく、確認する担当者の作業がどう変わるかから、入力・人の確認・保存・連携先までを設計します。"
       >
         <FlowCases cases={outcomes} />
         <p className={styles.caption}>上記は開発に対応できる構成の例です。顧客への導入実績として掲載しているものではありません。</p>
@@ -246,6 +256,9 @@ export default function ImageRecognitionPage() {
             { title: "合意した方法で、誤りと手間を測る", text: "誤検出、見逃し、確認・修正にかかる時間を、合意した画像で確認します。" },
           ]}
         />
+        <div className={styles.linkStack}>
+          <Link className="text-link" href="/insights/image-ai-evaluation-data" data-track="insight_click" data-location="content" data-guide="image-ai-evaluation-data">画像AIの評価データと検収基準の決め方を読む <ArrowRight size={17} aria-hidden="true" /></Link>
+        </div>
       </Section>
 
       <Section
@@ -263,8 +276,23 @@ export default function ImageRecognitionPage() {
       </Section>
 
       <Section
+        id="field-photos"
+        code="07 / FIELD PHOTOS"
+        title="点検・現場写真のレポート作成を、一緒に検証できます"
+        lead="点検や現場の写真から報告書を作る業務は、写真の分類・不足の確認・説明文の下書きにAIを使える可能性があります。現時点では法人での導入実績はなく、対象の業務と写真で有償検証から始める用途としてご案内しています。"
+        tone="toned"
+      >
+        <CheckList items={fieldPhotoFlow} />
+        <p className={styles.notice}>
+          <strong>最終的な判定は担当者が行います。</strong>
+          設備の危険性や合否をAIが自動で保証する用途は、標準の範囲に含みません。既存の点検SaaSや報告ツールで足りる場合は、その活用からご相談いただけます。
+        </p>
+        <ConsultBand id={id} text="写真の種類、提出する様式、今の確認手順が分かれば、検証する範囲を整理できます。" label="点検写真・業務レポートの検証を相談する" />
+      </Section>
+
+      <Section
         id="pricing"
-        code="07 / PRICING"
+        code="08 / PRICING"
         title="開発費用について"
         lead="画像AIの本開発やアプリへの組み込みは、条件を確認して個別に見積もります。画像の条件などに不確実性が大きい場合に限り、先に検証をご提案します。"
         tone="toned"
@@ -284,23 +312,23 @@ export default function ImageRecognitionPage() {
         </div>
       </Section>
 
-      <Section id="process" code="08 / PROCESS" title="対象画像と使い方を確認し、必要な範囲から進めます" tone="dark">
+      <Section id="process" code="09 / PROCESS" title="対象画像と使い方を確認し、必要な範囲から進めます" tone="dark">
         <ProcessSteps steps={steps} />
         <p className={styles.notice}>代表エンジニアが、画像の条件整理から確認画面・連携の実装、公開後の改善まで直接担当します。</p>
       </Section>
 
-      <Section id="faq" code="09 / FAQ" title="画像認識AI開発のよくある質問">
+      <Section id="faq" code="10 / FAQ" title="画像認識AI開発のよくある質問">
         <FaqList faqs={faqs} />
       </Section>
 
-      <Section id="related" code="10 / RELATED" title="あわせて確認できるページ" tone="toned">
+      <Section id="related" code="11 / RELATED" title="あわせて確認できるページ" tone="toned">
         <RelatedLinks
           links={[
             { href: "/ai-development", label: "AI・新サービス開発の全体像", note: "4つの専門分野と開発の進め方" },
-            { href: "/ai-development/ai-app-development", label: "画像AIを使うアプリ全体の開発", note: "会員・課金・管理画面まで含めて開発" },
+            { href: "/ai-development/ai-app-development", label: "既存アプリ・SaaSへのAI機能の組み込み", note: "会員・課金・管理画面との接続" },
             { href: "/insights/image-recognition-ai-development-cost", label: "画像認識AIの開発費用と発注条件", track: "insight_click", guide: "image-recognition-ai-development-cost" },
+            { href: "/insights/image-ai-evaluation-data", label: "画像AIの評価データと検収基準", track: "insight_click", guide: "image-ai-evaluation-data" },
             { href: "/services/business-automation", label: "帳票の読み取り・転記を含む業務自動化", note: "受発注・見積・報告の業務改善" },
-            { href: "/ai-development/video-analysis", label: "動画解析AIの開発", note: "録画・スマートフォン動画の解析と組み込み" },
             { href: site.cholesteUrl, label: "自社プロダクト「コレステAI」", note: "公式サイト（外部）", external: true },
           ]}
         />
@@ -308,9 +336,9 @@ export default function ImageRecognitionPage() {
 
       <SpecialistContact
         id={id}
-        code="11 / CONSULTATION"
-        heading="どんな画像から、どんな情報を取り出したいですか"
-        lead="画像の種類、取り出したい項目、現在の確認方法、結果を渡したい先、月間の枚数を分かる範囲でお知らせください。業種を問わずご相談いただけます。"
+        code="12 / CONSULTATION"
+        heading="どんな写真から、どんな記録やレポートを作りたいですか"
+        lead="画像の種類、取り出したい項目、現在の確認方法、結果を渡したい先（システム・帳票）、月間の枚数を分かる範囲でお知らせください。業種を問わずご相談いただけます。"
         points={["初回に画像を添付する必要はありません", "既存のAIで足りるかどうかから確認します", "アプリへの組み込みや既存システムとの連携も対象です", "代表エンジニアが内容を確認してご連絡します"]}
       />
     </SpecialistShell>

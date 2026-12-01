@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent } 
 import Link from "next/link"
 import { ArrowUpRight, CheckCircle2 } from "lucide-react"
 import { pageCategory, trackEvent } from "@/lib/analytics"
-import { guideConsultations, guideFromContactSearch, inquiryMessageHint, isGuideForSource, type B2BGuide } from "@/lib/b2b-inquiry"
+import { guideConsultations, guideFromContactSearch, inquiryMessageHint, isDevelopmentSource, isGuideForSource, type B2BGuide } from "@/lib/b2b-inquiry"
 
 const services = [
   ["business-automation", "AI導入・業務自動化"], ["business-systems", "業務システム開発"],
@@ -13,7 +13,9 @@ const services = [
   ["sports-dx", "スポーツDX・AI実証"], ["other", "相談しながら整理したい"],
 ] as const
 const budgets = [["undecided", "相談して決めたい"], ["under_50", "50万円未満"], ["50_100", "50〜100万円"], ["100_300", "100〜300万円"], ["300_500", "300〜500万円"], ["over_500", "500万円以上"]] as const
-type FormValues = { name: string; email: string; company: string; budget: string; service: string; message: string; privacy: boolean; website: string }
+const projectStages = [["planning", "企画・方式を検討中"], ["validation", "技術検証・試作中"], ["development", "開発中・公開準備中"], ["operating", "既存サービスを運用中"]] as const
+const discoverySources = [["search", "検索エンジン"], ["ai_assistant", "AI検索・生成AIの回答"], ["zenn", "Zenn"], ["qiita", "Qiita"], ["github", "GitHub"], ["product", "Cyber Knockの自社アプリ"], ["referral", "知人・取引先からの紹介"], ["other", "その他"]] as const
+type FormValues = { name: string; email: string; company: string; budget: string; service: string; projectStage: string; discoverySource: string; message: string; privacy: boolean; website: string }
 type Field = keyof FormValues
 type Errors = Partial<Record<Field, string>>
 const normalizeEmail = (email: string) => email.trim().normalize("NFKC").replace(/@(.+)$/, (_, domain: string) => `@${domain.toLowerCase()}`)
@@ -38,7 +40,7 @@ export function ContactForm({ source = "home", defaultService = "" }: { source?:
   const started = useRef(false)
   const completed = useRef(false)
   const inFlight = useRef(false)
-  const [form, setForm] = useState<FormValues>({ name: "", email: "", company: "", budget: "", service: services.some(([key]) => key === defaultService) ? defaultService : "", message: "", privacy: false, website: "" })
+  const [form, setForm] = useState<FormValues>({ name: "", email: "", company: "", budget: "", service: services.some(([key]) => key === defaultService) ? defaultService : "", projectStage: "", discoverySource: "", message: "", privacy: false, website: "" })
   const [errors, setErrors] = useState<Errors>({})
   const [sending, setSending] = useState(false)
   const [done, setDone] = useState(false)
@@ -99,7 +101,7 @@ export function ContactForm({ source = "home", defaultService = "" }: { source?:
   }
 
   function focusError(next: Errors) {
-    const first = (["name", "email", "company", "budget", "service", "message", "privacy"] as Field[]).find((field) => next[field])
+    const first = (["name", "email", "company", "budget", "service", "projectStage", "discoverySource", "message", "privacy"] as Field[]).find((field) => next[field])
     if (first) requestAnimationFrame(() => formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus())
   }
 
@@ -128,7 +130,7 @@ export function ContactForm({ source = "home", defaultService = "" }: { source?:
       const result = await response.json().catch(() => null) as { ok?: boolean; errors?: Errors } | null
       if (response.status === 400 && result?.errors) {
         const serverErrors: Errors = {}
-        for (const field of ["name", "email", "company", "budget", "service", "message", "privacy"] as Field[]) {
+        for (const field of ["name", "email", "company", "budget", "service", "projectStage", "discoverySource", "message", "privacy"] as Field[]) {
           if (typeof result.errors[field] === "string") serverErrors[field] = result.errors[field]
         }
         setErrors(serverErrors)
@@ -201,11 +203,24 @@ export function ContactForm({ source = "home", defaultService = "" }: { source?:
           {fieldError("budget")}
         </div>
       </div>
+      {isDevelopmentSource(normalizedSource) && form.budget === "under_50" && <p className="field-hint">
+        ご予算に応じて、技術顧問や範囲を限定した検証から相談できます。画面・認証・課金・本番連携を含む開発は、必要な範囲を確認して個別に見積もります。
+      </p>}
+      {isDevelopmentSource(normalizedSource) && <div className="form-field">
+        <label htmlFor={id("projectStage")}>現在の段階 <span className="optional-label">任意</span></label>
+        <select id={id("projectStage")} name="projectStage" value={form.projectStage} onChange={change} disabled={sending} aria-invalid={!!errors.projectStage} aria-describedby={describedBy("projectStage")}><option value="">未選択</option>{projectStages.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select>
+        {fieldError("projectStage")}
+      </div>}
       <div className="form-field">
         <label htmlFor={id("message")}>ご相談内容 <span className="required-label">必須</span></label>
         <p id={`${id("message")}-hint`} className="field-hint">{inquiryMessageHint(normalizedSource, form.service)}</p>
         <textarea id={id("message")} name="message" value={form.message} onChange={change} rows={6} required maxLength={5000} disabled={sending} aria-invalid={!!errors.message} aria-describedby={describedBy("message", true)} />
         {fieldError("message")}
+      </div>
+      <div className="form-field">
+        <label htmlFor={id("discoverySource")}>Cyber Knockを知ったきっかけ <span className="optional-label">任意</span></label>
+        <select id={id("discoverySource")} name="discoverySource" value={form.discoverySource} onChange={change} disabled={sending} aria-invalid={!!errors.discoverySource} aria-describedby={describedBy("discoverySource")}><option value="">未選択・覚えていない</option>{discoverySources.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select>
+        {fieldError("discoverySource")}
       </div>
       <div aria-hidden="true" className="form-honeypot" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)" }}><label htmlFor={id("website")}>この欄は空欄にしてください</label><input id={id("website")} name="website" value={form.website} onChange={change} autoComplete="off" tabIndex={-1} /></div>
       <div>

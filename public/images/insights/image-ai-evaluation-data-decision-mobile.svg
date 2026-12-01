@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="840" viewBox="0 0 360 840" role="img">
+<title>誤検出は分母を分けて評価する</title><desc>架空の100件。正解とAI結果の2軸を保った混同行列。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#50765c"/></marker></defs>
+<rect width="360" height="840" fill="#ffffff"/>
+<g font-family="Noto Sans CJK JP,Noto Sans JP,sans-serif">
+<text x="16" y="36" font-size="23" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="16" dy="0.00">誤検出は、分母を</tspan><tspan x="16" dy="32.00">分けて評価する</tspan></text>
+<text x="16" y="94" font-size="17" font-weight="400" fill="#4b6557" text-anchor="start"><tspan x="16" dy="0.00">架空の100件・保留なし</tspan></text>
+<text x="140" y="166" font-size="18" font-weight="700" fill="#173c2c" text-anchor="middle"><tspan x="140" dy="0.00">AI あり</tspan></text>
+<text x="278" y="166" font-size="18" font-weight="700" fill="#173c2c" text-anchor="middle"><tspan x="278" dy="0.00">AI なし</tspan></text>
+<text x="12" y="237" font-size="17" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="12" dy="0.00">正解</tspan><tspan x="12" dy="25.00">あり</tspan></text>
+<text x="12" y="362" font-size="17" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="12" dy="0.00">正解</tspan><tspan x="12" dy="25.00">なし</tspan></text>
+<rect x="74" y="187" width="132" height="114" rx="12" fill="#e6f0e2" stroke="#bed0c2" stroke-width="1.5"/>
+<text x="140" y="237" font-size="37" font-weight="700" fill="#173c2c" text-anchor="middle"><tspan x="140" dy="0.00">32</tspan></text>
+<text x="140" y="274" font-size="18" font-weight="700" fill="#173c2c" text-anchor="middle"><tspan x="140" dy="0.00">真陽性</tspan></text>
+<rect x="212" y="187" width="132" height="114" rx="12" fill="#fff1d9" stroke="#bed0c2" stroke-width="1.5"/>
+<text x="278" y="237" font-size="37" font-weight="700" fill="#173c2c" text-anchor="middle"><tspan x="278" dy="0.00">8</tspan></text>
+<text x="278" y="274" font-size="18" font-weight="700" fill="#173c2c" text-anchor="middle"><tspan x="278" dy="0.00">偽陰性</tspan></text>
+<rect x="74" y="312" width="132" height="114" rx="12" fill="#fff1d9" stroke="#bed0c2" stroke-width="1.5"/>
+<text x="140" y="362" font-size="37" font-weight="700" fill="#173c2c" text-anchor="middle"><tspan x="140" dy="0.00">6</tspan></text>
+<text x="140" y="399" font-size="18" font-weight="700" fill="#173c2c" text-anchor="middle"><tspan x="140" dy="0.00">偽陽性</tspan></text>
+<rect x="212" y="312" width="132" height="114" rx="12" fill="#e6f0e2" stroke="#bed0c2" stroke-width="1.5"/>
+<text x="278" y="362" font-size="37" font-weight="700" fill="#173c2c" text-anchor="middle"><tspan x="278" dy="0.00">54</tspan></text>
+<text x="278" y="399" font-size="18" font-weight="700" fill="#173c2c" text-anchor="middle"><tspan x="278" dy="0.00">真陰性</tspan></text>
+<rect x="16" y="450" width="328" height="115" rx="12" fill="#ffffff" stroke="#bed0c2" stroke-width="1.5"/>
+<text x="32" y="478" font-size="21" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="32" dy="0.00">適合率</tspan></text>
+<text x="32" y="507" font-size="17.5" font-weight="400" fill="#173c2c" text-anchor="start"><tspan x="32" dy="0.00">AIが「あり」の件数が分母</tspan></text>
+<text x="32" y="540" font-size="19" font-weight="400" fill="#173c2c" text-anchor="start"><tspan x="32" dy="0.00">32 ÷ (32 + 6) ≈ 84.2%</tspan></text>
+<rect x="16" y="579" width="328" height="115" rx="12" fill="#ffffff" stroke="#bed0c2" stroke-width="1.5"/>
+<text x="32" y="607" font-size="21" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="32" dy="0.00">偽陽性率</tspan></text>
+<text x="32" y="636" font-size="17.5" font-weight="400" fill="#173c2c" text-anchor="start"><tspan x="32" dy="0.00">正解が「なし」の件数が分母</tspan></text>
+<text x="32" y="669" font-size="19" font-weight="400" fill="#173c2c" text-anchor="start"><tspan x="32" dy="0.00">6 ÷ (6 + 54) = 10.0%</tspan></text>
+<text x="16" y="734" font-size="17.5" font-weight="400" fill="#4b6557" text-anchor="start"><tspan x="16" dy="0.00">必要件数の推奨や測定精度を</tspan><tspan x="16" dy="26.00">示す例ではありません。</tspan><tspan x="16" dy="26.00">保留は正解ラベル別に集計します。</tspan></text>
+</g>
+</svg>

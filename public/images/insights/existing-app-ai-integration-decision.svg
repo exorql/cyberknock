@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="660" viewBox="0 0 960 660" role="img">
+<title>既存アプリとAIの接続範囲</title><desc>責任分担の設計例。既存側、AI側、事業側の役割と、合意する6つの接続項目。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#50765c"/></marker></defs>
+<rect width="960" height="660" fill="#ffffff"/>
+<g font-family="Noto Sans CJK JP,Noto Sans JP,sans-serif">
+<text x="32" y="53" font-size="32" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="32" dy="0.00">既存アプリとAIの接続範囲</tspan></text>
+<text x="32" y="87" font-size="21" font-weight="400" fill="#4b6557" text-anchor="start"><tspan x="32" dy="0.00">既存の会員・課金を活かし、担当する範囲を合意する</tspan></text>
+<rect x="32" y="120" width="280" height="190" rx="12" fill="#e6f0e2" stroke="#bed0c2" stroke-width="1.5"/>
+<text x="52" y="161" font-size="24" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="52" dy="0.00">既存アプリの担当</tspan></text>
+<text x="52" y="204" font-size="22" font-weight="400" fill="#173c2c" text-anchor="start"><tspan x="52" dy="0.00">会員・権限の正本</tspan><tspan x="52" dy="31.24">既存の画面とAPI</tspan><tspan x="52" dy="31.24">購入情報との接続</tspan></text>
+<rect x="340" y="120" width="280" height="190" rx="12" fill="#e7eef2" stroke="#bed0c2" stroke-width="1.5"/>
+<text x="360" y="161" font-size="24" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="360" dy="0.00">AI機能の担当</tspan></text>
+<text x="360" y="204" font-size="22" font-weight="400" fill="#173c2c" text-anchor="start"><tspan x="360" dy="0.00">入力条件と処理</tspan><tspan x="360" dy="31.24">採用・未評価の結果</tspan><tspan x="360" dy="31.24">評価資料と運用手順</tspan></text>
+<rect x="648" y="120" width="280" height="190" rx="12" fill="#e6f0e2" stroke="#bed0c2" stroke-width="1.5"/>
+<text x="668" y="161" font-size="24" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="668" dy="0.00">事業の責任者</tspan></text>
+<text x="668" y="204" font-size="22" font-weight="400" fill="#173c2c" text-anchor="start"><tspan x="668" dy="0.00">対象用途と合格条件</tspan><tspan x="668" dy="31.24">データ利用と保存方針</tspan><tspan x="668" dy="31.24">公開・変更の判断</tspan></text>
+<text x="32" y="358" font-size="25" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="32" dy="0.00">接続前に合意する6項目</tspan></text>
+<rect x="32" y="385" width="280" height="80" rx="12" fill="#ffffff" stroke="#bed0c2" stroke-width="1.5"/>
+<text x="52" y="434" font-size="25" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="52" dy="0.00">入力</tspan></text>
+<rect x="340" y="385" width="280" height="80" rx="12" fill="#ffffff" stroke="#bed0c2" stroke-width="1.5"/>
+<text x="360" y="434" font-size="25" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="360" dy="0.00">受付</tspan></text>
+<rect x="648" y="385" width="280" height="80" rx="12" fill="#ffffff" stroke="#bed0c2" stroke-width="1.5"/>
+<text x="668" y="434" font-size="25" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="668" dy="0.00">結果</tspan></text>
+<rect x="32" y="489" width="280" height="80" rx="12" fill="#ffffff" stroke="#bed0c2" stroke-width="1.5"/>
+<text x="52" y="538" font-size="25" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="52" dy="0.00">失敗</tspan></text>
+<rect x="340" y="489" width="280" height="80" rx="12" fill="#ffffff" stroke="#bed0c2" stroke-width="1.5"/>
+<text x="360" y="538" font-size="25" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="360" dy="0.00">保存と削除</tspan></text>
+<rect x="648" y="489" width="280" height="80" rx="12" fill="#ffffff" stroke="#bed0c2" stroke-width="1.5"/>
+<text x="668" y="538" font-size="25" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="668" dy="0.00">変更</tspan></text>
+<text x="32" y="623" font-size="21" font-weight="400" fill="#4b6557" text-anchor="start"><tspan x="32" dy="0.00">各項目を、仕様・担当者・確認方法のセットで残す。</tspan></text>
+</g>
+</svg>

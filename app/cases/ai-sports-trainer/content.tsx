@@ -138,6 +138,21 @@ export function CaseStudyContent() {
 
     <section className="section"><div className="wrap editorial-grid"><p className="section-label"><span className="mono">10 /</span> 確認できる成果と次の改善</p><div><h2 className="section-title">公開して終わりにしない。使われ方から、学び続ける。</h2><div className="body-copy" style={{marginTop:25}}><p>iOS・Androidの公開アプリとして、動画分析からフィードバック、練習支援までを提供しています。企画から継続運用まで、ひとつのプロダクトを自社で担っていることが、この事例の実績です。</p><p>ユーザー評価や利用状況をもとに、分析結果の説明、分析不能時の対応、画面の導線、待ち時間とコストを見直しています。モデルや機能の変更時にも、評価と改善を継続します。</p><p>この事例は自社プロダクトのものであり、法人顧客への導入実績ではありません。個別の開発相談では、ここでの設計・運用経験を、対象の課題や条件に合わせてご説明します。</p></div><div className="evidence-links"><a href={site.appStore} target="_blank" rel="noopener noreferrer" className="text-link">App Storeで確認 <ArrowUpRight size={16} aria-hidden="true" /><span className="sr-only">（新しいタブ）</span></a><a href={site.googlePlay} target="_blank" rel="noopener noreferrer" className="text-link">Google Playで確認 <ArrowUpRight size={16} aria-hidden="true" /><span className="sr-only">（新しいタブ）</span></a></div></div></div></section>
 
+    <section className="section" style={{paddingTop:0}} aria-labelledby="case-design-guides">
+      <div className="wrap editorial-grid">
+        <p className="section-label">開発を検討している方へ</p>
+        <div>
+          <h2 id="case-design-guides" className="section-title">自社の開発条件に置き換える。</h2>
+          <p className="body-copy" style={{marginTop:20}}>事例で紹介した設計を、既存サービスへの接続、利用枠、評価と検収の判断に分けて解説しています。</p>
+          <ul className="evidence-links" style={{marginTop:20, listStyle:"none", padding:0}}>
+            <li><Link href="/insights/existing-app-ai-integration" className="text-link" data-track="insight_click" data-location="case" data-guide="existing-app-ai-integration">既存アプリとの接続・責任分担 <ArrowRight size={16} aria-hidden="true" /></Link></li>
+            <li><Link href="/insights/ai-app-subscription-design" className="text-link" data-track="insight_click" data-location="case" data-guide="ai-app-subscription-design">失敗時の利用枠・課金・推論原価 <ArrowRight size={16} aria-hidden="true" /></Link></li>
+            <li><Link href="/insights/image-ai-evaluation-data" className="text-link" data-track="insight_click" data-location="case" data-guide="image-ai-evaluation-data">評価データと検収条件 <ArrowRight size={16} aria-hidden="true" /></Link></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <section className="section" style={{paddingTop:0}}><div className="wrap"><div className="cta-panel"><p className="eyebrow">この経験を、あなたのサービスへ。</p><h2 style={{marginTop:18}}>既存のアプリに、運用できる画像・動画AIを。</h2><p>動画解析・姿勢推定・AIフィードバックの組み込み、会員・課金・利用枠との接続、品質と原価の設計まで。いまのサービスと、追加したい機能からご相談いただけます。</p><Link href="/ai-development/video-analysis?service=sports-ai#contact" className="button button-primary" data-track="cta_click" data-location="case" data-service="sports-ai">動画解析AIの組み込みを相談する（無料） <ArrowUpRight size={20} aria-hidden="true" /></Link><div style={{marginTop:14}}><Link href="/ai-development/ai-app-development?service=ai-improvement#contact" className="text-link" data-track="cta_click" data-location="case" data-service="ai-improvement">既存サービスへのAI機能追加を相談する <ArrowRight size={18} aria-hidden="true" /></Link></div><div style={{marginTop:14}}><Link href="/demos/ai-sports-trainer" className="text-link" data-track="demo_click" data-location="case">実画面デモで開発の流れを見る <ArrowUpRight size={18} aria-hidden="true" /></Link></div><div style={{marginTop:14}}><Link href="/ai-development" className="text-link" data-track="cta_click" data-location="case">AI・新サービス開発の全体像を見る <ArrowRight size={18} aria-hidden="true" /></Link></div><div style={{marginTop:14}}><Link href="/ai-development?service=advisory#contact" className="text-link" data-track="cta_click" data-location="case" data-service="advisory">用途が決まっていない段階で相談する <ArrowRight size={18} aria-hidden="true" /></Link></div><div style={{marginTop:14}}><Link href="/sports-dx" className="text-link">自治体・競技団体の実証支援 <ArrowRight size={18} aria-hidden="true" /></Link></div></div></div></section>
   </main></>
 }

@@ -182,10 +182,11 @@ export default function AiAppDevelopmentPage() {
         eyebrow="AI FEATURES FOR EXISTING APPS"
         headline="今のサービスに、使えるAI機能を。"
         body="既存の会員・課金・画面を活かして、画像・動画AI機能を追加。新規のWeb・iOS・Androidアプリ開発にも対応します。"
-        primaryLabel="無料で開発相談する"
+        primaryLabel="AI機能の開発範囲を相談する"
         primaryService="ai-improvement"
         secondary={{ label: "既存サービスへの組み込み方を見る", href: "#integration" }}
-        note="初回相談無料・全国オンライン対応"
+        proofLine={<><strong>自社AIアプリの開発・継続運用</strong><span>／</span><Link href="/cases/ai-sports-trainer" data-track="case_study_click" data-location="hero">品質・課金・原価の設計事例</Link></>}
+        note="初回の適合確認・概算は無料。データ検証・詳細設計は範囲と費用を合意して実施します。"
         visual={
           <figure className={styles.stage} aria-label="自社AIアプリの画面">
             <div className={styles.stageHead}><span>FIRST-PARTY PRODUCTS</span><strong>自社企画・開発・運用</strong></div>

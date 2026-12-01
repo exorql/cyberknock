@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="970" viewBox="0 0 360 970" role="img">
+<title>同じ実演課題で候補企業を比べる</title><desc>比較用の5つの課題。試していない項目は未確認として残す。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#50765c"/></marker></defs>
+<rect width="360" height="970" fill="#ffffff"/>
+<g font-family="Noto Sans CJK JP,Noto Sans JP,sans-serif">
+<text x="16" y="36" font-size="23" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="16" dy="0.00">同じ実演課題で</tspan><tspan x="16" dy="32.00">候補企業を比べる</tspan></text>
+<text x="16" y="94" font-size="17" font-weight="400" fill="#4b6557" text-anchor="start"><tspan x="16" dy="0.00">録画アップロード型の比較例</tspan></text>
+<rect x="16" y="136" width="328" height="147" rx="12" fill="#e6f0e2" stroke="#bed0c2" stroke-width="1.5"/>
+<text x="32" y="166" font-size="20" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="32" dy="0.00">1. 正常な動画</tspan></text>
+<text x="32" y="201" font-size="18" font-weight="400" fill="#173c2c" text-anchor="start"><tspan x="32" dy="0.00">根拠の時刻・フレーム</tspan></text>
+<text x="32" y="240" font-size="18" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="32" dy="0.00">何を見て評価したか</tspan></text>
+<rect x="16" y="295" width="328" height="147" rx="12" fill="#ffffff" stroke="#bed0c2" stroke-width="1.5"/>
+<text x="32" y="325" font-size="20" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="32" dy="0.00">2. 体の一部が隠れる</tspan></text>
+<text x="32" y="360" font-size="18" font-weight="400" fill="#173c2c" text-anchor="start"><tspan x="32" dy="0.00">未評価と撮り直し案内</tspan></text>
+<text x="32" y="399" font-size="18" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="32" dy="0.00">見えない項目を採点しない</tspan></text>
+<rect x="16" y="454" width="328" height="147" rx="12" fill="#e6f0e2" stroke="#bed0c2" stroke-width="1.5"/>
+<text x="32" y="484" font-size="20" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="32" dy="0.00">3. 似た動作・対象外</tspan></text>
+<text x="32" y="519" font-size="18" font-weight="400" fill="#173c2c" text-anchor="start"><tspan x="32" dy="0.00">採用・保留・対象外の区別</tspan></text>
+<text x="32" y="558" font-size="18" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="32" dy="0.00">対象外を成功に混ぜない</tspan></text>
+<rect x="16" y="613" width="328" height="147" rx="12" fill="#ffffff" stroke="#bed0c2" stroke-width="1.5"/>
+<text x="32" y="643" font-size="20" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="32" dy="0.00">4. 処理途中の中断</tspan></text>
+<text x="32" y="678" font-size="18" font-weight="400" fill="#173c2c" text-anchor="start"><tspan x="32" dy="0.00">受付番号・状態確認・消費</tspan></text>
+<text x="32" y="717" font-size="18" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="32" dy="0.00">二重処理を防げるか</tspan></text>
+<rect x="16" y="772" width="328" height="147" rx="12" fill="#e6f0e2" stroke="#bed0c2" stroke-width="1.5"/>
+<text x="32" y="802" font-size="20" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="32" dy="0.00">5. 方式の変更</tspan></text>
+<text x="32" y="837" font-size="18" font-weight="400" fill="#173c2c" text-anchor="start"><tspan x="32" dy="0.00">同じ評価セットで比較</tspan></text>
+<text x="32" y="876" font-size="18" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="32" dy="0.00">重大な誤りと保留も比べる</tspan></text>
+<text x="16" y="956" font-size="17" font-weight="400" fill="#4b6557" text-anchor="start"><tspan x="16" dy="0.00">検証範囲・費用は事前に合意。</tspan></text>
+</g>
+</svg>

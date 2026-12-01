@@ -14,14 +14,14 @@ const lastSignificantUpdate = {
   businessAutomation: "2026-11-29",
   businessSystems: "2026-11-29",
   sportsDx: "2026-11-12", // canonical domain and linked content updated
-  aiDevelopment: "2026-11-30", // Area copy and partner delivery model
-  aiAppDevelopment: "2026-11-30", // Existing app/SaaS integration as primary scope
-  aiVideoAnalysis: "2026-11-30", // Pose API vs service, AI coaching, latency/cost
-  aiImageRecognition: "2026-11-30", // Classification/report flow, field photo validation
+  aiDevelopment: "2026-12-01", // Inquiry scope and evidence paths
+  aiAppDevelopment: "2026-12-01", // Inquiry scope and evidence paths
+  aiVideoAnalysis: "2026-12-01", // Inquiry scope and evidence paths
+  aiImageRecognition: "2026-12-01", // Inquiry scope and evidence paths
   mvpDevelopment: "2026-11-29", // Specialist page launched
   aiQualityEvaluation: "2026-11-29", // evaluation guide, no review offer
   growthWeb: "2026-11-23", // Cyber Knock Growth Web service LP launched
-  caseStudy: "2026-11-30", // Processing design, billing, cost and reuse sections
+  caseStudy: "2026-12-01", // Inquiry scope and evidence paths
   security: "2026-11-12", // canonical domain updated
   privacy: "2026-11-23", // Growth Web LP and demo data handling disclosure added
 } as const
@@ -31,7 +31,7 @@ const insightLastSignificantUpdate: Record<string, string> = {
   "ai-development-outsourcing-guide": "2026-11-29",
   "ai-poc-process-evaluation": "2026-11-29",
   "ai-video-analysis-poc-cost": "2026-11-29",
-  "ai-video-analysis-development-request": "2026-11-30",
+  "ai-video-analysis-development-request": "2026-12-01",
   "excel-systemization-cost": "2026-11-29",
   "business-automation-cost": "2026-11-29",
   "order-entry-automation": "2026-11-29",
@@ -39,12 +39,13 @@ const insightLastSignificantUpdate: Record<string, string> = {
   "ai-app-development-cost": "2026-11-29",
   "image-recognition-ai-development-cost": "2026-11-29",
   "mvp-development-cost": "2026-11-29",
-  "existing-app-ai-integration": "2026-11-30",
+  "existing-app-ai-integration": "2026-12-01",
   "ai-app-running-cost": "2026-11-30",
   "mvp-scope-validation": "2026-11-29",
-  "ai-app-subscription-design": "2026-11-30",
-  "image-ai-evaluation-data": "2026-11-30",
+  "ai-app-subscription-design": "2026-12-01",
+  "image-ai-evaluation-data": "2026-12-01",
   "ai-coaching-app-development": "2026-11-30",
+  "ai-build-buy-outsource-comparison": "2026-12-01",
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -118,7 +119,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/insights`,
-      lastModified: new Date("2026-11-29"),
+      lastModified: new Date("2026-12-01"),
       changeFrequency: "monthly",
       priority: 0.7,
     },

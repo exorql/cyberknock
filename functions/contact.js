@@ -4,6 +4,8 @@ const MAX_BODY_BYTES = 24_000;
 const LIMITS = { name: 100, email: 254, company: 200, message: 5_000 };
 const BUDGETS = new Set(["", "undecided", "under_50", "50_100", "100_300", "300_500", "over_500"]);
 const SERVICES = new Set(["", "business-automation", "business-systems", "sports-ai", "product", "ai-improvement", "advisory", "sports-dx", "other"]);
+const PROJECT_STAGES = new Set(["", "planning", "validation", "development", "operating"]);
+const DISCOVERY_SOURCES = new Set(["", "search", "ai_assistant", "zenn", "qiita", "github", "product", "referral", "other"]);
 // Optional, fixed consultation-link context. Never infer acquisition or accept a raw URL.
 const GUIDE_LABELS = Object.freeze({
   "ai-development-outsourcing-guide": "AI開発会社の選び方と費用",
@@ -23,6 +25,7 @@ const GUIDE_LABELS = Object.freeze({
   "ai-app-subscription-design": "AIアプリのサブスクリプション設計",
   "image-ai-evaluation-data": "画像AI開発で必要な評価データと検収基準",
   "ai-coaching-app-development": "AIコーチング機能の開発",
+  "ai-build-buy-outsource-comparison": "AI機能の内製・既製API・外注の比較",
 });
 // Allowed contact pages per guide. The first entry is the primary page; any further entry is an
 // explicit legacy page that already-published deep links still use. Never a wildcard.
@@ -44,6 +47,7 @@ const GUIDE_SOURCES = Object.freeze({
   "ai-app-subscription-design": Object.freeze(["ai_app_development"]),
   "image-ai-evaluation-data": Object.freeze(["ai_image_recognition"]),
   "ai-coaching-app-development": Object.freeze(["ai_video_analysis"]),
+  "ai-build-buy-outsource-comparison": Object.freeze(["ai_app_development"]),
 });
 const isKnownGuide = value => typeof value === "string" && Object.hasOwn(GUIDE_LABELS, value) && Object.hasOwn(GUIDE_SOURCES, value);
 const isGuideForSource = (value, source) => isKnownGuide(value) && typeof source === "string" && GUIDE_SOURCES[value].includes(source);
@@ -51,6 +55,8 @@ const SOURCES = new Set(["home", "business_automation", "business_systems", "spo
 const BUDGET_LABELS = { undecided: "相談して決めたい", under_50: "50万円未満", "50_100": "50〜100万円", "100_300": "100〜300万円", "300_500": "300〜500万円", over_500: "500万円以上" };
 const SOURCE_LABELS = { business_automation: "業務自動化の相談ページ", business_systems: "業務システムの相談ページ", home: "ホーム", sports_dx: "スポーツDX", case_study: "アプリ事例", security: "セキュリティ", privacy: "プライバシー", ai_development: "AI・プロダクト開発の受託相談", ai_app_development: "AIアプリ開発の相談ページ", ai_video_analysis: "動画解析AI開発の相談ページ", ai_image_recognition: "画像認識AI開発の相談ページ", mvp_development: "MVP開発の相談ページ", other: "その他" };
 const SERVICE_LABELS = { "business-automation": "AI導入・業務自動化", "business-systems": "業務システム開発", "sports-ai": "画像・動画解析AI", product: "Web・モバイルプロダクト開発", "ai-improvement": "AI機能の追加・改修", advisory: "開発顧問・技術支援", "sports-dx": "スポーツDX・AI実証", other: "相談しながら整理したい" };
+const PROJECT_STAGE_LABELS = { planning: "企画・方式を検討中", validation: "技術検証・試作中", development: "開発中・公開準備中", operating: "既存サービスを運用中" };
+const DISCOVERY_SOURCE_LABELS = { search: "検索エンジン", ai_assistant: "AI検索・生成AIの回答", zenn: "Zenn", qiita: "Qiita", github: "GitHub", product: "Cyber Knockの自社アプリ", referral: "知人・取引先からの紹介", other: "その他" };
 
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -97,7 +103,7 @@ export function validateContact(input) {
   if (!data.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email) || data.email.length > LIMITS.email) errors.email = "有効なメールアドレスを入力してください。";
   if (!data.message) errors.message = "ご相談内容を入力してください。";
   if (input.privacy !== true) errors.privacy = "プライバシーポリシーへの同意が必要です。";
-  for (const [key, values] of [["budget", BUDGETS], ["service", SERVICES]]) {
+  for (const [key, values] of [["budget", BUDGETS], ["service", SERVICES], ["projectStage", PROJECT_STAGES], ["discoverySource", DISCOVERY_SOURCES]]) {
     const value = input[key] === undefined ? "" : input[key];
     if (typeof value !== "string" || !values.has(value)) errors[key] = "選択肢から選んでください。";
     else data[key] = value;
@@ -112,7 +118,9 @@ export function buildSlackPayload(data) {
   const characters = Array.from(data.message);
   const guideLine = isGuideForSource(data.guide, data.source)
     ? "\n相談リンクのガイド: " + GUIDE_LABELS[data.guide] + " (" + data.guide + ")" : "";
-  const sections = [details + guideLine];
+  // A declared discovery source is not analytics attribution or a qualified opportunity.
+  const qualification = `\n現在の段階: ${PROJECT_STAGE_LABELS[data.projectStage] || "未選択"}\n知ったきっかけ（本人申告）: ${DISCOVERY_SOURCE_LABELS[data.discoverySource] || "未選択・不明"}`;
+  const sections = [details + guideLine + qualification];
   for (let index = 0; index < characters.length; index += 2_500) {
     sections.push(`${index === 0 ? "ご相談内容:\n" : "（続き）\n"}${characters.slice(index, index + 2_500).join("")}`);
   }

@@ -127,3 +127,28 @@ test('non-POST method is rejected by the Cloudflare entry point', async () => {
   assert.equal(response.status, 405);
   assert.equal(response.headers.get('allow'), 'POST');
 });
+
+test('optional intake context preserves old requests and labels self-reported discovery without qualifying it', async () => {
+  const legacy = validateContact(valid).data;
+  assert.equal(legacy.projectStage, '');
+  assert.equal(legacy.discoverySource, '');
+  const upstream = stub();
+  const response = await handleContact(request({ ...valid, projectStage: 'operating', discoverySource: 'zenn', source: 'ai_app_development' }), env, upstream.fetch);
+  assert.equal(response.status, 200);
+  assert.equal(upstream.calls.length, 1);
+  const text = JSON.parse(upstream.calls[0][1].body).blocks[0].text.text;
+  assert.match(text, /現在の段階: 既存サービスを運用中/);
+  assert.match(text, /知ったきっかけ（本人申告）: Zenn/);
+  assert.doesNotMatch(text, /有効商談|受注済み/);
+});
+
+test('intake context rejects forged or identifying choices and cannot send them upstream', async () => {
+  const upstream = stub();
+  for (const key of ['projectStage', 'discoverySource']) {
+    for (const value of ['private@example.test', '__proto__', 'constructor', ['zenn'], {}, null]) {
+      const response = await handleContact(request({ ...valid, [key]: value }), env, upstream.fetch);
+      assert.equal(response.status, 400);
+    }
+  }
+  assert.equal(upstream.calls.length, 0);
+});

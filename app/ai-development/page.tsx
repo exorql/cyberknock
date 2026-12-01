@@ -96,7 +96,7 @@ const consultationShortcuts = [
   },
   {
     service: "advisory",
-    label: "要件整理・技術壁打ちから相談する",
+    label: "AI技術顧問・開発判断を相談する",
   },
 ] as const
 
@@ -705,6 +705,10 @@ export default function AiDevelopmentPage() {
                 </li>
               </ul>
               <div className={styles.contactAside}>
+                初回は対応範囲と次の確認事項を文章でお返しし、必要に応じて打ち合わせを設定します。個別のコード調査・データ検証・詳細設計は、範囲と費用の合意後に進めます。
+                <br />
+                <Link href="/insights/ai-build-buy-outsource-comparison" className="subtle-link" data-track="insight_click" data-location="contact" data-guide="ai-build-buy-outsource-comparison">内製・既製API・外注の判断材料を読む <ArrowRight size={16} aria-hidden="true" /></Link>
+                <br />
                 データの受け渡しが必要な場合は、NDA（秘密保持契約）および安全な共有・削除手順を先に確認します。
                 <br />
                 <Link href="/security" className="subtle-link">

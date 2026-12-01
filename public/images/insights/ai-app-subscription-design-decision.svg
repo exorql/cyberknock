@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="660" viewBox="0 0 960 660" role="img">
+<title>利用枠は確定か返却を一度だけ行う</title><desc>受付で利用枠を予約する設計例。結果不明は照会し、消費確定と予約返却を二重実行しない。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#50765c"/></marker></defs>
+<rect width="960" height="660" fill="#ffffff"/>
+<g font-family="Noto Sans CJK JP,Noto Sans JP,sans-serif">
+<text x="32" y="53" font-size="32" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="32" dy="0.00">利用枠は、確定か返却を一度だけ行う</tspan></text>
+<text x="32" y="87" font-size="21" font-weight="400" fill="#4b6557" text-anchor="start"><tspan x="32" dy="0.00">購入の状態と、AI処理の状態を分けて照合する</tspan></text>
+<rect x="32" y="120" width="264" height="145" rx="12" fill="#e6f0e2" stroke="#bed0c2" stroke-width="1.5"/>
+<text x="50" y="155" font-size="25" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="50" dy="0.00">受付・予約</tspan></text>
+<text x="50" y="192" font-size="20" font-weight="400" fill="#173c2c" text-anchor="start"><tspan x="50" dy="0.00">会員・期間・依頼を固定</tspan><tspan x="50" dy="28.00">残り回数から予約する</tspan></text>
+<rect x="348" y="120" width="264" height="145" rx="12" fill="#e7eef2" stroke="#bed0c2" stroke-width="1.5"/>
+<text x="366" y="155" font-size="25" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="366" dy="0.00">処理中</tspan></text>
+<text x="366" y="192" font-size="20" font-weight="400" fill="#173c2c" text-anchor="start"><tspan x="366" dy="0.00">受付番号で</tspan><tspan x="366" dy="28.00">同じ依頼を追跡する</tspan></text>
+<rect x="664" y="120" width="264" height="145" rx="12" fill="#ffffff" stroke="#bed0c2" stroke-width="1.5"/>
+<text x="682" y="155" font-size="25" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="682" dy="0.00">結果不明</tspan></text>
+<text x="682" y="192" font-size="20" font-weight="400" fill="#173c2c" text-anchor="start"><tspan x="682" dy="0.00">正本を照会して調査</tspan><tspan x="682" dy="28.00">タイムアウトで失敗と即</tspan><tspan x="682" dy="28.00">断しない</tspan></text>
+<path d="M296 192 L344 192" fill="none" stroke="#50765c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M612 192 L660 192" fill="none" stroke="#50765c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M796 265 L796 305 L480 305 L480 269" fill="none" stroke="#50765c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<path d="M480 265 L480 354 L300 354 L300 393" fill="none" stroke="#50765c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M480 354 L660 354 L660 393" fill="none" stroke="#50765c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="160" y="398" width="280" height="151" rx="12" fill="#e6f0e2" stroke="#bed0c2" stroke-width="1.5"/>
+<text x="180" y="440" font-size="26" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="180" dy="0.00">消費を確定</tspan></text>
+<text x="180" y="483" font-size="22" font-weight="400" fill="#173c2c" text-anchor="start"><tspan x="180" dy="0.00">使える結果が</tspan><tspan x="180" dy="31.24">確定した場合</tspan></text>
+<rect x="520" y="398" width="280" height="151" rx="12" fill="#fff1d9" stroke="#bed0c2" stroke-width="1.5"/>
+<text x="540" y="440" font-size="26" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="540" dy="0.00">元の予約へ返却</tspan></text>
+<text x="540" y="483" font-size="22" font-weight="400" fill="#173c2c" text-anchor="start"><tspan x="540" dy="0.00">失敗・条件外で</tspan><tspan x="540" dy="31.24">終了した場合</tspan></text>
+<text x="32" y="608" font-size="21" font-weight="400" fill="#4b6557" text-anchor="start"><tspan x="32" dy="0.00">一つの依頼で「消費済み」と「返却済み」を同時に成立させない。</tspan></text>
+</g>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" role="img">
+<title>開発体制と技術方式を分ける</title><desc>誰が作るかと、既製APIか独自処理かは別の選択。4つの組み合わせで役割を比較する。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#50765c"/></marker></defs>
+<rect width="960" height="680" fill="#ffffff"/>
+<g font-family="Noto Sans CJK JP,Noto Sans JP,sans-serif">
+<text x="32" y="53" font-size="32" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="32" dy="0.00">開発体制と技術方式を分ける</tspan></text>
+<text x="32" y="87" font-size="21" font-weight="400" fill="#4b6557" text-anchor="start"><tspan x="32" dy="0.00">「誰が作るか」と「何を使うか」は別々の判断</tspan></text>
+<text x="352" y="140" font-size="25" font-weight="700" fill="#173c2c" text-anchor="middle"><tspan x="352" dy="0.00">既製API・SDK</tspan></text>
+<text x="740" y="140" font-size="25" font-weight="700" fill="#173c2c" text-anchor="middle"><tspan x="740" dy="0.00">独自処理・モデル</tspan></text>
+<text x="32" y="243" font-size="24" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="32" dy="0.00">自社で</tspan><tspan x="32" dy="34.08">開発する</tspan></text>
+<text x="32" y="433" font-size="24" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="32" dy="0.00">専門会社へ</tspan><tspan x="32" dy="34.08">外注する</tspan></text>
+<rect x="176" y="170" width="352" height="170" rx="12" fill="#e6f0e2" stroke="#bed0c2" stroke-width="1.5"/>
+<text x="196" y="210" font-size="23" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="196" dy="0.00">既存チームで組み込む</tspan></text>
+<text x="196" y="256" font-size="21" font-weight="400" fill="#173c2c" text-anchor="start"><tspan x="196" dy="0.00">接続・評価・運用を</tspan><tspan x="196" dy="31.00">自社で担当する</tspan></text>
+<rect x="564" y="170" width="352" height="170" rx="12" fill="#e7eef2" stroke="#bed0c2" stroke-width="1.5"/>
+<text x="584" y="210" font-size="23" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="584" dy="0.00">自社で開発・改善する</tspan></text>
+<text x="584" y="256" font-size="21" font-weight="400" fill="#173c2c" text-anchor="start"><tspan x="584" dy="0.00">固有データと継続的な</tspan><tspan x="584" dy="31.00">開発・評価体制が必要</tspan></text>
+<rect x="176" y="360" width="352" height="170" rx="12" fill="#e6f0e2" stroke="#bed0c2" stroke-width="1.5"/>
+<text x="196" y="400" font-size="23" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="196" dy="0.00">専門部分を外部に任せる</tspan></text>
+<text x="196" y="446" font-size="21" font-weight="400" fill="#173c2c" text-anchor="start"><tspan x="196" dy="0.00">既存アプリの担当は自社</tspan><tspan x="196" dy="31.00">画像・動画AIの設計を補う</tspan></text>
+<rect x="564" y="360" width="352" height="170" rx="12" fill="#e7eef2" stroke="#bed0c2" stroke-width="1.5"/>
+<text x="584" y="400" font-size="23" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="584" dy="0.00">必要な独自部分を委託</tspan></text>
+<text x="584" y="446" font-size="21" font-weight="400" fill="#173c2c" text-anchor="start"><tspan x="584" dy="0.00">既製技術で満たせない条件と</tspan><tspan x="584" dy="31.00">受入・引継ぎ範囲を合意する</tspan></text>
+<text x="32" y="586" font-size="22" font-weight="400" fill="#4b6557" text-anchor="start"><tspan x="32" dy="0.00">どの組み合わせでも、業務の正解・予算・公開の判断は発注側が担う。</tspan></text>
+</g>
+</svg>

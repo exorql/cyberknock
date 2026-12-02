@@ -231,7 +231,7 @@ test("new commercial guides cite dated primary sources and separate assumptions 
     for (const source of article.sources) {
       assert.match(source.url, /^https:\/\//)
       // Sources are re-verified when an article is materially revised; the date records that check.
-      assert.match(source.retrieved, /^2026-11-(29|30)$/)
+      assert.match(source.retrieved, /^(2026-11-(29|30)|2026-12-01)$/)
       assert.ok(source.note.length > 10)
     }
     assert.ok(article.relatedSlugs && article.relatedSlugs.length >= 1 && article.relatedSlugs.length <= 3, article.slug)
@@ -251,8 +251,14 @@ test("specialist hero copy is compact and CI gates every specialist route", () =
     const hero = read(file).split("<SpecialistHero")[1].split("visual={")[0]
     assert.ok([...specialistPages[id].h1].length <= 14, id)
     assert.ok([...hero.match(/body="([^"]+)"/)[1]].length <= 65, id)
-    assert.match(hero, /primaryLabel="無料で開発相談する"/)
-    assert.match(hero, /note="初回相談無料・全国オンライン対応"/)
+    if (id === "mvp-development") {
+      assert.match(hero, /primaryLabel="無料で開発相談する"/)
+      assert.match(hero, /note="初回相談無料・全国オンライン対応"/)
+    } else {
+      assert.match(hero, /primaryLabel="[^"]+開発範囲を相談する"/)
+      assert.match(hero, /初回の適合確認・概算は無料/)
+      assert.match(hero, /データ検証・詳細設計は範囲と費用を合意/)
+    }
   }
   const audit = read("scripts/audit-lighthouse.mjs")
   for (const id of specialistPageIds) assert.ok(audit.includes("'"+specialistPages[id].path+"'"), id)

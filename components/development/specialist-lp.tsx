@@ -296,6 +296,12 @@ export function SpecialistContact({ id, code, heading, lead, points }: ContactPr
           <ul className={styles.contactList}>
             {points.map((point) => <li key={point}><Check size={16} aria-hidden="true" /><span>{point}</span></li>)}
           </ul>
+          {id !== "mvp-development" && <div className={styles.consultationScope}>
+            <h3>初回は、進める範囲の確認から</h3>
+            <p>用途・現在の構成・希望時期をもとに、対応範囲と次の確認事項を文章でお返しします。必要に応じて打ち合わせを設定します。</p>
+            <p>個別のデータ検証・コード調査・詳細設計は、実施範囲と費用の合意後に着手します。小さく始める場合も、成果物と検収条件を決めます。</p>
+            <Link href="/ai-development?service=advisory#contact" className="subtle-link" data-track="cta_click" data-location="contact" data-service="advisory">実装前の判断を、AI技術顧問として相談する <ArrowRight size={15} aria-hidden="true" /></Link>
+          </div>}
           <div className={styles.contactAside}>
             実データの受け渡しが必要になった段階で、NDA（秘密保持契約）、保管・削除の手順と費用を合意します。
             <br />

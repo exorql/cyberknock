@@ -41,6 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: origin + url,
       siteName: "Cyber Knock",
       locale: "ja_JP",
+      modifiedTime: article.updatedAt,
       images: [{ url: "/images/og/cyberknock-b2b.png", width: 1200, height: 630, alt: fullTitle }],
     },
     twitter: {
@@ -65,6 +66,7 @@ export default async function InsightPage({ params }: Props) {
     {
       "@context": "https://schema.org", "@type": "Article",
       headline: article.title, description: article.description, inLanguage: "ja-JP", mainEntityOfPage: url,
+      ...(article.updatedAt ? { dateModified: article.updatedAt } : {}),
       author: { "@type": "Organization", name: "Cyber Knock", url: origin },
       publisher: { "@type": "Organization", name: "Cyber Knock", url: origin },
     },
@@ -99,7 +101,10 @@ export default async function InsightPage({ params }: Props) {
             <p className={styles.eyebrow}>{article.eyebrow}</p>
             <h1>{titleMain}{titleSub && <span className={styles.titleSub}>{titleSub}</span>}</h1>
             <p className={styles.lead}>{article.lead}</p>
-            <p className={styles.updated}>対象：{isDevelopmentSource(consultation.source) ? "AI開発・新サービス開発の発注を検討する事業責任者・担当者" : "経営者・業務改善の担当者"}</p>
+            <p className={styles.updated}>
+              対象：{isDevelopmentSource(consultation.source) ? "AI開発・新サービス開発の発注を検討する事業責任者・担当者" : "経営者・業務改善の担当者"}
+              {article.updatedAt && <span className={styles.updatedTime}>最終更新：<time dateTime={article.updatedAt}>{article.updatedAt.replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$1年$2月$3日")}</time></span>}
+            </p>
           </div>
         </header>
 
@@ -141,6 +146,15 @@ export default async function InsightPage({ params }: Props) {
               <section className={styles.bodySection} aria-labelledby={`section-title-${index + 1}`} id={`section-${index + 1}`} key={section.heading}>
                 <h2 id={`section-title-${index + 1}`}>{section.heading}</h2>
                 {section.paragraphs.map(p => <p key={p}>{p}</p>)}
+                {section.figure && (
+                  <figure className={styles.articleFigure}>
+                    <picture>
+                      <source media="(max-width: 1100px)" srcSet={section.figure.mobile.src} width={section.figure.mobile.width} height={section.figure.mobile.height} />
+                      <img src={section.figure.src} width={section.figure.width} height={section.figure.height} alt={section.figure.alt} loading="lazy" decoding="async" />
+                    </picture>
+                    <figcaption>{section.figure.caption}</figcaption>
+                  </figure>
+                )}
                 {section.table && (
                   <div className={styles.tableScroll} tabIndex={0} role="region" aria-label={`${section.heading}の比較表`}>
                     <table>
@@ -150,7 +164,7 @@ export default async function InsightPage({ params }: Props) {
                   </div>
                 )}
                 {section.bullets && <ul className={styles.checklist}>{section.bullets.map(value => <li key={value}>{value}</li>)}</ul>}
-                {section.link && <Link className={styles.sectionLink} href={section.link.href}>{section.link.label}</Link>}
+                {section.link && <Link className={styles.sectionLink} href={section.link.href} {...(section.link.href.includes("#contact") ? { "data-track": "cta_click", "data-location": "content", "data-guide": consultation.guide, "data-service": consultation.service } : section.link.href.startsWith("/insights/") ? { "data-track": "insight_click", "data-location": "content", "data-guide": section.link.href.slice("/insights/".length) } : {})}>{section.link.label}</Link>}
               </section>
             ))}
 

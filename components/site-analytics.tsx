@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation"
 import {
   analyticsEvents,
   buildSafePageLocation,
+  destinationPageForHref,
   initializeGtagDataLayer,
   isProductionAnalyticsHost,
   pageCategory,
@@ -80,6 +81,7 @@ export function SiteAnalytics() {
       const target = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-track]") : null
       const name = target?.dataset.track
       if (!target || !name || !analyticsEvents.includes(name as AnalyticsEvent)) return
+      const link = target.closest<HTMLAnchorElement>("a[href]")
       trackEvent(name as AnalyticsEvent, {
         location: target.dataset.location,
         service: target.dataset.service,
@@ -88,6 +90,7 @@ export function SiteAnalytics() {
         video_id: target.dataset.videoId,
         video_duration: target.dataset.videoDuration,
         placement: target.dataset.placement,
+        destination_page: link ? destinationPageForHref(link.href, window.location.origin) : undefined,
       })
     }
     document.addEventListener("click", click)

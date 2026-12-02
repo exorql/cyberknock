@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="760" viewBox="0 0 960 760" role="img">
+<title>誤検出は分母を分けて評価する</title><desc>ラベル確定済み100件、保留なしの架空例。適合率と偽陽性率を区別する。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#50765c"/></marker></defs>
+<rect width="960" height="760" fill="#ffffff"/>
+<g font-family="Noto Sans CJK JP,Noto Sans JP,sans-serif">
+<text x="32" y="53" font-size="32" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="32" dy="0.00">誤検出は、分母を分けて評価する</tspan></text>
+<text x="32" y="87" font-size="21" font-weight="400" fill="#4b6557" text-anchor="start"><tspan x="32" dy="0.00">ラベル確定済み100件・保留なしという架空の計算例</tspan></text>
+<text x="385" y="132" font-size="24" font-weight="700" fill="#173c2c" text-anchor="middle"><tspan x="385" dy="0.00">AI あり</tspan></text>
+<text x="735" y="132" font-size="24" font-weight="700" fill="#173c2c" text-anchor="middle"><tspan x="735" dy="0.00">AI なし</tspan></text>
+<text x="32" y="231" font-size="24" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="32" dy="0.00">正解</tspan><tspan x="32" dy="34.08">あり</tspan></text>
+<text x="32" y="403" font-size="24" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="32" dy="0.00">正解</tspan><tspan x="32" dy="34.08">なし</tspan></text>
+<rect x="220" y="160" width="330" height="152" rx="12" fill="#e6f0e2" stroke="#bed0c2" stroke-width="1.5"/>
+<text x="385" y="232" font-size="54" font-weight="700" fill="#173c2c" text-anchor="middle"><tspan x="385" dy="0.00">32</tspan></text>
+<text x="385" y="276" font-size="24" font-weight="700" fill="#173c2c" text-anchor="middle"><tspan x="385" dy="0.00">真陽性</tspan></text>
+<rect x="570" y="160" width="330" height="152" rx="12" fill="#fff1d9" stroke="#bed0c2" stroke-width="1.5"/>
+<text x="735" y="232" font-size="54" font-weight="700" fill="#173c2c" text-anchor="middle"><tspan x="735" dy="0.00">8</tspan></text>
+<text x="735" y="276" font-size="24" font-weight="700" fill="#173c2c" text-anchor="middle"><tspan x="735" dy="0.00">偽陰性</tspan></text>
+<rect x="220" y="332" width="330" height="152" rx="12" fill="#fff1d9" stroke="#bed0c2" stroke-width="1.5"/>
+<text x="385" y="404" font-size="54" font-weight="700" fill="#173c2c" text-anchor="middle"><tspan x="385" dy="0.00">6</tspan></text>
+<text x="385" y="448" font-size="24" font-weight="700" fill="#173c2c" text-anchor="middle"><tspan x="385" dy="0.00">偽陽性</tspan></text>
+<rect x="570" y="332" width="330" height="152" rx="12" fill="#e6f0e2" stroke="#bed0c2" stroke-width="1.5"/>
+<text x="735" y="404" font-size="54" font-weight="700" fill="#173c2c" text-anchor="middle"><tspan x="735" dy="0.00">54</tspan></text>
+<text x="735" y="448" font-size="24" font-weight="700" fill="#173c2c" text-anchor="middle"><tspan x="735" dy="0.00">真陰性</tspan></text>
+<rect x="32" y="520" width="432" height="118" rx="12" fill="#ffffff" stroke="#bed0c2" stroke-width="1.5"/>
+<text x="52" y="554" font-size="23" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="52" dy="0.00">適合率：AI陽性が分母</tspan></text>
+<text x="52" y="603" font-size="25" font-weight="400" fill="#173c2c" text-anchor="start"><tspan x="52" dy="0.00">32 ÷ (32 + 6) ≈ 84.2%</tspan></text>
+<rect x="496" y="520" width="432" height="118" rx="12" fill="#ffffff" stroke="#bed0c2" stroke-width="1.5"/>
+<text x="516" y="554" font-size="23" font-weight="700" fill="#173c2c" text-anchor="start"><tspan x="516" dy="0.00">偽陽性率：正解陰性が分母</tspan></text>
+<text x="516" y="603" font-size="25" font-weight="400" fill="#173c2c" text-anchor="start"><tspan x="516" dy="0.00">6 ÷ (6 + 54) = 10.0%</tspan></text>
+<text x="32" y="684" font-size="21" font-weight="400" fill="#4b6557" text-anchor="start"><tspan x="32" dy="0.00">100件は必要件数の推奨ではなく、Cyber Knockの測定精度でもない。</tspan></text>
+<text x="32" y="723" font-size="21" font-weight="400" fill="#4b6557" text-anchor="start"><tspan x="32" dy="0.00">保留がある場合は、正解ラベル別に件数を示す。</tspan></text>
+</g>
+</svg>

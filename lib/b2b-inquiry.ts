@@ -108,6 +108,14 @@ export const guideConsultations = {
     heading: "公開後に何を確かめるか、先に決めましょう。",
     lead: "試してもらう顧客、中心機能、判断したいこと（使われるか、続くか、支払うか）を分かる範囲でお知らせください。",
   },
+  "ai-build-buy-outsource-comparison": {
+    source: "ai_app_development", path: "/ai-development/ai-app-development",
+    label: "AI機能の内製・既製API・外注の比較",
+    service: "ai-improvement",
+    cta: "AI機能の分担・実装範囲を相談する（無料）",
+    heading: "自社で持つ範囲と、専門部分の分担を整理します。",
+    lead: "現在の開発体制、追加したい機能、既製APIで満たせない条件を分かる範囲でお知らせください。方式の選定と、運用まで含めた責任分担から相談できます。",
+  },
 } as const
 
 export type B2BGuide = keyof typeof guideConsultations

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   buildSafePageLocation,
+  destinationPageForHref,
   initializeGtagDataLayer,
   pageCategory,
   safeAnalyticsParams,
@@ -190,4 +191,23 @@ test('attribution referrer and safe UTM parameters attach only to initial page_v
     delete global.window;
     delete global.document;
   }
+});
+
+test('technical links retain bounded attribution and strip identifiers and duplicate values', () => {
+  const clean = '?utm_source=zenn&utm_medium=referral&utm_campaign=technical_202612&utm_content=observability';
+  assert.equal(sanitizeUtmQuery(clean + '&email=private@example.test&utm_term=private'), clean);
+  assert.equal(sanitizeUtmQuery('?utm_source=qiita&utm_content=quota_ledger'), '?utm_source=qiita&utm_content=quota_ledger');
+  assert.equal(sanitizeUtmQuery('?utm_source=zenn&utm_source=zenn&utm_content=private@example.test'), '');
+  assert.equal(buildSafePageLocation('insight_ai_build_buy', '?private=secret'), 'https://cyberknock.jp/insights/ai-build-buy-outsource-comparison');
+});
+
+test('internal destination measures the LP category without accepting external or private URLs', () => {
+  const origin = 'https://cyberknock.jp';
+  assert.equal(destinationPageForHref('/ai-development/ai-app-development?guide=existing-app-ai-integration&email=private@example.test#contact', origin), 'ai_app_development');
+  assert.equal(destinationPageForHref('/insights/ai-build-buy-outsource-comparison', origin), 'insight_ai_build_buy');
+  for (const href of ['https://zenn.dev/example', 'javascript:alert(1)', '//evil.example/ai-development', 'https://user:pass@cyberknock.jp/ai-development', '/private-client', 'x'.repeat(2049)]) {
+    assert.equal(destinationPageForHref(href, origin), undefined);
+  }
+  assert.deepEqual(safeAnalyticsParams({ destination_page: '/ai-development?email=private@example.test' }), {});
+  assert.deepEqual(safeAnalyticsParams({ destination_page: 'ai_video_analysis', discoverySource: 'zenn', projectStage: 'operating' }), { destination_page: 'ai_video_analysis' });
 });

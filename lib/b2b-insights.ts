@@ -1,4 +1,5 @@
 import { videoAnalysisRequestGuide } from "./b2b-video-analysis-procurement.ts"
+import { aiProcurementComparisonGuide } from "./b2b-ai-procurement-comparison.ts"
 import { operationsInsights } from "./b2b-operations-insights.ts"
 import { developmentInsights } from "./b2b-development-insights.ts"
 import { developmentStage } from "./ai-development-pricing.ts"
@@ -9,10 +10,20 @@ export type InsightSection = {
   bullets?: string[]
   link?: { href: string; label: string }
   table?: { headings: [string, string, string]; rows: [string, string, string][] }
+  figure?: {
+    src: string
+    width: number
+    height: number
+    mobile: { src: string; width: number; height: number }
+    alt: string
+    caption: string
+  }
 }
 export type InsightSource = { label: string; url: string; retrieved: string; note: string }
 export type InsightArticle = {
   slug: string
+  /** Date of a material editorial revision; not an inferred publication date. */
+  updatedAt?: string
   title: string
   description: string
   eyebrow: string
@@ -394,6 +405,7 @@ export const insights: InsightArticle[] = [
 
   videoAnalysisRequestGuide,
   ...developmentInsights,
+  aiProcurementComparisonGuide,
   ...operationsInsights,
 ] as const
 

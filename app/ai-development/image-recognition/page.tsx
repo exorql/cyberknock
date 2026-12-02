@@ -142,9 +142,10 @@ export default function ImageRecognitionPage() {
         eyebrow="IMAGE RECOGNITION DEVELOPMENT"
         headline="写真を、確認済みの記録とレポートへ。"
         body="写真からの情報抽出・分類から、人の確認、記録・レポート作成、既存システムとの連携まで開発します。"
-        primaryLabel="無料で開発相談する"
+        primaryLabel="画像AIの開発範囲を相談する"
         secondary={{ label: "公開中のアプリ画面を見る", href: "#proof" }}
-        note="初回相談無料・全国オンライン対応"
+        proofLine={<><strong>自社AIアプリの画像分析・継続運用</strong><span>／</span><Link href="/insights/image-ai-evaluation-data" data-track="insight_click" data-location="hero" data-guide="image-ai-evaluation-data">評価データ・検収条件の決め方</Link></>}
+        note="初回の適合確認・概算は無料。データ検証・詳細設計は範囲と費用を合意して実施します。"
         visual={
           <figure className={styles.stage} aria-label="画像AIを使う自社アプリの紹介画像">
             <div className={styles.stageHead}><span>FIRST-PARTY PRODUCT</span><strong>コレステAI（自社開発）</strong></div>

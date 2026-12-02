@@ -125,9 +125,10 @@ export default function VideoAnalysisPage() {
         eyebrow="VIDEO ANALYSIS DEVELOPMENT"
         headline="動画から、次の練習や作業につながる分析へ。"
         body="姿勢推定・動作解析からAIフィードバック、履歴表示まで。既存のアプリや業務システムへの組み込みを支援します。"
-        primaryLabel="無料で開発相談する"
+        primaryLabel="動画解析の開発範囲を相談する"
         secondary={{ label: "25秒の実デモを見る", href: "#demo" }}
-        note="初回相談無料・全国オンライン対応"
+        proofLine={<><strong>自社動画AIアプリを開発・継続運用</strong><span>／</span><Link href="/cases/ai-sports-trainer" data-track="case_study_click" data-location="hero">分析不能・品質評価・運用の設計事例</Link></>}
+        note="初回の適合確認・概算は無料。データ検証・詳細設計は範囲と費用を合意して実施します。"
         visual={
           <figure className={styles.stage} aria-label="動画解析アプリの実画面">
             <div className={styles.stageHead}><span>ACTUAL SCREENS</span><strong>AIスポーツトレーナー（自社開発）</strong></div>

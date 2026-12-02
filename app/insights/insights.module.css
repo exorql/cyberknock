@@ -9,6 +9,7 @@
 .indexHero h1 { font-size:clamp(40px,5.8vw,78px); }
 .lead { font-size:clamp(15px,1.4vw,18px); line-height:1.95; color:#d7e3d5; max-width:845px; }
 .updated { font-size:12px; color:#b1c8bd; margin-top:25px !important; }
+.updatedTime { display:block; margin-top:8px; }
 .articleGrid { display:grid; grid-template-columns:minmax(0,240px) minmax(0,1fr); align-items:start; gap:clamp(28px,6vw,92px); padding-block:72px 96px; max-width:1200px; }
 .side { position:sticky; top:102px; min-width:0; }
 .side nav { display:grid; gap:0; border-top:2px solid #abc8b5; padding-top:12px; }
@@ -28,6 +29,13 @@
 .bodySection { scroll-margin-top:110px; margin-top:55px; }
 .bodySection h2 { font-size:clamp(23px,2.5vw,30px); line-height:1.45; letter-spacing:-.025em; border-bottom:1px solid #bacbbd; padding-bottom:19px; margin-bottom:23px; }
 .bodySection > p { font-size:15px; line-height:2.1; color:#345145; margin-bottom:20px; }
+.articleFigure { margin:28px 0; border:1px solid #c7d6cb; border-radius:12px; overflow:hidden; background:#fff; }
+.articleFigure picture { display:block; }
+.articleFigure img { display:block; width:100%; height:auto; }
+.articleFigure figcaption { padding:16px 20px; color:#345145; background:#eef3eb; font-size:13px; line-height:1.85; }
+@media (max-width:1100px) {
+  .articleFigure picture { max-width:440px; margin-inline:auto; }
+}
 .checklist { margin:25px 0 0 !important; padding:21px 27px 21px 43px; border-radius:13px; background:#ecf0e9; color:#2c513d; display:grid; gap:11px; line-height:1.8; font-size:14px; }
 .sectionLink { display:inline-block; margin-top:12px; color:#166143; font-size:14px; font-weight:700; line-height:1.7; text-decoration:underline; text-underline-offset:4px; }
 .checklist li::marker { color:#4a925f; }

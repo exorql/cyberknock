@@ -1,11 +1,5 @@
-import type { InsightArticle, InsightSource } from "./b2b-insights"
+import type { InsightArticle } from "./b2b-insights"
 
-const mediapipePose: InsightSource = {
-  label: "Google AI Edge「MediaPipe Pose Landmarker」",
-  url: "https://developers.google.com/edge/mediapipe/solutions/vision/pose_landmarker",
-  retrieved: "2026-11-30",
-  note: "画像・動画・カメラ映像から、1人あたり33点の身体の位置と各点の可視性を出力する。検出する人数の上限は設定で指定する。",
-}
 
 /**
  * 「動画解析AIの開発を依頼する」という発注意図に答える独立ガイド。
@@ -13,9 +7,10 @@ const mediapipePose: InsightSource = {
  * 実績の根拠は公開中の自社アプリと実画面デモに限定する。
  */
 export const videoAnalysisRequestGuide: InsightArticle = {
+  updatedAt: "2026-12-01",
   slug: "ai-video-analysis-development-request",
-  title: "AI動画解析システム開発の依頼ガイド｜要件・精度評価・発注手順",
-  description: "AI動画解析システムの受託開発を検討する企業向けに、人物追跡・姿勢推定・場面抽出・AIフィードバックの違い、動画条件、品質の段階別の評価、既存サービスへの組み込みとPoC・本番実装の依頼範囲を整理します。",
+  title: "動画解析AIの開発会社・外注先の選び方｜要件と精度評価をそろえる",
+  description: "動画解析AIの開発会社・外注先を比較する発注ガイド。撮影条件、姿勢推定と動作評価、同じ実演課題、検収の分母、納品物と既存アプリ連携の範囲を整理します。",
   eyebrow: "VIDEO AI DEVELOPMENT / 発注担当者向け",
   lead: "「動画をAIで分析したい」だけでは、開発会社に依頼する機能も、検証で合格とする条件も決まりません。人を追跡するのか、関節の動きを測るのか、特定場面を切り出すのかで必要な技術と評価方法が違うためです。AI動画解析システムの開発を外注する前に、発注側が確認したいことを具体例で整理します。",
   summary: [
@@ -127,6 +122,105 @@ export const videoAnalysisRequestGuide: InsightArticle = {
       ],
       link: { href: "/cases/ai-sports-trainer#quality-evaluation", label: "自社アプリの技術事例で、分析結果を利用者に表示する判断を読む" },
     },
+    {
+      "heading": "8. 候補企業には同じ実演課題を渡す",
+      "paragraphs": [
+        "開発会社を比較する場合は、既存の営業デモの見栄えだけで決めず、自社で必要な一つの出力に対し、同じ条件の確認を依頼します。映像は共有の権限があるものを使い、実データでの検証を依頼する範囲と費用は先に合意します。無償の提案段階で本格的な検証作業を要求する必要はありません。",
+        "次の比較表は、録画アップロード型の動作フィードバックを想定した課題例です。高得点の会社を自動選定する表ではなく、発注できる条件と未確認の部分をあぶり出すために使います。まだ試していない項目は「未確認」と記載します。"
+      ],
+      "table": {
+        "headings": [
+          "比較する場面",
+          "見せてもらう結果",
+          "発注判断に使う質問"
+        ],
+        "rows": [
+          [
+            "正常な入力",
+            "対象動作、時刻、根拠となるフレーム、コメント",
+            "どの情報からこの評価になったか説明できるか"
+          ],
+          [
+            "体が一部隠れた入力",
+            "未評価項目と、利用者への撮り直し案内",
+            "見えない項目を推測で採点していないか"
+          ],
+          [
+            "似た動作と対象外",
+            "採用、保留、対象外の違い",
+            "対象外を成功件数に含めていないか"
+          ],
+          [
+            "処理途中の中断",
+            "受付番号、状態確認、再処理と消費の扱い",
+            "同じ依頼が二重に解析・課金されないか"
+          ],
+          [
+            "方式の変更",
+            "同じ評価セットで変更前後の結果を比較",
+            "成功率だけでなく重大誤りと保留も示せるか"
+          ]
+        ]
+      },
+      "figure": {
+        "src": "/images/insights/ai-video-analysis-development-request-decision.svg",
+        "width": 960,
+        "height": 650,
+        "mobile": {
+          "src": "/images/insights/ai-video-analysis-development-request-decision-mobile.svg",
+          "width": 360,
+          "height": 970
+        },
+        "alt": "正常・遮蔽・対象外・中断・方式変更の5条件で動画解析AIの外注先を比べる実演課題",
+        "caption": "録画アップロード型の動作フィードバックを想定した比較例です。共有できる素材と検証範囲・費用を合意し、試していない項目は未確認として残します。"
+      }
+    },
+    {
+      "heading": "9. 比較表には本開発へ移る条件も記載する",
+      "paragraphs": [
+        "技術検証に進む前に、その結果がどのような状態なら本開発を見積もれるかを整理します。たとえば、撮影条件を制限する、人の確認を残す、対象種目を減らすことで事業として成立する場合があります。どの制限なら受け入れられるかは、発注側が判断します。",
+        "納品物として求めたいのは、結果だけでなく、評価した入力の一覧、方式と設定の版、失敗の分類、使える条件と使えない条件、次段階に残る作業です。試作で使った技術が本番でもそのまま利用できるか、依存ライブラリやAPIの商用利用条件を含めて確認します。"
+      ],
+      "table": {
+        "headings": [
+          "比べる範囲",
+          "見積書で明らかにする項目",
+          "本開発前に残る判断"
+        ],
+        "rows": [
+          [
+            "解析と評価",
+            "入力条件、評価単位、正解作成、比較方式、納品資料",
+            "合格・条件付き・見送りと、その根拠"
+          ],
+          [
+            "アプリへの接続",
+            "入力、会員、結果表示、履歴、利用枠の担当",
+            "既存チームとの接続仕様と検証環境"
+          ],
+          [
+            "運用",
+            "障害調査、モデル更新、再評価、問い合わせ窓口",
+            "対応時間、追加作業、データの削除"
+          ],
+          [
+            "契約と引継ぎ",
+            "成果物の利用権、共通部品の扱い、第三者サービス",
+            "他社へ移管する際に受け取れる資料"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "動画解析AIの検証・開発範囲を相談する",
+      "paragraphs": [
+        "どんな映像から何を取り出し、誰が結果を使うのかをお知らせください。撮影条件、欲しい出力、既存アプリとの接続をもとに、先に検証する項目と本開発の範囲を整理します。実際の動画を共有する前に、必要な取り決めと検証費用を合意します。"
+      ],
+      "link": {
+        "href": "/ai-development/video-analysis?service=sports-ai&guide=ai-video-analysis-development-request#contact",
+        "label": "動画解析AIの検証・開発を相談する"
+      }
+    },
   ],
   faqs: [
     {
@@ -157,5 +251,12 @@ export const videoAnalysisRequestGuide: InsightArticle = {
     { label: "AIスポーツトレーナーの開発・継続運用事例", href: "/cases/ai-sports-trainer" },
   ],
   relatedSlugs: ["ai-video-analysis-poc-cost", "ai-coaching-app-development", "existing-app-ai-integration"],
-  sources: [mediapipePose],
+  sources: [
+    {
+      "label": "Google AI Edge「MediaPipe Pose Landmarker」",
+      "url": "https://developers.google.com/edge/mediapipe/solutions/vision/pose_landmarker",
+      "retrieved": "2026-12-01",
+      "note": "画像・動画・カメラ映像から、1人あたり33点の身体の位置と各点の可視性を出力する。検出する人数の上限は設定で指定する。"
+    }
+  ],
 }

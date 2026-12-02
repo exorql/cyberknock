@@ -55,6 +55,7 @@ const allowedValues: Record<string, readonly string[]> = {
     "overview", "ai-development-outsourcing-guide", "ai-poc-process-evaluation", "ai-video-analysis-poc-cost", "ai-video-analysis-development-request", "excel-systemization-cost", "business-automation-cost", "order-entry-automation", "ai-adoption-cost",
     "ai-app-development-cost", "image-recognition-ai-development-cost", "mvp-development-cost", "existing-app-ai-integration", "ai-app-running-cost", "mvp-scope-validation",
     "ai-app-subscription-design", "image-ai-evaluation-data", "ai-coaching-app-development",
+    "ai-build-buy-outsource-comparison",
   ],
   source: [
     "home", "business_automation", "business_systems", "sports_dx", "case_study", "security", "privacy", "ai_development", "growth_web",
@@ -67,6 +68,7 @@ const allowedValues: Record<string, readonly string[]> = {
     "ai_app_development", "ai_video_analysis", "ai_image_recognition", "mvp_development",
     "insight_ai_app_cost", "insight_image_ai_cost", "insight_mvp_cost", "insight_ai_integration", "insight_ai_running_cost", "insight_mvp_scope",
     "insight_ai_subscription", "insight_image_ai_evaluation", "insight_ai_coaching",
+    "insight_ai_build_buy",
     "other",
   ],
   error_type: ["validation", "network", "server", "timeout", "rate_limit", "configuration", "unknown"],
@@ -110,12 +112,12 @@ const allowedValues: Record<string, readonly string[]> = {
 
 const siteOrigin = "https://cyberknock.jp"
 const allowedUtmKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_content"] as const
-// Only campaign values actually used by our published operator links are retained.
+// Fixed operator and technical-article link vocabulary; never raw campaign text.
 const allowedUtmValues: Record<(typeof allowedUtmKeys)[number], readonly string[]> = {
-  utm_source: ["ai_sportstrainer", "choleste_coach"],
+  utm_source: ["ai_sportstrainer", "choleste_coach", "zenn", "qiita"],
   utm_medium: ["referral"],
-  utm_campaign: ["operator_credit"],
-  utm_content: [],
+  utm_campaign: ["operator_credit", "technical_202612"],
+  utm_content: ["observability", "quota_ledger", "pose_feedback"],
 }
 const publicHostPattern = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/
 const disallowedReferrerSuffixes = [".cyberknock.jp", ".pages.dev", ".localhost", ".local", ".internal", ".invalid", ".test", ".example"]
@@ -211,6 +213,7 @@ const safePagePaths: Record<string, string> = {
   insight_ai_subscription: "/insights/ai-app-subscription-design",
   insight_image_ai_evaluation: "/insights/image-ai-evaluation-data",
   insight_ai_coaching: "/insights/ai-coaching-app-development",
+  insight_ai_build_buy: "/insights/ai-build-buy-outsource-comparison",
   ai_demo: "/demos/ai-sports-trainer",
   business_automation: "/services/business-automation",
   business_systems: "/services/business-systems",
@@ -257,6 +260,7 @@ export function pageCategory(path: string): string {
     "/insights/ai-app-subscription-design": "insight_ai_subscription",
     "/insights/image-ai-evaluation-data": "insight_image_ai_evaluation",
     "/insights/ai-coaching-app-development": "insight_ai_coaching",
+    "/insights/ai-build-buy-outsource-comparison": "insight_ai_build_buy",
     "/demos/ai-sports-trainer": "ai_demo",
     "/services/business-automation": "business_automation",
     "/services/business-systems": "business_systems",
@@ -278,7 +282,21 @@ export function safeAnalyticsParams(params: Record<string, unknown> = {}): Recor
   for (const [key, values] of Object.entries(allowedValues)) {
     if (typeof params[key] === "string" && values.includes(params[key])) safe[key] = params[key]
   }
+  if (typeof params.destination_page === "string" && allowedValues.page.includes(params.destination_page)) {
+    safe.destination_page = params.destination_page
+  }
   return safe
+}
+
+/** Measure a known internal destination without sending link text, a URL or its query. */
+export function destinationPageForHref(href: string, origin: string): string | undefined {
+  if (href.length > 2048) return undefined
+  try {
+    const destination = new URL(href, origin)
+    if (destination.origin !== new URL(origin).origin || destination.username || destination.password) return undefined
+    const page = pageCategory(destination.pathname)
+    return page === "other" ? undefined : page
+  } catch { return undefined }
 }
 
 type GtagQueueWindow = {

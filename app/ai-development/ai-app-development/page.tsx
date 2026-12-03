@@ -291,7 +291,7 @@ export default function AiAppDevelopmentPage() {
         </article>
         <article className={styles.proof}>
           <div>
-            <div className={styles.proofTop}><span>PRODUCT 02 / 写真 → 整理 → 記録・振り返り</span><small>iOS・Web 公開中</small></div>
+            <div className={styles.proofTop}><span>PRODUCT 02 / 写真 → 整理 → 記録・振り返り</span><small>iOS・Android・Web 公開中</small></div>
             <h3>コレステAI</h3>
             <div className={styles.prose}>
               <p>食事の写真や健康診断の数値を扱い、食事と生活習慣の振り返りを支援するアプリです。画像と数値の入力を整理して保存し、利用者が見返せる形にしています。</p>
@@ -301,6 +301,7 @@ export default function AiAppDevelopmentPage() {
               <a className="text-link" href={site.cholesteUrl} target="_blank" rel="noopener">コレステAI公式サイト <ArrowUpRight size={17} aria-hidden="true" /><span className="sr-only">（新しいタブ）</span></a>
               <div className={styles.storeRow}>
                 <a href={site.cholesteAppStore} target="_blank" rel="noopener noreferrer" data-track="store_click" data-location="case_study" data-store="app_store">App Store <ArrowUpRight size={14} aria-hidden="true" /><span className="sr-only">（新しいタブ）</span></a>
+                <a href={site.cholesteGooglePlay} target="_blank" rel="noopener noreferrer" data-track="store_click" data-location="case_study" data-store="google_play">Google Play <ArrowUpRight size={14} aria-hidden="true" /><span className="sr-only">（新しいタブ）</span></a>
               </div>
             </div>
           </div>

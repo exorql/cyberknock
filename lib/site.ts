@@ -5,6 +5,7 @@ export const site = {
   googlePlay: "https://play.google.com/store/apps/details?id=com.harutowatanabe.mealier",
   cholesteUrl: "https://choleste-coach.com",
   cholesteAppStore: "https://apps.apple.com/jp/app/id6756923850",
+  cholesteGooglePlay: "https://play.google.com/store/apps/details?id=com.harutowatanabe.ldlcoach",
 }
 export const services = [
   { id: "sports-ai", number: "01", title: "画像・動画解析AI", audience: "写真や映像を扱うサービス・業務の責任者", question: "写真や映像を、サービスや業務の価値に変えたい。", description: "撮影条件や対象を踏まえて、AIが判断する範囲から設計。読み取った結果を、利用者や担当者が確認して使える機能までつなぎます。", scope: "実現性の確認 / 評価基準 / AI解析基盤 / 確認画面", deliverable: "検証結果、解析API、画像・動画解析機能", link: "/ai-development/video-analysis", linkText: "動画解析AIの開発" },

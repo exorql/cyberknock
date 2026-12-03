@@ -86,7 +86,7 @@ const organizationJsonLd = {
       "@id": "https://choleste-coach.com/#app",
       name: "コレステAI（コレステAIコーチ）",
       applicationCategory: "HealthApplication",
-      operatingSystem: "iOS",
+      operatingSystem: "iOS, Android",
       url: "https://choleste-coach.com",
       creator: organizationRef,
       publisher: organizationRef,

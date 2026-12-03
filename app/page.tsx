@@ -54,7 +54,7 @@ export default function Home() {
         </div>
         <figcaption className={styles.stageCaption}>
           <span><strong>AIスポーツトレーナー</strong>動画のAI分析　iOS / Android</span>
-          <span><strong>コレステAI</strong>食事画像のAI解析　iOS / Web</span>
+          <span><strong>コレステAI</strong>食事画像のAI解析　iOS / Android / Web</span>
         </figcaption>
       </figure>
     </div>
@@ -107,13 +107,13 @@ export default function Home() {
 
       <article className={styles.product} aria-labelledby="product-choleste">
         <div className={styles.productCopy}>
-          <p className={styles.productMeta}><span className="mono">PRODUCT 02</span>iOS / Web　公開・運用中</p>
+          <p className={styles.productMeta}><span className="mono">PRODUCT 02</span>iOS / Android / Web　公開・運用中</p>
           <h3 id="product-choleste">コレステAI</h3>
           <p className={styles.productLead}>食事の写真から、脂質バランスの振り返りへ。</p>
           <p>食事の写真や健康診断の結果をマルチモーダルAIで読み取り、生活習慣の振り返りを支援するアプリです。出力の検証や安全な表現の制御、課金、公開後の集客改善まで自社で続けています。</p>
-          <ul className={styles.productTags} aria-label="主な技術と担当範囲"><li>画像のAI解析</li><li>出力の検証と安全設計</li><li>iOS・Web</li><li>課金・集客改善</li></ul>
+          <ul className={styles.productTags} aria-label="主な技術と担当範囲"><li>画像のAI解析</li><li>出力の検証と安全設計</li><li>iOS・Android・Web</li><li>課金・集客改善</li></ul>
           <div className={styles.productLinks}><Link href="/ai-development#proof-choleste-ai" className="button button-primary" data-track="case_study_click" data-location="case_study">AI開発での取り組みを見る <ArrowUpRight size={20} aria-hidden="true" /></Link><a href={site.cholesteUrl} target="_blank" rel="noopener" className="text-link">公式サイト <ArrowUpRight size={18} aria-hidden="true" /><span className="sr-only">（新しいタブ）</span></a></div>
-          <p className={styles.storeLinks}><span>公開アプリを確認</span><a href={site.cholesteAppStore} target="_blank" rel="noopener noreferrer" data-track="store_click" data-location="case_study" data-store="app_store">App Store <ArrowUpRight size={14} aria-hidden="true" /><span className="sr-only">（新しいタブ）</span></a></p>
+          <p className={styles.storeLinks}><span>公開アプリを確認</span><a href={site.cholesteAppStore} target="_blank" rel="noopener noreferrer" data-track="store_click" data-location="case_study" data-store="app_store">App Store <ArrowUpRight size={14} aria-hidden="true" /><span className="sr-only">（新しいタブ）</span></a><a href={site.cholesteGooglePlay} target="_blank" rel="noopener noreferrer" data-track="store_click" data-location="case_study" data-store="google_play">Google Play <ArrowUpRight size={14} aria-hidden="true" /><span className="sr-only">（新しいタブ）</span></a></p>
         </div>
         <figure className={styles.gallery}>
           <ul aria-label="コレステAIのApp Store掲載画像" tabIndex={0}>

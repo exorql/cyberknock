@@ -194,11 +194,15 @@ export default function MvpDevelopmentPage() {
           </article>
           <article className={`${styles.proof} ${styles.proofCompact}`}>
             <div>
-              <div className={styles.proofTop}><span>PRODUCT 02</span><small>iOS・Web</small></div>
+              <div className={styles.proofTop}><span>PRODUCT 02</span><small>iOS・Android・Web</small></div>
               <h3>コレステAI</h3>
               <div className={styles.prose}><p>食事の写真や検査の数値を記録し、生活習慣の振り返りを支援するアプリ。サブスクリプション課金と公開後の改善まで運用しています。</p></div>
               <div className={styles.linkStack}>
                 <a className="text-link" href={site.cholesteUrl} target="_blank" rel="noopener">公式サイト <ArrowUpRight size={17} aria-hidden="true" /><span className="sr-only">（新しいタブ）</span></a>
+                <div className={styles.storeRow}>
+                  <a href={site.cholesteAppStore} target="_blank" rel="noopener noreferrer" data-track="store_click" data-location="case_study" data-store="app_store">App Store <ArrowUpRight size={14} aria-hidden="true" /><span className="sr-only">（新しいタブ）</span></a>
+                  <a href={site.cholesteGooglePlay} target="_blank" rel="noopener noreferrer" data-track="store_click" data-location="case_study" data-store="google_play">Google Play <ArrowUpRight size={14} aria-hidden="true" /><span className="sr-only">（新しいタブ）</span></a>
+                </div>
               </div>
             </div>
             <ul className={styles.proofMedia} style={{ ["--cols" as string]: 1 }}>

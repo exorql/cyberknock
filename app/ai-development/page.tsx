@@ -370,11 +370,11 @@ export default function AiDevelopmentPage() {
                 <div className={styles.proofSummaryMain}>
                   <div className={styles.proofCardTop}>
                     <span>REPRESENTATIVE PRODUCT 02 / マルチモーダルAI・ヘルスケア領域</span>
-                    <small>iOS / Web 公開・運用中</small>
+                    <small>iOS / Android / Web 公開・運用中</small>
                   </div>
                   <h3>コレステAI（自社企画・開発・運用）</h3>
                   <p>
-                    食事写真や健康診断結果の画像をマルチモーダルLLMで解析し、脂質バランスや生活習慣の振り返りを支援する商用iOSアプリおよびWebメディアです。企画設計・モバイル実装から、構造化JSON出力検証、安全表現の制御、サブスク課金、公開後のSEO・CRO運用改善まで自社で継続しています。
+                    食事写真や健康診断結果の画像をマルチモーダルLLMで解析し、脂質バランスや生活習慣の振り返りを支援する商用iOS・AndroidアプリおよびWebメディアです。企画設計・モバイル実装から、構造化JSON出力検証、安全表現の制御、サブスク課金、公開後のSEO・CRO運用改善まで自社で継続しています。
                   </p>
                   <ul className={styles.proofPoints}>
                     <li>
@@ -431,6 +431,17 @@ export default function AiDevelopmentPage() {
                       data-store="app_store"
                     >
                       App Store <ArrowUpRight size={14} aria-hidden="true" />
+                      <span className="sr-only">（新しいタブ）</span>
+                    </a>
+                    <a
+                      href={site.cholesteGooglePlay}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-track="store_click"
+                      data-location="ai_development"
+                      data-store="google_play"
+                    >
+                      Google Play <ArrowUpRight size={14} aria-hidden="true" />
                       <span className="sr-only">（新しいタブ）</span>
                     </a>
                   </div>

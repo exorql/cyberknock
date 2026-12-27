@@ -42,7 +42,7 @@ export const metadata: Metadata = {
  * [確認済] 分析結果: Firestore に保存。TTL なし。動画削除時に videoUrl が null 化されるのみ
  * [確認済] 外部AI: Vertex AI Gemini（Google Cloud）。動画ファイル + ユーザーコンテキストを送信
  * [確認済] 学習利用: Vertex AI API 利用。Google の規約上、API 経由の顧客データはモデル学習に使用されない
- * [確認済] ユーザー削除: セルフサービス削除 API は未実装。問い合わせ経由で手動対応
+ * アカウント削除: mealier-pro の AccountSettingsScreen に削除手続きがある（2026-12-27 origin/main 確認）。削除処理の全件・本番稼働保証は別途検証。
  * [確認済] 管理者削除: cleanup-orphans スクリプトで孤立ファイルの一括削除が可能
  * [確認済] 未成年者: 保護者同意の専用フローは未実装。推奨ベース
  * [確認済] インシデント: Slack 通知あり（prompt_injection / rate_limit / app_check_failure 検知）
@@ -221,7 +221,7 @@ export default function SecurityPage() {
               <ul>
                 {[
                   "動画データ：無料プランでは一定期間後に自動削除されます",
-                  "アカウントおよび関連データの削除を希望される場合は、お問い合わせフォームよりご連絡ください。運営側で対応します",
+                  "アカウントの削除はアプリ内の退会手続きから行えます。退会後のデータはアプリのプライバシーポリシーに従って取り扱います。手続きが難しい場合はお問い合わせフォームからご連絡ください",
                 ].map((item) => (
                   <li key={item}>
                     {item}

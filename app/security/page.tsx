@@ -42,7 +42,7 @@ export const metadata: Metadata = {
  * [確認済] 分析結果: Firestore に保存。TTL なし。動画削除時に videoUrl が null 化されるのみ
  * [確認済] 外部AI: Vertex AI Gemini（Google Cloud）。動画ファイル + ユーザーコンテキストを送信
  * [確認済] 学習利用: Vertex AI API 利用。Google の規約上、API 経由の顧客データはモデル学習に使用されない
- * [確認済] ユーザー削除: セルフサービス削除 API は未実装。問い合わせ経由で手動対応
+ * アカウント削除: mealier-pro の AccountSettingsScreen に削除手続きがある（2026-12-27 origin/main 確認）。削除処理の全件・本番稼働保証は別途検証。
  * [確認済] 管理者削除: cleanup-orphans スクリプトで孤立ファイルの一括削除が可能
  * [確認済] 未成年者: 保護者同意の専用フローは未実装。推奨ベース
  * [確認済] インシデント: Slack 通知あり（prompt_injection / rate_limit / app_check_failure 検知）
@@ -91,7 +91,7 @@ export default function SecurityPage() {
             <div className="info-note">
               <p className="section-label">実証・受託開発をご検討の方へ</p>
               <p>実証・受託開発では、目的・閲覧権限・保存期間・外部AIへ送る範囲を開始前に整理します。</p>
-              <p>以下は、自社サービス「AIスポーツトレーナー」を中心とした現在の取り扱い方針です。ご依頼いただく開発では、対象データや運用に合わせて要件を確認します。</p>
+              <p>以下は、自社サービス「AIスポーツトレーナー」を中心とした取り扱い方針です。詳細は同サービスの利用規約・プライバシーポリシーをご確認ください。ご依頼いただく開発では、対象データや運用に合わせて要件を確認します。</p>
               <Link href="/?service=sports-ai#contact" className="text-link">開発時のデータ要件について相談する <span aria-hidden="true">↗</span></Link>
             </div>
           </div>
@@ -124,7 +124,8 @@ export default function SecurityPage() {
                 {[
                   "サービスの提供・機能の実現",
                   "AI分析結果の生成・ユーザーへの提示",
-                  "サービス品質の確認・改善",
+                  "サービス品質の確認・改善（不具合調査、分析精度の評価、プロンプト・アルゴリズムの改善等）",
+                  "AIモデルの開発・評価・学習（下記の利用条件を満たす場合）",
                   "ユーザーからの問い合わせへの対応",
                 ].map((item) => (
                   <li key={item}>
@@ -133,15 +134,14 @@ export default function SecurityPage() {
                 ))}
               </ul>
               <p>
-                上記以外の目的（広告配信・第三者への販売等）でのデータ利用は行いません。
+                AIモデルの開発・評価・学習については、下記の利用条件に従います。動画を広告配信や第三者への販売に利用することはありません。
               </p>
             </section>
 
             <section aria-labelledby="video">
               <h2 id="video">動画データの取り扱い</h2>
               <p>
-                ユーザーがアップロードした動画は、AI分析の目的でのみ処理します。
-                動画データは第三者に提供・販売しません。
+                ユーザーがアップロードした動画は、サービス内の分析、再生および関連機能の提供に必要な範囲で処理します。品質改善・AIモデルの開発・評価・学習には、同サービスの利用規約・プライバシーポリシーおよび下記の条件に従って利用する場合があります。動画を第三者に販売することはありません。外部処理の委託については下記をご確認ください。
               </p>
               <p>
                 動画はGoogle Cloud上のストレージ（Firebase Cloud Storage）に保存されます。
@@ -157,7 +157,7 @@ export default function SecurityPage() {
                 ))}
               </ul>
               <p>
-                動画ファイルが削除された場合も、AI分析結果のテキストデータはサービス上で引き続き閲覧できます。
+                動画ファイルが削除された場合も、AI分析結果のテキストデータはサービス上で引き続き閲覧できます。研究・学習用データの保存期間を別途設ける場合は、開始前にその期間・削除条件を明示します。現在の動画保存・削除条件を、研究・学習を理由として変更することはありません。
               </p>
             </section>
 
@@ -185,10 +185,13 @@ export default function SecurityPage() {
             <section aria-labelledby="model-training">
               <h2 id="model-training">AIモデルの学習利用</h2>
               <p>
-                ユーザーがアップロードしたデータを、Cyber Knock独自のAIモデルの学習に利用することはありません。
+                AIスポーツトレーナーの利用規約第4条・第12条およびプライバシーポリシー第3条・第7条では、分析精度の向上を目的として、動画、姿勢推定情報、動作データ、分析結果等をAIモデルの開発・評価・学習に利用する場合があることを定めています。現時点では一般ユーザーの動画を独自のAIモデルの学習に利用しておらず、利用開始に必要な条件と管理体制を確認しています。
               </p>
               <p>
-                現在利用しているGoogle Cloud（Vertex AI）のAPIでは、APIを通じて送信されたデータがGoogleのモデル学習に使用されることはありません（Google Cloud の利用規約に基づく）。
+                実際の研究・学習利用は、データ取得時の利用条件、被写体・撮影者の権利、適用法令およびプラットフォーム規則を確認し、必要な開示・同意等の手続きを行った場合に限ります。保存期間、利用停止・撤回・削除の取り扱いも利用開始前に明示します。従来の条件で取得した動画を、規約や本ページの変更のみを理由に転用することはありません。
+              </p>
+              <p>
+                現在利用しているGoogle Cloud（Vertex AI）のAPIで送信されたデータは、適用されるGoogle Cloudの契約条件に従って処理されます。外部AI事業者自身のモデル学習への提供は、当事業によるモデル開発・学習とは区別し、行いません。
               </p>
             </section>
 
@@ -200,7 +203,7 @@ export default function SecurityPage() {
               <ul>
                 {[
                   "ユーザーの動画・分析結果には、本人のアカウントからのみアクセスできます",
-                  "運営側のデータアクセスは、障害対応やユーザーサポートなど業務上必要な場合に限定しています",
+                  "運営側のデータアクセスは、障害対応、ユーザーサポート、適用する利用目的の達成に必要な業務に限定しています",
                   "不正なアクセスやAPIの異常利用は、検知・通知の仕組みを設けています",
                 ].map((item) => (
                   <li key={item}>
@@ -218,7 +221,7 @@ export default function SecurityPage() {
               <ul>
                 {[
                   "動画データ：無料プランでは一定期間後に自動削除されます",
-                  "アカウントおよび関連データの削除を希望される場合は、お問い合わせフォームよりご連絡ください。運営側で対応します",
+                  "アカウントの削除はアプリ内の退会手続きから行えます。退会後のデータはアプリのプライバシーポリシーに従って取り扱います。手続きが難しい場合はお問い合わせフォームからご連絡ください",
                 ].map((item) => (
                   <li key={item}>
                     {item}
@@ -233,7 +236,7 @@ export default function SecurityPage() {
                 本サービスは、スポーツ動画の分析を目的としており、ジュニア選手など未成年者が利用する場合があります。
               </p>
               <p>
-                未成年者がサービスを利用する際は、保護者の関与・同意のもとで利用することを推奨しています。
+                未成年者がサービスを利用する際は、プライバシーポリシー第10条に従い、親権者・保護者の同意が必要です。研究・学習利用については、サービス利用時の同意のみで許諾が確認されたとは扱わず、被写体本人の権利、年齢、必要な保護者の権限・同意等を確認します。確認できない動画は研究・学習の対象としません。
               </p>
             </section>
 
@@ -273,7 +276,9 @@ export default function SecurityPage() {
             <div className="info-note">
               <p className="section-label">関連ページ</p>
               <ul>
-                <li><Link href="/privacy-policy" className="text-link">プライバシーポリシー</Link></li>
+                <li><Link href="/privacy-policy" className="text-link">当ウェブサイトのプライバシーポリシー</Link></li>
+                <li><a href="https://florentine-pony-2cf.notion.site/1632ac9c573f802ab463d1e9c950b2c7" className="text-link">AIスポーツトレーナー利用規約</a></li>
+                <li><a href="https://florentine-pony-2cf.notion.site/1632ac9c573f805e91e5d6789dfef8cd" className="text-link">AIスポーツトレーナープライバシーポリシー</a></li>
                 <li><Link href="/sports-dx" className="text-link">スポーツDX・AI実証支援</Link></li>
                 <li><Link href="/cases/ai-sports-trainer" className="text-link">AIスポーツトレーナーの開発・運用事例</Link></li>
               </ul>

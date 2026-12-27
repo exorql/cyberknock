@@ -19,6 +19,13 @@
 
 原本の全文は事業者提示による確認であり、Notion版履歴・同意ログ・公開時点は未検証。2026-10-13が学習条項の追加日とは断定しない。
 
+## 2026-12-27：ソース・公開履歴の追加確認（読み取り）
+- 公式サイトの `app/security/page.tsx` は、2026-08-10のコミット [2103c89](https://github.com/exorql/cyberknock/blob/2103c89163b97945d54f8df63f68b4ec0beff22d/app/security/page.tsx) の時点で「AI分析の目的でのみ処理」「独自のAIモデルの学習に利用することはありません」と記載。2026-11-02の [d354f26](https://github.com/exorql/cyberknock/blob/d354f2654dfc69f2239fb98a2d4651509a5abee1/app/security/page.tsx)、2026-11-12の [97976fd](https://github.com/exorql/cyberknock/blob/97976fd9f18e7b63d7af82127ad42a5d37df853c/app/security/page.tsx) にも同じ記載がある。コミット日と実際の本番公開日時・利用者への説明時点は区別する。Notionの最終更新日10/13だけで動画を研究利用可能と分類しない。
+- `mealier-pro` のローカル origin/main（4414238ac38e7f185657755b40e7968d68b0441c）とGitHub上の認証画面を確認。メール登録とApple/Google認証の導線には利用規約・プライバシーポリシーへのリンクと続行による同意文言がある。 [EmailSignUpScreen.tsx](https://github.com/exorql/mealier-pro/blob/main/src/screens/auth/EmailSignUpScreen.tsx)、[WelcomeAuthActions.tsx](https://github.com/exorql/mealier-pro/blob/main/src/screens/auth/WelcomeAuthActions.tsx)。
+- 上記導線およびフロント・バックエンドの同意関連キーワード調査では、学習用途の許諾、規約版と同意日時を管理する記録処理を確認できなかった。広告・CRM通知用の同意処理は別用途であり、研究利用の根拠に転用しない。網羅的なDB監査・公開アプリの実機確認は未実施であり、記録が存在しないとは断定しない。
+- [AccountSettingsScreen.tsx](https://github.com/exorql/mealier-pro/blob/main/src/screens/settings/AccountSettingsScreen.tsx) に退会・アカウント削除の手続きが実装されているため、公式サイトの問い合わせ限定の説明を修正した。研究コピー・派生物・復元等に関する削除保証は引き続き未検証。
+- D00の現時点の判定：規約本文の学習目的は確認済み、取得時点の説明・適用版・必要な許可の実証は未完了。研究用動画の実体は取得せず、現行の拒否ゲートを維持する。
+
 ## D00：実際の適用条件を確認する（先行、読み取りのみ）
 1. Notionの版履歴・旧規約・施行日・告知記録・公開サイトの過去版を時系列化する。取得時の利用目的と学習しない旨の表示が併存した期間を特定する。
 2. アプリの登録・ソーシャルログイン・既存アカウント・AI利用同意・動画アップロード画面の文言、サーバーの同意版・日時の記録、App Storeのプライバシー申告とGoogle Playのデータセーフティ・開示を確認。記録が存在しない場合は不明とする。
